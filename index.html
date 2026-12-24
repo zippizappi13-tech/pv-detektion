@@ -858,29 +858,72 @@ body.earthpv-off .earthpv-only{display:none!important}
  #legendHandle .dragHint{color:#b9c2ae}
  #legendToggle:hover{background:rgba(255,255,255,.12)}
 }
+
+/* GUI aufgeräumt: ein Panel, klare Gruppen, Karte groß */
+#topbar{right:auto;max-width:min(460px,calc(100vw - 16px));pointer-events:auto}
+#menuPanel{padding:8px 10px 9px;width:100%}
+.menu-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.menu-title{font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;opacity:.65;margin-right:2px}
+#menuBtn{margin-left:auto;background:#17210f;color:#fff;border-color:#17210f;font-weight:800}
+#menuBody{display:flex;flex-direction:column;gap:7px;margin-top:8px}
+#topbar.menu-collapsed #menuBody{display:none}
+.group{display:flex;align-items:flex-start;gap:6px;flex-wrap:wrap}
+.group-label{flex:0 0 62px;font-size:11px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;opacity:.6;padding-top:8px}
+.group .toprow{flex:1;width:auto}
+#filterRow,#vlmRow{margin-left:68px}
+#filterRow::before{content:"Filter";flex:0 0 62px;margin-left:-68px;font-size:11px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;opacity:.6;padding-top:8px}
+.frame-label{background:transparent;border:0}
+.frame-label span{display:inline-block;background:rgba(17,17,17,.88);color:#fff;font-size:12px;font-weight:800;padding:3px 9px;border-radius:0 0 8px 0;white-space:nowrap;box-shadow:0 1px 5px rgba(0,0,0,.4)}
+@media(max-width:759px){
+ #topbar{max-width:calc(100vw - 16px)}
+ .group-label{flex-basis:52px}
+ #filterRow,#vlmRow{margin-left:58px}
+ #filterRow::before{flex-basis:52px;margin-left:-58px}
+ #menuPanel{padding:7px 8px}
+}
+@media(prefers-color-scheme:dark){
+ #menuBtn{background:#eef3e8;color:#17210f;border-color:#eef3e8}
+}
 </style>
 </head>
 <body>
 <div id="map" aria-label="Karte der PV-Treffer im TK25-Blatt 7340 Niederviehbach"></div>
 
 <div id="topbar">
-  <div class="toprow" role="group" aria-label="Gebiet wählen">
+ <div id="menuPanel" class="panel">
+  <div class="menu-head" role="group" aria-label="Gebiet wählen">
+    <span class="menu-title">Gebiet</span>
     <button class="chip area" data-area="niederviehbach" aria-pressed="true">Niederviehbach 7340</button>
     <button class="chip area" data-area="trostberg" aria-pressed="false">Trostberg 7941</button>
+    <button id="parsbergBtn" class="chip area" aria-pressed="false" title="Zum Testblatt 6836 Parsberg springen">Parsberg 6836</button>
+    <button id="menuBtn" class="chip" aria-expanded="true" aria-controls="menuBody" title="Ebenen und Filter ein-/ausklappen">Ebenen ▾</button>
   </div>
-  <div class="toprow" role="group" aria-label="Ebenen und Ansicht">
-    <button id="earthPvBtn" class="chip layer" aria-pressed="false" title="EarthPV-Kandidaten ein-/ausblenden (startet aus, ATKIS-Test)"><span class="layer-sw" aria-hidden="true"></span>EarthPV: <b id="earthPvState">aus</b></button>
-    <button id="sepBtn" class="chip layer" aria-pressed="true" title="EarthPV September (Einzelszene 26.09.2026, kein Komposit) ein-/ausblenden"><span class="sep-sw" aria-hidden="true"></span>EarthPV Sept.: <b id="sepState">an</b></button>
-    <button id="parsbergBtn" class="chip area" title="Zum Testblatt 6836 Parsberg springen">Parsberg 6836</button>
-    <button id="parsUnetBtn" class="chip layer" aria-pressed="true" title="ATKIS-U-Net Parsberg (Einzelszene 26.09.2026) ein-/ausblenden"><span class="pars-unet-sw" aria-hidden="true"></span>U-Net Parsberg: <b id="parsUnetState">an</b></button>
-    <button id="parsEarthBtn" class="chip layer" aria-pressed="true" title="EarthPV Parsberg September (Einzelszene 26.09.2026) ein-/ausblenden"><span class="pars-earth-sw" aria-hidden="true"></span>EarthPV Parsberg: <b id="parsEarthState">an</b></button>
-    <button id="vlmScanBtn" class="chip layer vlm-toggle" aria-pressed="true" title="Muse VLM-Vollscan (nur Sentinel): Marker A–G ein-/ausblenden"><span class="scan-sw" aria-hidden="true">A</span>VLM-Marker: <b id="vlmScanState">an</b></button>
-    <button id="atkisModulBtn" class="chip layer atkis-chip atkis-modul" aria-pressed="true" title="ATKIS Bayern Ground Truth: Modulflächen 51002 ein-/ausblenden">ATKIS Modul: <b id="atkisModulState">an</b></button>
-    <button id="atkisAnlageBtn" class="chip layer atkis-chip atkis-anlage" aria-pressed="false" title="ATKIS Bayern Ground Truth: Anlagenflächen 41002 ein-/ausblenden">ATKIS Anlage: <b id="atkisAnlageState">aus</b></button>
-    <button id="swipeBtn" class="chip layer" aria-pressed="false" title="Sentinel-2 gegen gewählte Basemap vergleichen">⇔ Swipe</button>
-    <button id="trefferBtn" class="chip layer" aria-expanded="true" aria-controls="filterRow sheet" title="EarthPV-Filter und Trefferliste einklappen">Treffer ▾</button>
-  </div>
-  <div class="toprow" id="filterRow" role="group" aria-label="Filter">
+  <div id="menuBody">
+   <div class="group" role="group" aria-label="Modell-Ebenen">
+     <span class="group-label">Modell</span>
+     <div class="toprow">
+       <button id="earthPvBtn" class="chip layer" aria-pressed="false" title="EarthPV-Kandidaten ein-/ausblenden (startet aus, ATKIS-Test)"><span class="layer-sw" aria-hidden="true"></span>EarthPV: <b id="earthPvState">aus</b></button>
+       <button id="sepBtn" class="chip layer" aria-pressed="true" title="EarthPV September (Einzelszene 26.09.2026, kein Komposit) ein-/ausblenden"><span class="sep-sw" aria-hidden="true"></span>EarthPV Sept.: <b id="sepState">an</b></button>
+       <button id="parsUnetBtn" class="chip layer" aria-pressed="true" title="ATKIS-U-Net Parsberg (Einzelszene 26.09.2026) ein-/ausblenden"><span class="pars-unet-sw" aria-hidden="true"></span>U-Net Parsberg: <b id="parsUnetState">an</b></button>
+       <button id="parsEarthBtn" class="chip layer" aria-pressed="true" title="EarthPV Parsberg September (Einzelszene 26.09.2026) ein-/ausblenden"><span class="pars-earth-sw" aria-hidden="true"></span>EarthPV Parsberg: <b id="parsEarthState">an</b></button>
+       <button id="vlmScanBtn" class="chip layer vlm-toggle" aria-pressed="true" title="Muse VLM-Vollscan (nur Sentinel): Marker A–G ein-/ausblenden"><span class="scan-sw" aria-hidden="true">A</span>VLM-Marker: <b id="vlmScanState">an</b></button>
+     </div>
+   </div>
+   <div class="group" role="group" aria-label="ATKIS Ground Truth">
+     <span class="group-label">ATKIS</span>
+     <div class="toprow">
+       <button id="atkisModulBtn" class="chip layer atkis-chip atkis-modul" aria-pressed="true" title="ATKIS Bayern Ground Truth: Modulflächen 51002 ein-/ausblenden">ATKIS Modul: <b id="atkisModulState">an</b></button>
+       <button id="atkisAnlageBtn" class="chip layer atkis-chip atkis-anlage" aria-pressed="false" title="ATKIS Bayern Ground Truth: Anlagenflächen 41002 ein-/ausblenden">ATKIS Anlage: <b id="atkisAnlageState">aus</b></button>
+     </div>
+   </div>
+   <div class="group" role="group" aria-label="Ansicht">
+     <span class="group-label">Ansicht</span>
+     <div class="toprow">
+       <button id="swipeBtn" class="chip layer" aria-pressed="false" title="Sentinel-2 gegen gewählte Basemap vergleichen">⇔ Swipe</button>
+       <button id="trefferBtn" class="chip layer" aria-expanded="true" aria-controls="filterRow sheet" title="EarthPV-Filter und Trefferliste einklappen">Treffer ▾</button>
+     </div>
+   </div>
+<div class="toprow" id="filterRow" role="group" aria-label="Filter">
     <button class="chip" data-filter="alle" aria-pressed="true">Alle <span class="n" data-count="alle"></span></button>
     <button class="chip" data-filter="strict" aria-pressed="false">Nur strict Boden <span class="n" data-count="strict"></span></button>
     <button class="chip" data-filter="osm" aria-pressed="false">Nur OSM-bekannt <span class="n" data-count="osm"></span></button>
@@ -889,20 +932,22 @@ body.earthpv-off .earthpv-only{display:none!important}
     <span id="count" class="panel" aria-live="polite"></span>
     <button id="listBtn" class="chip" aria-expanded="false">☰ Liste</button>
   </div>
-  <div class="toprow" id="vlmRow" role="group" aria-label="Filter nach Muse VLM-Einschätzung, nur Sentinel">
+<div class="toprow" id="vlmRow" role="group" aria-label="Filter nach Muse VLM-Einschätzung, nur Sentinel">
     <button class="chip vlm" data-vlm="alle" aria-pressed="true" aria-label="VLM alle" title="Muse VLM-Einschätzung, nur Sentinel-Komposit, kein ATKIS-/DOP-Gegencheck">VLM alle <span class="n" data-vlm-count="alle">(43)</span></button>
     <button class="chip vlm" data-vlm="boden" aria-pressed="false">Boden-PV <span class="n" data-vlm-count="boden">(16)</span></button>
     <button class="chip vlm" data-vlm="moeglich" aria-pressed="false">Möglich <span class="n" data-vlm-count="moeglich">(2)</span></button>
     <button class="chip vlm" data-vlm="unsicher" aria-pressed="false">Unsicher <span class="n" data-vlm-count="unsicher">(3)</span></button>
     <button class="chip vlm" data-vlm="dach" aria-pressed="false">Dach/Fehlalarm <span class="n" data-vlm-count="dach">(22)</span></button>
   </div>
-  <div id="atkisZoomHint" aria-live="polite" style="display:none">ATKIS an: 5.091 Modulflächen (ganz Bayern)</div>
+   <div id="atkisZoomHint" aria-live="polite" style="display:none">ATKIS an: 5.091 Modulflächen (ganz Bayern)</div>
+  </div>
+ </div>
 </div>
 
 <div id="legend" class="panel">
   <div id="legendHandle" tabindex="0" aria-label="Info-Panel verschieben: am Griff ziehen oder Pfeiltasten nutzen" title="Ziehen zum Verschieben · Doppelklick: zurück an die Standardposition">
     <svg width="10" height="16" viewBox="0 0 10 16" aria-hidden="true"><circle cx="2.5" cy="2.5" r="1.6" fill="currentColor"/><circle cx="7.5" cy="2.5" r="1.6" fill="currentColor"/><circle cx="2.5" cy="8" r="1.6" fill="currentColor"/><circle cx="7.5" cy="8" r="1.6" fill="currentColor"/><circle cx="2.5" cy="13.5" r="1.6" fill="currentColor"/><circle cx="7.5" cy="13.5" r="1.6" fill="currentColor"/></svg>
-    <span>Info</span><span id="version">v24.12-02:12</span><span class="dragHint">ziehen zum Verschieben</span><span class="spacer"></span>
+    <span>Info</span><span id="version">v24.12-15:40</span><span class="dragHint">ziehen zum Verschieben</span><span class="spacer"></span>
     <button id="legendToggle" type="button" aria-expanded="true" aria-controls="legendBody" aria-label="Info einklappen" title="Info einklappen">▾</button>
   </div>
   <div id="legendBody">
@@ -1165,7 +1210,18 @@ map.on('baselayerchange', function(e){
 dop.addTo(map);
 var layersControl = L.control.layers(bases, null, {position:'topright', collapsed:true}).addTo(map);
 L.control.scale({imperial:false, position:'bottomleft'}).addTo(map);
-var blattRect = L.rectangle(blattBounds(), {color:'#111', weight:2, dashArray:'7 6', fill:false, interactive:false}).addTo(map);
+var blattHalo = L.rectangle(blattBounds(), {color:'#fff', weight:7, opacity:.55, fill:false, interactive:false}).addTo(map);
+var blattRect = L.rectangle(blattBounds(), {color:'#111', weight:3, dashArray:'10 6', fill:false, interactive:false}).addTo(map);
+var frameLabel = L.marker(blattBounds().getNorthWest(), {interactive:false, keyboard:false,
+  icon:L.divIcon({className:'frame-label', iconSize:null, iconAnchor:[0,0],
+    html:'<span>TK25 ' + area().label + '</span>'})}).addTo(map);
+function setFrame(bounds, label){
+  blattHalo.setBounds(bounds); blattRect.setBounds(bounds);
+  frameLabel.setLatLng(bounds.getNorthWest());
+  frameLabel.setIcon(L.divIcon({className:'frame-label', iconSize:null, iconAnchor:[0,0],
+    html:'<span>' + label + '</span>'}));
+  blattHalo.bringToFront(); blattRect.bringToFront();
+}
 /* „Karte“-Knopf auf dem Handy unter die (ein-/ausklappbare)
    Buttonleiste setzen, damit nichts überlappt. */
 function positionLayersControl(){
@@ -1731,9 +1787,10 @@ function setArea(key, fly, startView){
   buildArea(key);
   items = area().items; layers = area().layers;
   selectedId = null;
-  blattRect.setBounds(blattBounds());
+  setFrame(blattBounds(), 'TK25 ' + area().label);
+  document.getElementById('parsbergBtn').setAttribute('aria-pressed','false');
   syncSentinelOverlay();
-  document.title = 'PV-Treffer ' + area().label + ' · v24.12-02:12';
+  document.title = 'PV-Treffer ' + area().label + ' · v24.12-15:40';
   document.getElementById('map').setAttribute('aria-label',
     'Karte der PV-Treffer im TK25-' + area().blatt);
   document.getElementById('blattName').textContent = area().blatt;
@@ -2024,9 +2081,25 @@ document.getElementById('parsUnetBtn').addEventListener('click',function(){parsU
 document.getElementById('parsEarthBtn').addEventListener('click',function(){parsEarthOn=!parsEarthOn;syncPars();});
 document.getElementById('parsbergBtn').addEventListener('click',function(){
   parsUnetOn=true; parsEarthOn=true; syncPars();
-  map.flyToBounds(L.latLngBounds([[49.1,11.666667],[49.2,11.833333]]),{padding:[6,6],duration:0.9});
+  var b=L.latLngBounds([[49.1,11.666667],[49.2,11.833333]]);
+  setFrame(b, 'TK25 6836 Parsberg');
+  document.getElementById('parsbergBtn').setAttribute('aria-pressed','true');
+  document.querySelectorAll('[data-area]').forEach(function(c){c.setAttribute('aria-pressed','false');});
+  map.flyToBounds(b,{padding:[6,6],duration:0.9});
 });
 syncPars();
+
+/* Menü: Handy startet eingeklappt (Karte groß), Desktop offen */
+var menuOpen = window.innerWidth >= 760;
+function syncMenu(){
+  document.getElementById('topbar').classList.toggle('menu-collapsed', !menuOpen);
+  var b=document.getElementById('menuBtn');
+  b.setAttribute('aria-expanded', menuOpen?'true':'false');
+  b.textContent = menuOpen ? 'Ebenen ▾' : 'Ebenen ▸';
+  requestAnimationFrame(positionLayersControl);
+}
+document.getElementById('menuBtn').addEventListener('click',function(){menuOpen=!menuOpen;syncMenu();});
+syncMenu();
 
 syncTrefferUI();
 setArea('niederviehbach', false, true);
