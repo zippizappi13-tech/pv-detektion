@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
@@ -680,8 +680,14 @@ svg.leaflet-image-layer.leaflet-interactive path {
 	}
 </style>
 <style>
-*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}html,body{margin:0;height:100%;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;touch-action:manipulation;overscroll-behavior:none}button,input,select,textarea{touch-action:manipulation}input,select,textarea{font-size:16px}#topbar,.panel{touch-action:manipulation}
-#map{position:fixed;inset:0;background:#dfe5da}
+/* iPad/iPhone: UI-Groesse stabil. Feste px-Schriften, kein Safari-Text-Autosizing, kein Dokument-Overflow (Kacheln/Leaflet-Panes duerfen die Seite nicht breiter machen), Container fest auf 100vw/100dvh. */
+*,*::before,*::after{box-sizing:border-box;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html{font-size:16px;height:100%;height:100dvh;overflow:hidden;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{position:fixed;inset:0;margin:0;padding:0;width:100vw;height:100%;height:100dvh;overflow:hidden;font-size:16px;line-height:1.4;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;touch-action:manipulation;overscroll-behavior:none;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+button,input,select,textarea{font-size:16px;touch-action:manipulation}
+#topbar,#legend,#sheet,.panel,.chip,.leaflet-container,.leaflet-control,.leaflet-popup-content{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:manipulation}
+.leaflet-container{font-size:12px}
+#map{position:fixed;inset:0;width:100vw;height:100%;height:100dvh;overflow:hidden;background:#dfe5da;font-size:12px}
 button{min-height:36px;font:inherit;cursor:pointer}
 .panel{background:rgba(255,255,255,.94);color:#17210f;border-radius:14px;box-shadow:0 2px 14px rgba(0,0,0,.28);backdrop-filter:blur(6px)}
 #topbar{position:fixed;z-index:1000;top:calc(8px + env(safe-area-inset-top,0px));left:8px;right:8px;display:flex;flex-direction:column;gap:6px;align-items:flex-start;pointer-events:none}
@@ -702,7 +708,7 @@ body.treffer-collapsed #filterRow,body.earthpv-off #filterRow,body.earthpv-off #
 body.earthpv-off .earthpv-only{display:none!important}
 #count{font-size:13px;font-weight:700;padding:8px 10px}
 #listBtn{margin-left:auto;background:#17210f;color:#fff;border-color:#17210f}
-#legend{position:fixed;z-index:1000;left:8px;bottom:calc(58px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));padding:0;font-size:12px;line-height:1.55;max-width:min(300px,72vw);max-height:calc(100dvh - 175px - max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));overflow:hidden;display:flex;flex-direction:column}
+#legend{position:fixed;z-index:1000;left:8px;bottom:calc(58px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));padding:0;font-size:12px;line-height:1.55;width:300px;max-width:calc(100vw - 16px);max-height:calc(100dvh - 175px - max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));overflow:hidden;display:flex;flex-direction:column}
 #legendHandle{flex:0 0 auto;display:flex;align-items:center;gap:6px;min-height:36px;padding:5px 10px;border-bottom:1px solid rgba(0,0,0,.12);font-weight:800;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 #legendHandle:active{cursor:grabbing}
 #legendHandle:focus-visible{outline:3px solid #1565d8;outline-offset:-3px}
@@ -773,7 +779,7 @@ body.earthpv-off .earthpv-only{display:none!important}
 .leaflet-control-layers-toggle::after{content:"Karte \25BE";font-size:14px}
 .leaflet-bottom{margin-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 .leaflet-bar a{width:38px;height:38px;line-height:38px;font-size:20px}
-.leaflet-control-attribution{font-size:10px;max-width:78vw}
+.leaflet-control-attribution{font-size:10px;line-height:1.35;max-width:520px;white-space:normal}
 .leaflet-control-scale{margin-bottom:22px!important}
 .leaflet-top.leaflet-right{top:196px}
 .leaflet-touch .leaflet-bar a{width:38px;height:38px;line-height:38px}
@@ -784,7 +790,7 @@ body.earthpv-off .earthpv-only{display:none!important}
  .chip.layer{padding:4px 8px;font-size:12px}
  .chip.vlm{padding:4px 7px;font-size:11.5px}
  .leaflet-top.leaflet-right{top:196px}
- #legend{font-size:11px;line-height:1.4;max-width:min(262px,74vw);max-height:calc(100dvh - 315px - max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+ #legend{font-size:11px;line-height:1.4;width:262px;max-width:calc(100vw - 16px);max-height:calc(100dvh - 315px - max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
  #legendBody{padding:4px 8px 6px}
  #legendHandle{min-height:38px;padding:5px 8px}
  #note{display:none}
@@ -794,14 +800,14 @@ body.earthpv-off .earthpv-only{display:none!important}
 }
 .leaflet-control-layers label{min-height:32px;display:flex;align-items:center;font-size:14px}
 @media(min-width:760px){
- #sheet{left:auto;width:min(380px,44vw);right:10px;bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));max-height:78dvh}
- #topbar{right:auto;max-width:calc(100vw - 70px)}
+ #sheet{left:auto;width:380px;max-width:calc(100vw - 20px);right:10px;bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));max-height:78dvh}
+ #topbar{right:auto;max-width:calc(100% - 78px)}
  .leaflet-bottom.leaflet-right{margin-right:396px}
 }
 @media(min-width:760px) and (max-width:1180px){
- #sheet{width:min(330px,44vw);max-height:72dvh}
+ #sheet{width:330px;max-width:calc(100vw - 20px);max-height:72dvh}
  .leaflet-bottom.leaflet-right{margin-right:346px}
- #legend{max-width:min(280px,38vw);font-size:12px}
+ #legend{width:280px;max-width:calc(100vw - 16px);font-size:12px}
  .chip{font-size:13px;padding:6px 11px}
 }
 .sentinel-img{image-rendering:pixelated}
@@ -889,7 +895,7 @@ body.earthpv-off .earthpv-only{display:none!important}
 <div id="legend" class="panel">
   <div id="legendHandle" tabindex="0" aria-label="Info-Panel verschieben: am Griff ziehen oder Pfeiltasten nutzen" title="Ziehen zum Verschieben · Doppelklick: zurück an die Standardposition">
     <svg width="10" height="16" viewBox="0 0 10 16" aria-hidden="true"><circle cx="2.5" cy="2.5" r="1.6" fill="currentColor"/><circle cx="7.5" cy="2.5" r="1.6" fill="currentColor"/><circle cx="2.5" cy="8" r="1.6" fill="currentColor"/><circle cx="7.5" cy="8" r="1.6" fill="currentColor"/><circle cx="2.5" cy="13.5" r="1.6" fill="currentColor"/><circle cx="7.5" cy="13.5" r="1.6" fill="currentColor"/></svg>
-    <span>Info</span><span id="version">v24.12-02:03</span><span class="dragHint">ziehen zum Verschieben</span><span class="spacer"></span>
+    <span>Info</span><span id="version">v24.12-02:12</span><span class="dragHint">ziehen zum Verschieben</span><span class="spacer"></span>
     <button id="legendToggle" type="button" aria-expanded="true" aria-controls="legendBody" aria-label="Info einklappen" title="Info einklappen">▾</button>
   </div>
   <div id="legendBody">
@@ -1092,6 +1098,11 @@ applyStartView();
    (Touch): Pinch und +/- bleiben. */
 if (window.matchMedia && window.matchMedia('(pointer:coarse)').matches)
   map.doubleClickZoom.disable();
+/* iOS: kein Seiten-Zoom der ganzen UI (Schrift/Buttons werden gross).
+   Karten-Pinch bleibt, Leaflet nutzt Touch-Events statt gesture*. */
+['gesturestart','gesturechange','gestureend'].forEach(function(t){
+  document.addEventListener(t, function(e){ e.preventDefault(); }, {passive:false});
+});
 
 var dop = L.tileLayer.wms('https://geoservices.bayern.de/od/wms/dop/v1/dop20?', {
   layers:'by_dop20c', format:'image/png', transparent:false, maxZoom:20,
@@ -1714,7 +1725,7 @@ function setArea(key, fly, startView){
   selectedId = null;
   blattRect.setBounds(blattBounds());
   syncSentinelOverlay();
-  document.title = 'PV-Treffer ' + area().label + ' · v24.12-02:03';
+  document.title = 'PV-Treffer ' + area().label + ' · v24.12-02:12';
   document.getElementById('map').setAttribute('aria-label',
     'Karte der PV-Treffer im TK25-' + area().blatt);
   document.getElementById('blattName').textContent = area().blatt;
@@ -1743,21 +1754,13 @@ function setArea(key, fly, startView){
        Blatt-Fit. Nach dem Layout nur Größe korrigieren, Ansicht
        (Zentrum/Zoom) bleibt – auch wenn die Shell-Höhe noch wechselt. */
     applyStartView();
-    setTimeout(function(){
-      map.invalidateSize();
-      /* Shell-Hoehe kann sich nach dem Laden noch aendern: auf dem
-         iPad einmal neu einpassen, aber nur wenn der Nutzer die
-         Karte noch nicht selbst bewegt hat (kein Selbst-Zoom). */
-      if (!userMovedMap) applyStartView();
-    }, 350);
+    /* Nach dem Kachel-Laden NICHT neu einpassen/zoomen: nur die
+       Kartengroesse korrigieren, Zentrum und Zoom bleiben exakt. */
+    setTimeout(function(){ map.invalidateSize({pan:false}); }, 350);
   }
   else {
-    map.fitBounds(blattBounds(), {padding:[6,6]});
-    setTimeout(function(){
-      map.invalidateSize();
-      var fz = map.getBoundsZoom(blattBounds(), false, L.point(12,12));
-      if (map.getZoom() < fz - 0.5) map.fitBounds(blattBounds(), {padding:[6,6]});
-    }, 350);
+    map.fitBounds(blattBounds(), {padding:[6,6], animate:false});
+    setTimeout(function(){ map.invalidateSize({pan:false}); }, 350);
   }
   if (swipeOn) setTimeout(updateSwipeUI, 950);
 }
