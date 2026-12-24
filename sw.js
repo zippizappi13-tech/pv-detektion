@@ -1,4 +1,4 @@
-const CACHE = 'pv-detektion-v11';
+const CACHE = 'pv-detektion-v12';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon.svg'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
