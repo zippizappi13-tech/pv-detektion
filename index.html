@@ -684,6 +684,17 @@ svg.leaflet-image-layer.leaflet-interactive path {
 #anleitungBox{background:#3a4438;color:#eef3e8;max-width:560px;max-height:85vh;overflow-y:auto;border-radius:16px;padding:20px 22px;line-height:1.55;font-size:14px}
 #anleitungBox h2{margin:0 0 10px;font-size:18px}#anleitungBox h3{margin:14px 0 4px;font-size:14.5px}
 #anleitungClose{float:right;border:0;background:transparent;color:inherit;font-size:20px;cursor:pointer;padding:4px 8px}
+#methodikBtn{margin:8px 0 4px 8px;padding:7px 14px;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;font-weight:750;cursor:pointer}
+#methodikModal{position:fixed;inset:0;z-index:2001;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px}
+#methodikModal[hidden]{display:none}
+#methodikBox{background:#3a4438;color:#eef3e8;max-width:860px;width:100%;max-height:88vh;overflow-y:auto;border-radius:16px;padding:22px 26px;line-height:1.6;font-size:14.5px}
+#methodikBox h2{margin:0 0 10px;font-size:21px}#methodikBox h3{margin:22px 0 6px;font-size:16px}#methodikBox h4{margin:14px 0 4px;font-size:14.5px}
+#methodikClose{float:right;border:0;background:transparent;color:inherit;font-size:20px;cursor:pointer;padding:4px 8px}
+#methodikBox table{border-collapse:collapse;width:100%;margin:8px 0}#methodikBox th,#methodikBox td{border:1px solid rgba(255,255,255,.35);padding:6px 8px;text-align:left;vertical-align:top}
+#methodikBox .kurz{background:rgba(0,0,0,.25);border-radius:12px;padding:12px 16px}
+#methodikBox figure{margin:12px 0;text-align:center}#methodikBox figcaption{font-size:12.5px;opacity:.85;margin-top:4px}
+#methodikBox svg{max-width:100%;height:auto;background:rgba(255,255,255,.06);border-radius:12px}
+
 </style>
 <style>
 /* iPad/iPhone: UI-Groesse stabil. Feste px-Schriften, kein Safari-Text-Autosizing, kein Dokument-Overflow (Kacheln/Leaflet-Panes duerfen die Seite nicht breiter machen), Container fest auf 100vw/100dvh. */
@@ -1368,11 +1379,11 @@ body:not([data-context="tk8143"]) #tk8143Info{display:none!important}
 <div id="legend" class="panel collapsed">
   <div id="legendHandle" tabindex="0" aria-label="Info-Panel verschieben: am Griff ziehen oder Pfeiltasten nutzen" title="Ziehen zum Verschieben · Doppelklick: zurück an die Standardposition">
     <svg width="10" height="16" viewBox="0 0 10 16" aria-hidden="true"><circle cx="2.5" cy="2.5" r="1.6" fill="currentColor"/><circle cx="7.5" cy="2.5" r="1.6" fill="currentColor"/><circle cx="2.5" cy="8" r="1.6" fill="currentColor"/><circle cx="7.5" cy="8" r="1.6" fill="currentColor"/><circle cx="2.5" cy="13.5" r="1.6" fill="currentColor"/><circle cx="7.5" cy="13.5" r="1.6" fill="currentColor"/></svg>
-    <span>Info &amp; Legende</span><span id="version">v27.12-17:30</span><span class="spacer"></span>
+    <span>Info &amp; Legende</span><span id="version">v27.12-17:40</span><span class="spacer"></span>
     <button id="legendToggle" type="button" aria-expanded="false" aria-controls="legendBody" aria-label="Info aufklappen" title="Info aufklappen">▸</button>
   </div>
   <div id="legendBody">
-  <div id="dynamicLegend"></div><button id="anleitungBtn" type="button">Anleitung</button>
+  <div id="dynamicLegend"></div><button id="anleitungBtn" type="button">Anleitung</button><button id="methodikBtn" type="button">Methodik</button>
   <!-- Platzhalter für JS-Referenzen -->
   <div hidden><span id="blattName"></span><div id="areaInfo"></div><div id="vlmSummary"></div><div id="vlmScanInfo"></div><div id="note"></div><div id="sepInfo"></div><div id="unetNiedInfo"></div><div id="parsbergInfo"></div><div id="landshutInfo"></div><div id="tk8143Info"></div></div>
   </div>
@@ -1399,6 +1410,96 @@ body:not([data-context="tk8143"]) #tk8143Info{display:none!important}
 (function(){var m=document.getElementById('anleitungModal');
 document.getElementById('anleitungBtn').addEventListener('click',function(){m.hidden=false;});
 document.getElementById('anleitungClose').addEventListener('click',function(){m.hidden=true;});
+m.addEventListener('click',function(e){if(e.target===m)m.hidden=true;});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')m.hidden=true;});})();
+</script>
+
+<div id="methodikModal" hidden role="dialog" aria-modal="true" aria-labelledby="methodikTitle"><div id="methodikBox">
+<button id="methodikClose" type="button" aria-label="Methodik schließen">✕</button>
+<h2 id="methodikTitle">Methodik: Freiflächen-PV aus Sentinel-2 erkennen</h2>
+<div class="kurz"><h3>Kurzfassung</h3><p>Ziel ist, <b>Freiflächen-Photovoltaikanlagen</b> (keine Dachanlagen) in Bayern aus Sentinel-2-Satellitenbildern zu finden. Zwei Modelle erzeugen Kandidaten: das vortrainierte <b>EarthPV</b>-Modell und ein eigenes, mit amtlichen ATKIS-Flächen trainiertes <b>U-Net</b>. Eine visuelle Prüfung durch ein Vision-Language-Modell (VLM) und der Vergleich mit ATKIS helfen bei der Einschätzung. Alle Treffer sind Kandidaten, keine amtliche Feststellung: Bei 10 m Pixelgröße bleiben kleine Anlagen, neue Anlagen und Verwechslungen mit Wasser, dunklen Äckern oder Dächern möglich.</p></div>
+<figure><svg viewBox="0 0 760 120" role="img" aria-label="Ablaufdiagramm"><defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6" fill="#ffd400"/></marker></defs>
+<g font-family="sans-serif" font-size="14" fill="#eef3e8" text-anchor="middle">
+<rect x="10" y="35" width="130" height="52" rx="10" fill="#14532d"/><text x="75" y="58">Sentinel-2</text><text x="75" y="77">10 m Pixel</text>
+<rect x="175" y="35" width="130" height="52" rx="10" fill="#7c2d12"/><text x="240" y="58">Vorbereitung</text><text x="240" y="77">Komposit / Szene</text>
+<rect x="340" y="35" width="130" height="52" rx="10" fill="#831843"/><text x="405" y="58">Modell</text><text x="405" y="77">Wahrscheinlichkeit</text>
+<rect x="505" y="35" width="110" height="52" rx="10" fill="#713f12"/><text x="560" y="58">Schwelle</text><text x="560" y="77">Polygon</text>
+<rect x="645" y="35" width="105" height="52" rx="10" fill="#164e63"/><text x="697" y="58">Prüfung</text><text x="697" y="77">ATKIS / VLM</text>
+<path d="M142 61 H170 M307 61 H335 M472 61 H500 M617 61 H640" stroke="#ffd400" stroke-width="3" marker-end="url(#ar)"/></g></svg><figcaption>Ablauf: vom Satellitenbild über die Wahrscheinlichkeit je Pixel zum prüfbaren Kandidatenpolygon.</figcaption></figure>
+<h3>1. Absicht und Abgrenzung</h3>
+<p>Gesucht werden bodengebundene PV-Anlagen, die im Satellitenbild als dunkle, geometrisch regelmäßige Flächen erscheinen. Dachanlagen sind ausdrücklich nicht Ziel, weil sie andere Erkennungs- und Bewertungslogik verlangen. Untersucht wurden ausgewählte TK25-Blätter als Testgebiete: Trostberg 7941, Niederviehbach 7340, Parsberg 6836, Landshut West 7438 und Blatt 8143. TK25 ist dabei nur ein praktischer Gebietszuschnitt, kein Bestandteil des Erkennungsverfahrens.</p>
+<p>Praktisch sinnvoll ist das Verfahren ab etwa 400 m² Anlagenfläche. Ein Sentinel-2-Pixel deckt 10 × 10 m = 100 m² ab; kleinere Anlagen bestehen aus wenigen, oft gemischten Pixeln und sind nicht verlässlich von anderen dunklen Flächen zu trennen.</p>
+
+<h3>2. Daten</h3>
+<h4>Sentinel-2</h4>
+<p>Sentinel-2 ist ein Erdbeobachtungssatellit des europäischen Copernicus-Programms. Verwendet werden multispektrale Bilder, also mehrere Wellenlängenbereiche („Bänder“) statt nur Rot, Grün und Blau. Für EarthPV sind es zehn Bänder: sichtbares Licht, Rotkanten- und Nahinfrarotbänder sowie kurzwelliges Infrarot. Nahinfrarot hilft, Vegetation von PV-Modulen zu unterscheiden, weil gesunde Vegetation dort stark reflektiert, Module dagegen dunkel bleiben. Das eigene U-Net nutzt vier Bänder (Rot, Grün, Blau, Nahinfrarot).</p>
+<p>Zwei Eingabeformen kommen vor: ein <b>Median-Komposit</b> aus mehreren wolkenarmen Szenen April bis September, das Wolken und Ausreißer unterdrückt, aber zeitlich mittelt; und eine <b>Einzelszene</b> mit festem Datum, die den Zustand genau dieses Tages zeigt. Das Datum steht deshalb an jeder Ebene. Eine Anlage, die erst nach dem Bilddatum gebaut wurde, kann im Bild nicht erscheinen.</p>
+<h4>ATKIS als Referenz</h4>
+<p>ATKIS ist das amtliche topographisch-kartographische Informationssystem der Vermessungsverwaltung. Zwei Ebenen werden als Referenz („Ground Truth“, also Vergleichswahrheit) genutzt: <b>Modulflächen</b> (Objektart 51002, Bauwerksfunktion Photovoltaik) beschreiben die Modulfläche selbst, <b>Anlagenflächen</b> (41002, Funktion Industrie/Gewerbe mit Primärenergie Sonne) die größere Betriebsfläche. Für ganz Bayern sind 5.091 Modul- und 4.381 Anlagenflächen lokal eingebettet (Abruf 24.12.2026, CC BY 4.0). ATKIS ist sehr gut, aber nicht absolut vollständig: Erfassungsgrenzen und Aktualisierungsverzug lassen kleine oder neue Anlagen fehlen.</p>
+<h4>OpenStreetMap und Hintergrundkarten</h4>
+<p>OpenStreetMap dient nur als Kennzeichnung „OSM-bekannt“, wenn ein Treffer mit einer dort eingetragenen Anlage übereinstimmt; die Geometrie bleibt immer die Modellgeometrie. Webkarte, DOP20-Luftbild und Esri-Satellit sind reine Hintergrundkarten zur Sichtprüfung und fließen nicht in die Modellerkennung ein.</p>
+
+<h3>3. Modell 1: EarthPV</h3>
+<p>EarthPV ist ein offenes Forschungsmodell zur weltweiten PV-Erkennung. Eingesetzt wird Version v28: ein <b>U-Net</b> zur semantischen Segmentierung mit ResNet-50-Encoder. Semantische Segmentierung bedeutet: Jedes Pixel erhält eine Klasse beziehungsweise eine Wahrscheinlichkeit „PV / nicht PV“, statt nur ein Etikett für das ganze Bild. Der Encoder wurde mit MoCo (Momentum Contrast, einem selbstüberwachten Lernverfahren auf Satellitenbildern ohne Handlabels) vortrainiert und anschließend mit rund 29.000 beschrifteten Bildausschnitten feinjustiert. Trainiert wurde mit Tversky-Verlust, der verpasste PV-Fläche stärker bestraft als Fehlalarm, also auf hohe Wiederfindungsrate zielt.</p>
+<p>EarthPV liefert zusätzlich eine Platzierungseinschätzung (bodennahe Anlage, Dach, ohne Gebäudebezug). Genutzt werden nur bodennahe und gebäudeferne Kandidaten; Dachkandidaten werden verworfen. „Strict Boden“ ist eine zusätzliche eigene Regel: kein Gebäudeüberlagerungsanteil und mindestens 400 m². Wichtig: „bodennah“ allein schließt große Hallendächer nicht sicher aus, deshalb die Strict-Regel und die Sichtprüfung.</p>
+
+<h3>4. Modell 2: eigenes U-Net</h3>
+<figure><svg viewBox="0 0 760 230" role="img" aria-label="U-Net Architektur"><g font-family="sans-serif" font-size="13" fill="#eef3e8" text-anchor="middle">
+<rect x="20" y="25" width="120" height="45" rx="8" fill="#14532d"/><text x="80" y="52">Bild-Chip</text>
+<rect x="185" y="45" width="120" height="45" rx="8" fill="#7c2d12"/><text x="245" y="72">Encoder</text>
+<rect x="330" y="70" width="110" height="45" rx="8" fill="#831843"/><text x="385" y="97">Engstelle</text>
+<rect x="465" y="45" width="120" height="45" rx="8" fill="#713f12"/><text x="525" y="72">Decoder</text>
+<rect x="625" y="25" width="120" height="45" rx="8" fill="#164e63"/><text x="685" y="52">PV-Maske</text>
+<path d="M145 55 L180 65 M310 80 L325 90 M445 90 L460 72 M590 55 L620 50" stroke="#ffd400" stroke-width="3" fill="none"/>
+<path d="M245 95 C300 185 470 185 525 95" stroke="#ff006e" stroke-width="3" fill="none" stroke-dasharray="7 5"/>
+<text x="385" y="205">Skip-Verbindungen: feine Kanten aus dem Encoder direkt in den Decoder</text></g></svg><figcaption>U-Net: Der Encoder verdichtet den Bildausschnitt zu Merkmalen, der Decoder baut daraus wieder eine flächige Maske. Skip-Verbindungen erhalten feine Grenzen.</figcaption></figure>
+<p>Das eigene Modell ist ein kompaktes U-Net, das von Grund auf mit bayerischen Daten trainiert wurde. Eingang sind Bild-Chips, also kleine quadratische Ausschnitte, mit vier Kanälen (Rot, Grün, Blau, Nahinfrarot) in fester Skalierung, damit Training und Anwendung identisch rechnen. Die Zielmaske entsteht, indem ATKIS-Modulflächen auf das Sentinel-Pixelraster übertragen („rasterisiert“) werden: Pixel innerhalb einer Modulfläche sind positiv, alle anderen negativ.</p>
+<h4>Trainingsläufe</h4>
+<table><tr><th>Lauf</th><th>Trainings-Chips</th><th>Ergebnis am Testblatt</th></tr>
+<tr><td>150 Chips</td><td>150</td><td>Niederviehbach: Precision 29 %, Recall 77 %</td></tr>
+<tr><td>500 Chips</td><td>500, unklare Chips ausgeschlossen</td><td>Niederviehbach 50 % / 84 %; Blatt 8143: 2 von 3 Kandidaten richtig, beide Anlagen gefunden</td></tr>
+<tr><td>1000 Chips</td><td>1000</td><td>Niederviehbach 43 % / 77 %; Landshut West 86 % / 87 %</td></tr>
+<tr><td>1000 Chips + manuelle Sichtung</td><td>1000, 112 unklare Chips von Hand geprüft</td><td>Niederviehbach 42 % / 81 %; Landshut West 80 % / 94 %; Blatt 8143: 2 von 7 richtig, beide Anlagen gefunden</td></tr></table>
+<p>Die Lehre daraus ist fachlich wichtig: Mehr Trainingsdaten verschieben oft nur den Arbeitspunkt (mehr Recall, weniger Precision) und verbessern nicht automatisch beides. Auch Trainingszufall (Seed, Reihenfolge) wirkt ähnlich stark wie eine kleine Datenbereinigung. Deshalb werden Läufe nur bei gleichem Datensplit, gleicher Schrittzahl und gleichen Hyperparametern verglichen. Hyperparameter sind die vor dem Training festgelegten Einstellungen wie Lernrate, Epochenzahl und Batchgröße; eine Epoche ist ein vollständiger Durchlauf durch alle Trainings-Chips.</p>
+<p>Chips in der Nähe der Testblätter wurden aus dem Training herausgehalten, damit das Modell das Testgebiet nicht schon gesehen hat („Datenleckage“). Wo ein Trainings-Chip trotzdem im Testblatt lag, ist das Ergebnis als optimistisch zu werten und wird so benannt.</p>
+
+<h3>5. Vom Pixel zum Kandidaten</h3>
+<p>Beide Modelle geben je Pixel eine Wahrscheinlichkeit zwischen 0 und 1 aus. Eine Schwelle (Threshold), hier 0,3, entscheidet: darüber PV, darunter nicht. Niedrige Schwelle findet mehr, erzeugt aber mehr Fehlalarme. Zusammenhängende PV-Pixel werden zu Polygonen zusammengefasst („polygonisiert“); sehr kleine Polygone unter 50 m² fallen weg. Benachbarte Anlagen können zu einem verbundenen Kandidaten verschmelzen; das wird als verbunden markiert statt künstlich getrennt.</p>
+<p>Der Prozentwert „ATKIS-Überlappung“ im Popup ist die Schnittfläche von Kandidat und ATKIS-Modulflächen, geteilt durch die Kandidatenfläche. 69 % heißt: 69 % des Kandidaten liegen auf amtlicher Modulfläche, 31 % daneben, etwa Wege, Grasstreifen oder die grobe 10-m-Kante.</p>
+
+<h3>6. Visuelle Prüfung (VLM)</h3>
+<p>Ein Vision-Language-Modell ist ein KI-Modell, das Bilder und Text gemeinsam verarbeitet. Es prüft das Sentinel-Bild rein visuell: Das ganze Blatt wird in überlappende Kacheln maximaler Auflösung zerlegt, in Echtfarbe und Nahinfrarot-Falschfarbe, mit Übersicht zur Orientierung und vergrößerten Randstreifen. Jede Kachel wird angesehen, auch direkt neben bereits gefundenen Anlagen. Entscheidend: Dabei wird keine Referenzkarte benutzt, sonst wäre die Prüfung nicht unabhängig. Das VLM urteilt in Klassen wie Boden-PV, möglich, unsicher oder Dach/Fehlalarm und begründet kurz. Es ist eine Aufmerksamkeitsprüfung, kein Messverfahren, und kann Anlagen übersehen.</p>
+
+<h3>7. Bewertung: Precision, Recall, IoU</h3>
+<figure><svg viewBox="0 0 520 220" role="img" aria-label="Precision Recall IoU"><g font-family="sans-serif" font-size="14" fill="#eef3e8">
+<rect x="90" y="35" width="220" height="140" fill="rgba(255,0,110,.45)" stroke="#ff006e" stroke-width="3"/>
+<rect x="210" y="75" width="220" height="140" fill="rgba(124,58,237,.45)" stroke="#a78bfa" stroke-width="3"/>
+<text x="125" y="70">Modell</text><text x="340" y="205">ATKIS</text><text x="235" y="130">Schnittmenge</text></g></svg><figcaption>Precision fragt: Wie viel der Modellfläche stimmt? Recall fragt umgekehrt: Wie viel der Referenz wurde gefunden? IoU setzt die Schnittmenge ins Verhältnis zur Vereinigung beider Flächen.</figcaption></figure>
+<p><b>Precision</b> (Genauigkeit der Treffer): Anteil richtiger Kandidaten an allen Kandidaten. <b>Recall</b> (Wiederfindungsrate): Anteil gefundener Referenzanlagen an allen Referenzanlagen. Beides wird auf Objektebene (Anlagen zählen) und Pixelebene (Flächen vergleichen) angegeben, immer mit Zähler und Nenner, weil bei wenigen Anlagen ein einzelner Fehler die Prozentzahl stark bewegt. <b>IoU</b> (Intersection over Union) vergleicht Flächenform: Schnittmenge geteilt durch Vereinigung von Modell- und Referenzfläche; 1 wäre deckungsgleich.</p>
+<p>Beispiele: EarthPV fand in Niederviehbach 90 % der ATKIS-Anlagen bei 48 % Precision, also fast alles, aber etwa jeder zweite Kandidat war Fehlalarm, oft Dach oder dunkle Fläche. In Trostberg waren es nur 50 % Recall bei 12 % Precision im Komposit; ein leichtes Testgebiet schmeichelt einem Modell, ein schweres entlarvt es. Für eine Inventarisierung ist hoher Recall mit anschließender Sichtprüfung sinnvoll; für automatische Übernahme ohne Prüfung wäre deutlich höhere Precision nötig.</p>
+
+<h3>8. Aufbau dieser Anwendung</h3>
+<p>Die Anwendung ist eine Progressive Web App (PWA): eine Webseite, die sich wie eine App installieren lässt und nach dem ersten Laden auch offline startet; Kartenkacheln brauchen weiterhin Netz. Die Karte nutzt die Bibliothek Leaflet. Alle Treffer-, ATKIS- und Rahmendaten sind lokal in der Seite eingebettet, damit Ebenen ohne Serverabfrage schnell schalten; nur TK25-Blattschnitte werden online geladen. Jede Ebene ist unabhängig schaltbar, die Legende erklärt nur aktive Ebenen, und Filter bestimmen nur, wie viele Treffer sichtbar sind, nicht ihre Symbolisierung. Für QGIS steht ein Datenpaket bereit: GeoPackage mit Vektor-Layern und Sentinel-Rasterkacheln plus GeoTIFF-Originalen.</p>
+
+<h3>9. Bibliotheken und Werkzeuge</h3>
+<table><tr><th>Werkzeug</th><th>Rolle</th></tr>
+<tr><td>PyTorch</td><td>Deep-Learning-Framework: U-Net-Training und Inferenz (Anwendung des Modells)</td></tr>
+<tr><td>TerraTorch / EarthPV</td><td>EarthPV-Modell und Pipeline für Komposit, Inferenz, Nachverarbeitung</td></tr>
+<tr><td>GeoPandas / Shapely</td><td>Vektorgeometrie: Schnittflächen, Überlappungsprozente, Flächen</td></tr>
+<tr><td>GDAL / Rasterio</td><td>Rasterdaten lesen, schreiben, GeoTIFF und GeoPackage-Rasterkacheln</td></tr>
+<tr><td>QGIS</td><td>GIS-Prüfung, Stile, GeoPackage-Kontrolle</td></tr>
+<tr><td>Leaflet</td><td>Interaktive Karte in der PWA</td></tr>
+<tr><td>NumPy</td><td>Numerische Arrays, Bild- und Maskenrechnung</td></tr></table>
+<p>„Inferenz“ heißt der Vorwärtslauf eines fertig trainierten Modells auf neuen Daten, im Gegensatz zum Training, bei dem die Gewichte angepasst werden. Gewichte sind die gelernten Zahlen des neuronalen Netzes.</p>
+
+<h3>10. Grenzen und ehrliche Einordnung</h3>
+<p>Sentinel-2 sieht 10-m-Pixel; Modulreihen, Wege und Gras innerhalb einer Anlage mischen sich in einem Pixel. Dunkle Wasserflächen, feuchte Äcker, Schatten und große Dächer ähneln PV. Komposite mitteln über Monate und können Bauphasen verwischen; Einzelszenen hängen an Wetter und Sonnenstand. ATKIS als Referenz hat Erfassungsgrenzen, OpenStreetMap ist ungleichmäßig gepflegt. Die Modelle sind auf die gezeigten Testblätter ehrlich bewertet, aber kein bayernweiter Nachweis. Nächste sinnvolle Schritte wären ein Gebäudefilter als eigener GIS-Schnitt, ein zweiter Trainingslauf mit anderem Seed zum Vergleich und größere, räumlich sauber getrennte Testgebiete.</p>
+<p>Quellen und Lizenzen: Sentinel-2 © Copernicus; ATKIS © Bayerische Vermessungsverwaltung, CC BY 4.0; Hintergrundkarten LDBV und Esri; EarthPV als offenes Forschungsmodell. Treffer sind Modellkandidaten und ersetzen keine amtliche Erfassung.</p>
+</div></div>
+<script>
+(function(){var m=document.getElementById('methodikModal');
+document.getElementById('methodikBtn').addEventListener('click',function(){m.hidden=false;});
+document.getElementById('methodikClose').addEventListener('click',function(){m.hidden=true;});
 m.addEventListener('click',function(e){if(e.target===m)m.hidden=true;});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')m.hidden=true;});})();
 </script>
@@ -2871,7 +2972,7 @@ function showGt04(animate, keepLayerState){
     paddingBottomRight:padBR, animate:!!animate});
   positionFrameLabel();
   document.getElementById('areaStatus').textContent = '';
-  document.title = 'PV-Treffer Gebiet GT 04 · v27.12-17:30';
+  document.title = 'PV-Treffer Gebiet GT 04 · v27.12-17:40';
   document.getElementById('map').setAttribute('aria-label',
     'Karte mit Gebiet GT 04, 56 TK25-Blätter bis 8544 im '
     + 'Südosten, nur bayerischer Anteil');
@@ -3150,7 +3251,7 @@ function setArea(key, fly, startView){
   document.getElementById('landshutBtn').setAttribute('aria-pressed','false');
   document.getElementById('tk8143Btn').setAttribute('aria-pressed','false');
   syncSentinelOverlay(); /* Sentinel bleibt an/aus wie eingestellt */
-  document.title = 'PV-Treffer ' + area().label + ' · v27.12-17:30';
+  document.title = 'PV-Treffer ' + area().label + ' · v27.12-17:40';
   document.getElementById('map').setAttribute('aria-label',
     'Karte der PV-Treffer im TK25-' + area().blatt);
   document.getElementById('blattName').textContent = area().blatt;
@@ -3581,7 +3682,7 @@ document.getElementById('landshutBtn').addEventListener('click',function(){
   sentinelKey='landshut'; syncSentinelOverlay();
   document.querySelectorAll('[data-area]').forEach(function(c){c.setAttribute('aria-pressed','false');});
   document.getElementById('parsbergBtn').setAttribute('aria-pressed','false');
-  document.title='PV-Treffer Landshut West 7438 \u00b7 v27.12-17:30';
+  document.title='PV-Treffer Landshut West 7438 \u00b7 v27.12-17:40';
   document.getElementById('map').setAttribute('aria-label','Karte der PV-Treffer im TK25-Blatt 7438 Landshut West');
   document.getElementById('areaInfo').textContent='Blatt 7438 Landshut West \u00b7 U-Net 1000 Chips + manuelle Sichtung \u00b7 49 Kandidaten';
   document.getElementById('vlmSummary').textContent='Muse VLM Landshut West: eigene Ebene, Bewertung nur in den Popups.';
@@ -3664,7 +3765,7 @@ document.getElementById('tk8143Btn').addEventListener('click',function(){
   document.querySelectorAll('[data-area]').forEach(function(c){c.setAttribute('aria-pressed','false');});
   document.getElementById('parsbergBtn').setAttribute('aria-pressed','false');
   document.getElementById('landshutBtn').setAttribute('aria-pressed','false');
-  document.title='PV-Treffer TK25 8143 \u00b7 v27.12-17:30';
+  document.title='PV-Treffer TK25 8143 \u00b7 v27.12-17:40';
   document.getElementById('map').setAttribute('aria-label','Karte der PV-Treffer im TK25-Blatt 8143');
   document.getElementById('areaInfo').textContent='Blatt TK25 8143 \u00b7 U-Net 500 Chips (cpu500) 3 Kandidaten \u00b7 U-Net 1000 Chips + manuelle Sichtung (cpu1000_review) 7 Kandidaten';
   document.getElementById('vlmSummary').textContent='Muse VLM-Vollscan TK25 8143 (nur Sentinel RGB+NIR, ohne Ground Truth): keine klare Freifl\u00e4chen-PV, keine neuen Treffer.';
@@ -3783,7 +3884,7 @@ function syncContextUI(){
   if (ctx === 'parsberg'){
     document.getElementById('areaInfo').textContent =
       'Blatt 6836 Parsberg · U-Net + EarthPV · Einzelszene 26.09.2026';
-    document.title = 'PV-Treffer Parsberg 6836 · v27.12-17:30';
+    document.title = 'PV-Treffer Parsberg 6836 · v27.12-17:40';
     document.getElementById('map').setAttribute('aria-label',
       'Karte der PV-Treffer im TK25-Blatt 6836 Parsberg');
   }
