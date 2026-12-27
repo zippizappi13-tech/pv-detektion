@@ -815,7 +815,8 @@ body.earthpv-off .earthpv-only{display:none!important}
  #legend{width:280px;max-width:calc(100vw - 16px);font-size:12px}
  .chip{font-size:13px;padding:6px 11px}
 }
-.sentinel-img{image-rendering:pixelated}
+.sentinel-img{image-rendering:pixelated;opacity:1}
+.leaflet-sentinel-pane{z-index:350 !important}
 .chip.area{font-size:13.5px}
 .chip.area[aria-pressed="true"]{background:#17210f;border-color:#17210f;color:#fff}
 .chip.hint{font-weight:600;color:#555;cursor:default;display:none}
@@ -1345,7 +1346,7 @@ body:not([data-context="tk8143"]) #tk8143Info{display:none!important}
 <div id="legend" class="panel collapsed">
   <div id="legendHandle" tabindex="0" aria-label="Info-Panel verschieben: am Griff ziehen oder Pfeiltasten nutzen" title="Ziehen zum Verschieben · Doppelklick: zurück an die Standardposition">
     <svg width="10" height="16" viewBox="0 0 10 16" aria-hidden="true"><circle cx="2.5" cy="2.5" r="1.6" fill="currentColor"/><circle cx="7.5" cy="2.5" r="1.6" fill="currentColor"/><circle cx="2.5" cy="8" r="1.6" fill="currentColor"/><circle cx="7.5" cy="8" r="1.6" fill="currentColor"/><circle cx="2.5" cy="13.5" r="1.6" fill="currentColor"/><circle cx="7.5" cy="13.5" r="1.6" fill="currentColor"/></svg>
-    <span>Info &amp; Legende</span><span id="version">v27.12-12:28</span><span class="spacer"></span>
+    <span>Info &amp; Legende</span><span id="version">v27.12-12:40</span><span class="spacer"></span>
     <button id="legendToggle" type="button" aria-expanded="false" aria-controls="legendBody" aria-label="Info aufklappen" title="Info aufklappen">▸</button>
   </div>
   <div id="legendBody">
@@ -1544,7 +1545,7 @@ var esri = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Wor
   maxZoom:19, attribution:'Esri, Maxar, Earthstar Geographics'});
 var webkarte = L.layerGroup([], {attribution:'Webkarte Vektor © ' + LDBV + ' · © GeoBasis-DE / BKG (Daten verändert), CC BY 4.0'});
 map.createPane('sentinelPane');
-map.getPane('sentinelPane').style.zIndex = 250;
+map.getPane('sentinelPane').style.zIndex = 350; /* ueber tilePane/MapLibre (200), unter overlayPane (400) */
 map.getPane('sentinelPane').style.pointerEvents = 'none';
 /* Zeichenreihenfolge: U-Net ueber ATKIS. ATKIS liegt als eigenes
    SVG-Overlay (#atkisOverlay, z-index 405) ueber der Karte, alle
@@ -1624,12 +1625,26 @@ function syncSentinelBtn(){
   b.setAttribute('aria-pressed', on ? 'true' : 'false');
   document.getElementById('sentinelState').textContent = on ? 'an' : 'aus';
 }
+function sentinelBounds(){ return L.latLngBounds(sentinelInfo().bounds); }
+function bringSentinelIntoView(){
+  var b = sentinelBounds();
+  if (!map.getBounds().intersects(b))
+    map.flyToBounds(b, {padding:[10,10], duration:0.9});
+}
 function ensureSentinel(){
   syncSentinelOverlay();
-  if (!map.hasLayer(sentinelGroup)) selectBase('Sentinel-2 Testbild');
+  /* Sentinel ist ein Overlay UEBER der Hintergrundkarte (Webkarte/
+     DOP20/Esri bleibt darunter), keine alternative Basiskarte.
+     Startansicht ist Gebiet GT 04, das Sentinel-Blatt des aktiven
+     Gebiets kann ausserhalb liegen -> dann dorthin fahren, sonst
+     sieht man beim Einschalten nichts. */
+  if (!map.hasLayer(sentinelGroup)) sentinelGroup.addTo(map);
+  var img = sentinelOverlay().getElement();
+  if (img && !swipeOn) img.style.clipPath = '';
+  bringSentinelIntoView();
   syncSentinelBtn();
 }
-var bases = {'DOP20 Farbe (LDBV)':dop, 'Sentinel-2 Testbild':sentinelGroup, 'Webkarte Vektor (LDBV)':webkarte, 'Esri Satellit':esri};
+var bases = {'DOP20 Farbe (LDBV)':dop, 'Webkarte Vektor (LDBV)':webkarte, 'Esri Satellit':esri}; /* Sentinel = Overlay, keine Basiskarte */
 var webkarteLoaded = false;
 function loadOnce(src, isCss){
   return new Promise(function(res, rej){
@@ -1742,7 +1757,8 @@ function positionLayersControl(){
 var shortNames = {'DOP20 Farbe (LDBV)':'DOP20', 'Webkarte Vektor (LDBV)':'Webkarte',
   'Esri Satellit':'Esri Satellit', 'Sentinel-2 Testbild':'Sentinel-2'};
 var swipeOn = false, swipePos = 0.5;
-var baseIsSentinel = false, lastBaseName = 'Webkarte Vektor (LDBV)';
+var lastBaseName = 'Webkarte Vektor (LDBV)';
+var sentinelWasOnBeforeSwipe = false;
 var swipeBtn = document.getElementById('swipeBtn');
 var swipeHandle = document.getElementById('swipeHandle');
 var swipeLabelL = document.getElementById('swipeLabelL');
@@ -1776,7 +1792,7 @@ function selectBase(name){
    werden. */
 var swipeAdding = false;
 function syncRadios(){
-  var name = (swipeOn || !baseIsSentinel) ? lastBaseName : 'Sentinel-2 Testbild';
+  var name = lastBaseName;
   var inputs = layersControl.getContainer()
     .querySelectorAll('.leaflet-control-layers-selector');
   var i = Object.keys(bases).indexOf(name);
@@ -1801,31 +1817,29 @@ function setSwipe(on){
     if (window.innerWidth < 760 && typeof menuOpen !== 'undefined' && menuOpen){
       menuOpen = false; syncMenu();
     }
-    if (baseIsSentinel) selectBase(lastBaseName);
+    sentinelWasOnBeforeSwipe = map.hasLayer(sentinelGroup);
     addSentinelForSwipe();
+    bringSentinelIntoView();
     swipeLabelL.textContent = shortNames[lastBaseName] || lastBaseName;
     updateSwipeUI();
   } else {
     var img = sentinelOverlay().getElement();
     if (img) img.style.clipPath = '';
-    if (!baseIsSentinel && map.hasLayer(sentinelGroup)) map.removeLayer(sentinelGroup);
+    /* Nur entfernen, wenn der Swipe es eingeschaltet hat; war
+       Sentinel vorher an, bleibt es als Overlay an. */
+    if (!sentinelWasOnBeforeSwipe && map.hasLayer(sentinelGroup)) map.removeLayer(sentinelGroup);
+    syncSentinelBtn();
     syncRadios();
   }
 }
 swipeBtn.addEventListener('click', function(){ setSwipe(!swipeOn); });
 map.on('baselayerchange', function(e){
   if (swipeAdding) return;
-  baseIsSentinel = (e.layer === sentinelGroup);
-  if (!baseIsSentinel){
-    lastBaseName = e.name;
-    swipeLabelL.textContent = shortNames[e.name] || e.name;
-    if (swipeOn) addSentinelForSwipe();
-    updateSwipeUI();
-  } else if (swipeOn){
-    setSwipe(false);
-  } else {
-    syncSentinelOverlay();
-  }
+  lastBaseName = e.name;
+  swipeLabelL.textContent = shortNames[e.name] || e.name;
+  /* Sentinel-Overlay bleibt ueber der neuen Basiskarte liegen. */
+  if (swipeOn) addSentinelForSwipe();
+  updateSwipeUI();
   syncRadios();
 });
 map.on('move zoom resize', updateSwipeUI);
@@ -2836,7 +2850,7 @@ function showGt04(animate, keepLayerState){
   positionFrameLabel();
   document.getElementById('areaStatus').textContent =
     'Gebiet GT 04 · bis 8544 im Südosten · 56 TK25-Blätter · nur Bayern';
-  document.title = 'PV-Treffer Gebiet GT 04 · v27.12-12:28';
+  document.title = 'PV-Treffer Gebiet GT 04 · v27.12-12:40';
   document.getElementById('map').setAttribute('aria-label',
     'Karte mit Gebiet GT 04, 56 TK25-Blätter bis 8544 im '
     + 'Südosten, nur bayerischer Anteil');
@@ -3111,7 +3125,7 @@ function setArea(key, fly, startView){
   document.getElementById('landshutBtn').setAttribute('aria-pressed','false');
   document.getElementById('tk8143Btn').setAttribute('aria-pressed','false');
   syncSentinelOverlay(); /* Sentinel bleibt an/aus wie eingestellt */
-  document.title = 'PV-Treffer ' + area().label + ' · v27.12-12:28';
+  document.title = 'PV-Treffer ' + area().label + ' · v27.12-12:40';
   document.getElementById('map').setAttribute('aria-label',
     'Karte der PV-Treffer im TK25-' + area().blatt);
   document.getElementById('blattName').textContent = area().blatt;
@@ -3542,7 +3556,7 @@ document.getElementById('landshutBtn').addEventListener('click',function(){
   sentinelKey='landshut'; syncSentinelOverlay();
   document.querySelectorAll('[data-area]').forEach(function(c){c.setAttribute('aria-pressed','false');});
   document.getElementById('parsbergBtn').setAttribute('aria-pressed','false');
-  document.title='PV-Treffer Landshut West 7438 \u00b7 v27.12-12:28';
+  document.title='PV-Treffer Landshut West 7438 \u00b7 v27.12-12:40';
   document.getElementById('map').setAttribute('aria-label','Karte der PV-Treffer im TK25-Blatt 7438 Landshut West');
   document.getElementById('areaInfo').textContent='Blatt 7438 Landshut West \u00b7 U-Net 1000 Chips + manuelle Sichtung \u00b7 49 Kandidaten';
   document.getElementById('vlmSummary').textContent='Muse VLM Landshut West: eigene Ebene, Bewertung nur in den Popups.';
@@ -3625,7 +3639,7 @@ document.getElementById('tk8143Btn').addEventListener('click',function(){
   document.querySelectorAll('[data-area]').forEach(function(c){c.setAttribute('aria-pressed','false');});
   document.getElementById('parsbergBtn').setAttribute('aria-pressed','false');
   document.getElementById('landshutBtn').setAttribute('aria-pressed','false');
-  document.title='PV-Treffer TK25 8143 \u00b7 v27.12-12:28';
+  document.title='PV-Treffer TK25 8143 \u00b7 v27.12-12:40';
   document.getElementById('map').setAttribute('aria-label','Karte der PV-Treffer im TK25-Blatt 8143');
   document.getElementById('areaInfo').textContent='Blatt TK25 8143 \u00b7 U-Net 500 Chips (cpu500) 3 Kandidaten \u00b7 U-Net 1000 Chips + manuelle Sichtung (cpu1000_review) 7 Kandidaten';
   document.getElementById('vlmSummary').textContent='Muse VLM-Vollscan TK25 8143 (nur Sentinel RGB+NIR, ohne Ground Truth): keine klare Freifl\u00e4chen-PV, keine neuen Treffer.';
@@ -3715,10 +3729,13 @@ document.addEventListener('keydown', function(e){
   if (!areaList.hidden) setAreaList(false);
 });
 
-/* Sentinel-Schalter: aus = zurück zur vorherigen Basiskarte
-   (DOP20/Webkarte/Esri), an = Sentinel-Bild des Gebiets. */
+/* Sentinel-Schalter: Overlay ueber der Hintergrundkarte an/aus.
+   Die Basiskarte (Webkarte/DOP20/Esri) bleibt darunter bestehen. */
 document.getElementById('sentinelBtn').addEventListener('click',function(){
-  if (map.hasLayer(sentinelGroup)) selectBase(lastBaseName);
+  if (swipeOn){ /* aus Swipe heraus: Sentinel voll anzeigen */
+    setSwipe(false);
+    ensureSentinel();
+  } else if (map.hasLayer(sentinelGroup)) map.removeLayer(sentinelGroup);
   else ensureSentinel();
   syncSentinelBtn();
 });
@@ -3741,7 +3758,7 @@ function syncContextUI(){
   if (ctx === 'parsberg'){
     document.getElementById('areaInfo').textContent =
       'Blatt 6836 Parsberg · U-Net + EarthPV · Einzelszene 26.09.2026';
-    document.title = 'PV-Treffer Parsberg 6836 · v27.12-12:28';
+    document.title = 'PV-Treffer Parsberg 6836 · v27.12-12:40';
     document.getElementById('map').setAttribute('aria-label',
       'Karte der PV-Treffer im TK25-Blatt 6836 Parsberg');
   }
