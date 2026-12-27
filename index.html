@@ -1241,9 +1241,9 @@ body:not([data-context="tk8143"]) #tk8143Info{display:none!important}
          <span class="grow"><span class="lname">U-Net 1000 Chips + manuelle Sichtung</span><span class="lsub">cpu1000_review · Einzelszene 29.09.2026 · 66 Kandidaten</span></span>
          <span class="switch" aria-hidden="true"></span><b id="unetNiedState" class="sr-only">aus</b>
        </button>
-       <button id="parsUnetBtn" class="layer-row ctx-pars" aria-pressed="false" title="ATKIS-U-Net Parsberg (Einzelszene 26.09.2026) ein-/ausblenden">
+       <button id="parsUnetBtn" class="layer-row ctx-pars" aria-pressed="false" title="ATKIS-U-Net Parsberg 150 Chips (Einzelszene 26.09.2026) ein-/ausblenden">
          <span class="swatch sw-parsunet" aria-hidden="true"></span>
-         <span class="grow"><span class="lname">U-Net Parsberg</span><span class="lsub">Einzelszene 26.09.2026</span></span>
+         <span class="grow"><span class="lname">U-Net 150 Chips</span><span class="lsub">Erstes Modell · Einzelszene 26.09.2026 · 69 Kandidaten</span></span>
          <span class="switch" aria-hidden="true"></span><b id="parsUnetState" class="sr-only">aus</b>
        </button>
        <button id="parsEarthBtn" class="layer-row ctx-pars" aria-pressed="false" title="EarthPV Parsberg September (Einzelszene 26.09.2026) ein-/ausblenden">
@@ -1380,7 +1380,7 @@ body:not([data-context="tk8143"]) #tk8143Info{display:none!important}
 <div id="legend" class="panel collapsed">
   <div id="legendHandle" tabindex="0" aria-label="Info-Panel verschieben: am Griff ziehen oder Pfeiltasten nutzen" title="Ziehen zum Verschieben · Doppelklick: zurück an die Standardposition">
     <svg width="10" height="16" viewBox="0 0 10 16" aria-hidden="true"><circle cx="2.5" cy="2.5" r="1.6" fill="currentColor"/><circle cx="7.5" cy="2.5" r="1.6" fill="currentColor"/><circle cx="2.5" cy="8" r="1.6" fill="currentColor"/><circle cx="7.5" cy="8" r="1.6" fill="currentColor"/><circle cx="2.5" cy="13.5" r="1.6" fill="currentColor"/><circle cx="7.5" cy="13.5" r="1.6" fill="currentColor"/></svg>
-    <span>Info &amp; Legende</span><span id="version">v27.12-17:42</span><span class="spacer"></span>
+    <span>Info &amp; Legende</span><span id="version">v27.12-17:44</span><span class="spacer"></span>
     <button id="legendToggle" type="button" aria-expanded="false" aria-controls="legendBody" aria-label="Info aufklappen" title="Info aufklappen">▸</button>
   </div>
   <div id="legendBody">
@@ -2985,7 +2985,7 @@ function showGt04(animate, keepLayerState){
     paddingBottomRight:padBR, animate:!!animate});
   positionFrameLabel();
   document.getElementById('areaStatus').textContent = '';
-  document.title = 'PV-Treffer Gebiet GT 04 · v27.12-17:42';
+  document.title = 'PV-Treffer Gebiet GT 04 · v27.12-17:44';
   document.getElementById('map').setAttribute('aria-label',
     'Karte mit Gebiet GT 04, 56 TK25-Blätter bis 8544 im '
     + 'Südosten, nur bayerischer Anteil');
@@ -3264,7 +3264,7 @@ function setArea(key, fly, startView){
   document.getElementById('landshutBtn').setAttribute('aria-pressed','false');
   document.getElementById('tk8143Btn').setAttribute('aria-pressed','false');
   syncSentinelOverlay(); /* Sentinel bleibt an/aus wie eingestellt */
-  document.title = 'PV-Treffer ' + area().label + ' · v27.12-17:42';
+  document.title = 'PV-Treffer ' + area().label + ' · v27.12-17:44';
   document.getElementById('map').setAttribute('aria-label',
     'Karte der PV-Treffer im TK25-' + area().blatt);
   document.getElementById('blattName').textContent = area().blatt;
@@ -3602,7 +3602,7 @@ function parsLayer(data, color, dash, title, pane){
     }});
 }
 var parsUnetOn=false, parsEarthOn=false; /* Start: aus */
-var parsUnetLayer=parsLayer(DATA_PARSBERG_UNET,'#FF2020',null,'U-Net Parsberg','unetPane');
+var parsUnetLayer=parsLayer(DATA_PARSBERG_UNET,'#FF2020',null,'U-Net 150 Chips Parsberg','unetPane');
 var parsEarthLayer=parsLayer(DATA_PARSBERG_EARTHPV,'#FF006E','7 5','EarthPV Parsberg');
 function syncPars(){
   var active=extraSheet==='parsberg';
@@ -3695,7 +3695,7 @@ document.getElementById('landshutBtn').addEventListener('click',function(){
   sentinelKey='landshut'; syncSentinelOverlay();
   document.querySelectorAll('[data-area]').forEach(function(c){c.setAttribute('aria-pressed','false');});
   document.getElementById('parsbergBtn').setAttribute('aria-pressed','false');
-  document.title='PV-Treffer Landshut West 7438 \u00b7 v27.12-17:42';
+  document.title='PV-Treffer Landshut West 7438 \u00b7 v27.12-17:44';
   document.getElementById('map').setAttribute('aria-label','Karte der PV-Treffer im TK25-Blatt 7438 Landshut West');
   document.getElementById('areaInfo').textContent='Blatt 7438 Landshut West \u00b7 U-Net 1000 Chips + manuelle Sichtung \u00b7 49 Kandidaten';
   document.getElementById('vlmSummary').textContent='Muse VLM Landshut West: eigene Ebene, Bewertung nur in den Popups.';
@@ -3778,7 +3778,7 @@ document.getElementById('tk8143Btn').addEventListener('click',function(){
   document.querySelectorAll('[data-area]').forEach(function(c){c.setAttribute('aria-pressed','false');});
   document.getElementById('parsbergBtn').setAttribute('aria-pressed','false');
   document.getElementById('landshutBtn').setAttribute('aria-pressed','false');
-  document.title='PV-Treffer TK25 8143 \u00b7 v27.12-17:42';
+  document.title='PV-Treffer TK25 8143 \u00b7 v27.12-17:44';
   document.getElementById('map').setAttribute('aria-label','Karte der PV-Treffer im TK25-Blatt 8143');
   document.getElementById('areaInfo').textContent='Blatt TK25 8143 \u00b7 U-Net 500 Chips (cpu500) 3 Kandidaten \u00b7 U-Net 1000 Chips + manuelle Sichtung (cpu1000_review) 7 Kandidaten';
   document.getElementById('vlmSummary').textContent='Muse VLM-Vollscan TK25 8143 (nur Sentinel RGB+NIR, ohne Ground Truth): keine klare Freifl\u00e4chen-PV, keine neuen Treffer.';
@@ -3897,7 +3897,7 @@ function syncContextUI(){
   if (ctx === 'parsberg'){
     document.getElementById('areaInfo').textContent =
       'Blatt 6836 Parsberg · U-Net + EarthPV · Einzelszene 26.09.2026';
-    document.title = 'PV-Treffer Parsberg 6836 · v27.12-17:42';
+    document.title = 'PV-Treffer Parsberg 6836 · v27.12-17:44';
     document.getElementById('map').setAttribute('aria-label',
       'Karte der PV-Treffer im TK25-Blatt 6836 Parsberg');
   }
@@ -3930,7 +3930,7 @@ var GENERIC_HITS = [
   ctx:function(){return currentArea==='niederviehbach' && !extraSheet;}},
  {btn:'vlmScanBtn', color:'#111111', label:'VLM-Vollscan A–G', layer:function(){return vlmScanLayer;}, points:true,
   ctx:function(){return currentArea==='niederviehbach' && !extraSheet;}},
- {btn:'parsUnetBtn', color:'#FF2020', label:'U-Net Parsberg', layer:function(){return parsUnetLayer;},
+ {btn:'parsUnetBtn', color:'#FF2020', label:'U-Net 150 Chips Parsberg', layer:function(){return parsUnetLayer;},
   ctx:function(){return extraSheet==='parsberg';}},
  {btn:'parsEarthBtn', color:'#FF006E', label:'EarthPV Parsberg', layer:function(){return parsEarthLayer;},
   ctx:function(){return extraSheet==='parsberg';}},
@@ -4121,12 +4121,12 @@ showGt04(false, true);
  var box=document.getElementById('dynamicLegend');
  var info={
   sepBtn:['EarthPV September','Magenta gestrichelt = EarthPV-Treffer aus der Einzelszene 26.09.2026.'],
-  unetNiedBtn:['U-Net Niederviehbach','Signalgelb durchgezogen = U-Net-Treffer (1000 Trainingsbilder, manuell geprüfte Auswahl).'],
-  parsUnetBtn:['U-Net Parsberg','Rot durchgezogen = U-Net-Treffer in Parsberg.'],
+  unetNiedBtn:['U-Net Niederviehbach · 1000 Chips + manuelle Sichtung','Signalgelb durchgezogen = U-Net-Treffer (1000 Trainingsbilder, manuell geprüfte Auswahl).'],
+  parsUnetBtn:['U-Net Parsberg · 150 Chips','Rot durchgezogen = U-Net-Treffer in Parsberg (erstes Modell, 150 Trainingsbilder).'],
   parsEarthBtn:['EarthPV Parsberg','Magenta gestrichelt = EarthPV-Treffer in Parsberg.'],
-  landUnetBtn:['U-Net Landshut West','Signalorange durchgezogen = U-Net-Treffer in Landshut West.'],
+  landUnetBtn:['U-Net Landshut West · 1000 Chips + manuelle Sichtung','Signalorange durchgezogen = U-Net-Treffer in Landshut West (1000 Trainingsbilder, manuell geprüfte Auswahl).'],
   landVlmBtn:['VLM-Marker Landshut','Schwarzer Pin mit gelbem Rand und Zahl = VLM-Markierung im Sentinel-Bild (visuelle Prüfung). Antippen zeigt die Einschätzung.'],
-  tk8143UnetBtn:['U-Net TK25 8143 · 1000 Chips','Violett durchgezogen = U-Net-Treffer mit 1000 Trainingsbildern.'],
+  tk8143UnetBtn:['U-Net TK25 8143 · 1000 Chips + manuelle Sichtung','Violett durchgezogen = U-Net-Treffer mit 1000 Trainingsbildern, manuell geprüfte Auswahl.'],
   tk8143Unet500Btn:['U-Net TK25 8143 · 500 Chips','Rotorange gestrichelt = U-Net-Treffer mit 500 Trainingsbildern.'],
   vlmScanBtn:['VLM-Vollscan A–G','Schwarzer Pin mit gelbem Rand und Buchstabe = VLM-Markierung aus dem Durchsuchen des Sentinel-Bildes (visuelle Prüfung). Antippen zeigt die Einschätzung.'],
   tk25Btn:['TK25-Blattschnitte','Gelb durchgezogen = Grenzen der amtlichen Kartenblätter (TK25) in Bayern. Ein Blatt antippen zeigt Nummer und Namen.'],
