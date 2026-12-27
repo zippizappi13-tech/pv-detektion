@@ -740,6 +740,8 @@ body.earthpv-off .earthpv-only{display:none!important}
 .cat-sw.vlm-moeglich{border-color:#12803c;background:#d9f0e0}
 .cat-sw.vlm-unsicher{border-color:#d97706;background:#fef3c7}
 .cat-sw.vlm-dach{border-color:#374151;background:#e5e7eb}
+.cat-sw.vlm-alle{border-color:#12803c;background:linear-gradient(90deg,#12803c 0 25%,#d9f0e0 25% 50%,#fef3c7 50% 75%,#e5e7eb 75%)}
+.filter-hint{font-size:11.5px;font-weight:600;color:#66755e;margin:2px 2px 5px;line-height:1.35}
 .leg-sub{margin-left:28px;font-size:11.5px}
 .leg-note{margin-left:28px;font-size:11px;opacity:.75;line-height:1.35}
 #note{color:#444;margin-top:3px}
@@ -1310,19 +1312,21 @@ body:not([data-context="tk8143"]) #tk8143Info{display:none!important}
      </div>
      <div id="filterBody">
        <span id="count" aria-live="polite"></span>
+       <div class="filter-hint">Kategorie wählen = nur diese Treffer. Aktiven Button erneut drücken = aus, dann keine Treffer. Beide Gruppen (EarthPV + VLM) müssen an sein.</div>
+       <div class="subhead">EarthPV-Kategorie</div>
        <div class="chip-row" id="filterRow" role="group" aria-label="Filter">
-         <button class="chip" data-filter="alle" aria-pressed="false"><span class="cat-sw alle" aria-hidden="true"></span>Alle <span class="n" data-count="alle"></span></button>
-         <button class="chip" data-filter="strict" aria-pressed="false"><span class="cat-sw strict" aria-hidden="true"></span>Strict Boden <span class="n" data-count="strict"></span></button>
-         <button class="chip" data-filter="osm" aria-pressed="false"><span class="cat-sw osm" aria-hidden="true"></span>OSM-bekannt <span class="n" data-count="osm"></span></button>
-         <button class="chip" data-filter="neu" aria-pressed="false"><span class="cat-sw neu" aria-hidden="true"></span>Neu <span class="n" data-count="neu"></span></button>
+         <button class="chip" data-filter="alle" aria-pressed="true" title="Alle EarthPV-Treffer; erneut drücken blendet alle aus"><span class="cat-sw alle" aria-hidden="true"></span>Alle <span class="n" data-count="alle"></span></button>
+         <button class="chip" data-filter="strict" aria-pressed="false" title="Nur diese Kategorie; erneut drücken = aus, keine Treffer"><span class="cat-sw strict" aria-hidden="true"></span>Strict Boden <span class="n" data-count="strict"></span></button>
+         <button class="chip" data-filter="osm" aria-pressed="false" title="Nur diese Kategorie; erneut drücken = aus, keine Treffer"><span class="cat-sw osm" aria-hidden="true"></span>OSM-bekannt <span class="n" data-count="osm"></span></button>
+         <button class="chip" data-filter="neu" aria-pressed="false" title="Nur diese Kategorie; erneut drücken = aus, keine Treffer"><span class="cat-sw neu" aria-hidden="true"></span>Neu <span class="n" data-count="neu"></span></button>
        </div>
-       <div class="subhead">VLM-Einschätzung (nur Sentinel)</div>
+       <div class="subhead">VLM-Einschätzung (nur Sentinel) · erneut drücken = aus</div>
        <div class="chip-row" id="vlmRow" role="group" aria-label="Filter nach Muse VLM-Einschätzung, nur Sentinel">
-         <button class="chip vlm" data-vlm="alle" aria-pressed="false">Alle <span class="n" data-vlm-count="alle">(42)</span></button>
-         <button class="chip vlm" data-vlm="boden" aria-pressed="false"><span class="cat-sw vlm-boden" aria-hidden="true"></span>Boden-PV <span class="n" data-vlm-count="boden">(16)</span></button>
-         <button class="chip vlm" data-vlm="moeglich" aria-pressed="false"><span class="cat-sw vlm-moeglich" aria-hidden="true"></span>Möglich <span class="n" data-vlm-count="moeglich">(2)</span></button>
-         <button class="chip vlm" data-vlm="unsicher" aria-pressed="false"><span class="cat-sw vlm-unsicher" aria-hidden="true"></span>Unsicher <span class="n" data-vlm-count="unsicher">(3)</span></button>
-         <button class="chip vlm" data-vlm="dach" aria-pressed="false"><span class="cat-sw vlm-dach" aria-hidden="true"></span>Dach/Fehlalarm <span class="n" data-vlm-count="dach">(22)</span></button>
+         <button class="chip vlm" data-vlm="alle" aria-pressed="true" title="Alle VLM-Kategorien; erneut drücken blendet alle aus"><span class="cat-sw vlm-alle" aria-hidden="true"></span>Alle <span class="n" data-vlm-count="alle">(42)</span></button>
+         <button class="chip vlm" data-vlm="boden" aria-pressed="false" title="Nur diese VLM-Kategorie; erneut drücken = aus, keine Treffer"><span class="cat-sw vlm-boden" aria-hidden="true"></span>Boden-PV <span class="n" data-vlm-count="boden">(16)</span></button>
+         <button class="chip vlm" data-vlm="moeglich" aria-pressed="false" title="Nur diese VLM-Kategorie; erneut drücken = aus, keine Treffer"><span class="cat-sw vlm-moeglich" aria-hidden="true"></span>Möglich <span class="n" data-vlm-count="moeglich">(2)</span></button>
+         <button class="chip vlm" data-vlm="unsicher" aria-pressed="false" title="Nur diese VLM-Kategorie; erneut drücken = aus, keine Treffer"><span class="cat-sw vlm-unsicher" aria-hidden="true"></span>Unsicher <span class="n" data-vlm-count="unsicher">(3)</span></button>
+         <button class="chip vlm" data-vlm="dach" aria-pressed="false" title="Nur diese VLM-Kategorie; erneut drücken = aus, keine Treffer"><span class="cat-sw vlm-dach" aria-hidden="true"></span>Dach/Fehlalarm <span class="n" data-vlm-count="dach">(22)</span></button>
        </div>
        <div class="filter-actions">
          <button id="numBtn" aria-pressed="false" title="Nummern-Symbole auf den Polygonen ein- oder ausblenden">Nummern: aus</button>
@@ -1369,7 +1373,7 @@ body:not([data-context="tk8143"]) #tk8143Info{display:none!important}
 <div id="legend" class="panel collapsed">
   <div id="legendHandle" tabindex="0" aria-label="Info-Panel verschieben: am Griff ziehen oder Pfeiltasten nutzen" title="Ziehen zum Verschieben · Doppelklick: zurück an die Standardposition">
     <svg width="10" height="16" viewBox="0 0 10 16" aria-hidden="true"><circle cx="2.5" cy="2.5" r="1.6" fill="currentColor"/><circle cx="7.5" cy="2.5" r="1.6" fill="currentColor"/><circle cx="2.5" cy="8" r="1.6" fill="currentColor"/><circle cx="7.5" cy="8" r="1.6" fill="currentColor"/><circle cx="2.5" cy="13.5" r="1.6" fill="currentColor"/><circle cx="7.5" cy="13.5" r="1.6" fill="currentColor"/></svg>
-    <span>Info &amp; Legende</span><span id="version">v27.12-15:15</span><span class="spacer"></span>
+    <span>Info &amp; Legende</span><span id="version">v27.12-15:20</span><span class="spacer"></span>
     <button id="legendToggle" type="button" aria-expanded="false" aria-controls="legendBody" aria-label="Info aufklappen" title="Info aufklappen">▸</button>
   </div>
   <div id="legendBody">
@@ -1970,14 +1974,15 @@ var VLM_NIEDERVIEHBACH = {
 };
 var VLM_ALL = {niederviehbach: VLM_NIEDERVIEHBACH, trostberg: VLM_TROSTBERG};
 function vlmFor(a, id){ return VLM_ALL[a.vlmKey][id]; }
-var vlmFilter = null; /* Start: kein VLM-Filter aktiv */
+var vlmFilter = 'alle'; /* Start: Alle; erneut druecken = aus = keine Treffer */
 var labelsVisible = false;   /* Nummern-Symbole standardmäßig aus */
 var earthPvOn = false;       /* ATKIS-Test: EarthPV startet aus, oben zuschaltbar */
 /* Treffer-Bereich (Filter + Liste): auf dem Handy standardmäßig
    eingeklappt, damit die Karte groß bleibt; am Desktop offen. */
 var trefferOpen = true; /* Filter-Bereich erscheint mit EarthPV, startet offen */
 function vlmMatches(f){
-  if (!vlmFilter || vlmFilter === 'alle') return true;
+  if (!vlmFilter) return false;
+  if (vlmFilter === 'alle') return true;
   var kat = vlmFor(area(), f.properties.candidate_id).kat;
   if (vlmFilter === 'dach') return kat === 'dach' || kat === 'fehlalarm';
   return kat === vlmFilter;
@@ -2853,7 +2858,7 @@ function showGt04(animate, keepLayerState){
   positionFrameLabel();
   document.getElementById('areaStatus').textContent =
     'Gebiet GT 04 · bis 8544 im Südosten · 56 TK25-Blätter · nur Bayern';
-  document.title = 'PV-Treffer Gebiet GT 04 · v27.12-15:15';
+  document.title = 'PV-Treffer Gebiet GT 04 · v27.12-15:20';
   document.getElementById('map').setAttribute('aria-label',
     'Karte mit Gebiet GT 04, 56 TK25-Blätter bis 8544 im '
     + 'Südosten, nur bayerischer Anteil');
@@ -3008,6 +3013,7 @@ document.getElementById('vlmScanBtn').addEventListener('click', function(){
 });
 
 function matches(f, filter){
+  if (!filter) return false;
   var p = f.properties;
   if (filter==='strict') return p.strict;
   if (filter==='osm') return !!p.osm_matched_id;
@@ -3061,7 +3067,7 @@ function focusItem(id){
   }, 60);
   if (window.innerWidth < 760) toggleSheet(false);
 }
-var currentFilter = null; /* Start: kein Filter aktiv */
+var currentFilter = 'alle'; /* Start: Alle; erneut druecken = aus = keine Treffer */
 function applyFilter(filter){
   currentFilter = filter;
   document.querySelectorAll('[data-filter]').forEach(function(c){
@@ -3080,19 +3086,21 @@ function applyFilter(filter){
       if (map.hasLayer(it.label)) map.removeLayer(it.label);
     }
   });
-  document.getElementById('count').textContent = shown + ' von ' + items.length + ' Treffern';
+  document.getElementById('count').textContent = (!currentFilter || !vlmFilter)
+    ? '0 Treffer – kein Filter aktiv (Button drücken zum Einblenden)'
+    : shown + ' von ' + items.length + ' Treffern';
   document.getElementById('sheetTitle').textContent = 'Treffer ' + area().label + ' (' + shown + ')';
   renderList(filter);
   syncTrefferUI();
 }
 document.querySelectorAll('[data-filter]').forEach(function(c){
-  c.addEventListener('click', function(){ if (earthPvOn) applyFilter(c.dataset.filter); });
+  c.addEventListener('click', function(){ if (earthPvOn) applyFilter(currentFilter===c.dataset.filter ? null : c.dataset.filter); });
 });
 document.querySelectorAll('[data-vlm]').forEach(function(c){
   c.addEventListener('click', function(){
     /* Unabhaengig von EarthPV: Auswahl immer moeglich, auch wenn
        EarthPV aus ist (Polygone/Liste bleiben dann aus). */
-    vlmFilter = c.dataset.vlm;
+    vlmFilter = (vlmFilter===c.dataset.vlm ? null : c.dataset.vlm);
     document.querySelectorAll('[data-vlm]').forEach(function(x){
       x.setAttribute('aria-pressed', x.dataset.vlm===vlmFilter ? 'true' : 'false');
     });
@@ -3128,7 +3136,7 @@ function setArea(key, fly, startView){
   document.getElementById('landshutBtn').setAttribute('aria-pressed','false');
   document.getElementById('tk8143Btn').setAttribute('aria-pressed','false');
   syncSentinelOverlay(); /* Sentinel bleibt an/aus wie eingestellt */
-  document.title = 'PV-Treffer ' + area().label + ' · v27.12-15:15';
+  document.title = 'PV-Treffer ' + area().label + ' · v27.12-15:20';
   document.getElementById('map').setAttribute('aria-label',
     'Karte der PV-Treffer im TK25-' + area().blatt);
   document.getElementById('blattName').textContent = area().blatt;
@@ -3559,7 +3567,7 @@ document.getElementById('landshutBtn').addEventListener('click',function(){
   sentinelKey='landshut'; syncSentinelOverlay();
   document.querySelectorAll('[data-area]').forEach(function(c){c.setAttribute('aria-pressed','false');});
   document.getElementById('parsbergBtn').setAttribute('aria-pressed','false');
-  document.title='PV-Treffer Landshut West 7438 \u00b7 v27.12-15:15';
+  document.title='PV-Treffer Landshut West 7438 \u00b7 v27.12-15:20';
   document.getElementById('map').setAttribute('aria-label','Karte der PV-Treffer im TK25-Blatt 7438 Landshut West');
   document.getElementById('areaInfo').textContent='Blatt 7438 Landshut West \u00b7 U-Net 1000 Chips + manuelle Sichtung \u00b7 49 Kandidaten';
   document.getElementById('vlmSummary').textContent='Muse VLM Landshut West: eigene Ebene, Bewertung nur in den Popups.';
@@ -3642,7 +3650,7 @@ document.getElementById('tk8143Btn').addEventListener('click',function(){
   document.querySelectorAll('[data-area]').forEach(function(c){c.setAttribute('aria-pressed','false');});
   document.getElementById('parsbergBtn').setAttribute('aria-pressed','false');
   document.getElementById('landshutBtn').setAttribute('aria-pressed','false');
-  document.title='PV-Treffer TK25 8143 \u00b7 v27.12-15:15';
+  document.title='PV-Treffer TK25 8143 \u00b7 v27.12-15:20';
   document.getElementById('map').setAttribute('aria-label','Karte der PV-Treffer im TK25-Blatt 8143');
   document.getElementById('areaInfo').textContent='Blatt TK25 8143 \u00b7 U-Net 500 Chips (cpu500) 3 Kandidaten \u00b7 U-Net 1000 Chips + manuelle Sichtung (cpu1000_review) 7 Kandidaten';
   document.getElementById('vlmSummary').textContent='Muse VLM-Vollscan TK25 8143 (nur Sentinel RGB+NIR, ohne Ground Truth): keine klare Freifl\u00e4chen-PV, keine neuen Treffer.';
@@ -3761,7 +3769,7 @@ function syncContextUI(){
   if (ctx === 'parsberg'){
     document.getElementById('areaInfo').textContent =
       'Blatt 6836 Parsberg · U-Net + EarthPV · Einzelszene 26.09.2026';
-    document.title = 'PV-Treffer Parsberg 6836 · v27.12-15:15';
+    document.title = 'PV-Treffer Parsberg 6836 · v27.12-15:20';
     document.getElementById('map').setAttribute('aria-label',
       'Karte der PV-Treffer im TK25-Blatt 6836 Parsberg');
   }
@@ -3802,15 +3810,11 @@ showGt04(false, true);
      var r=document.createElement('div'); r.className='leg-row leg-sub';
      var w=document.createElement('span'); w.className='swatch'; w.style.borderColor=c[0]; r.appendChild(w);
      var x=document.createElement('span'); x.textContent=c[1]; r.appendChild(x); box.appendChild(r);});
-    var sel=document.querySelector('[data-vlm][aria-pressed="true"]');
-    if(sel && sel.dataset.vlm!=='alle'){
-     var names={boden:['#12803c','#12803c','VLM: Boden-PV'],moeglich:['#12803c','#d9f0e0','VLM: Möglich'],unsicher:['#d97706','#fef3c7','VLM: Unsicher'],dach:['#374151','#e5e7eb','VLM: Dach/Fehlalarm']};
-     var c=names[sel.dataset.vlm];
-     if(c){var r2=document.createElement('div'); r2.className='leg-row leg-sub';
-      var w2=document.createElement('span'); w2.className='swatch'; w2.style.borderColor=c[0]; w2.style.background=c[1]; r2.appendChild(w2);
-      var x2=document.createElement('span'); x2.textContent=c[2]+' (Badge-Farbe)'; r2.appendChild(x2); box.appendChild(r2);
-      var note=document.createElement('div'); note.className='leg-note'; note.textContent='VLM färbt die Geometrie nicht um; Randfarbe bleibt EarthPV-Kategorie.'; box.appendChild(note);}
-    }
+    [['#12803c','#12803c','VLM: Boden-PV'],['#12803c','#d9f0e0','VLM: Möglich'],['#d97706','#fef3c7','VLM: Unsicher'],['#374151','#e5e7eb','VLM: Dach/Fehlalarm']].forEach(function(c){
+     var r2=document.createElement('div'); r2.className='leg-row leg-sub';
+     var w2=document.createElement('span'); w2.className='swatch'; w2.style.borderColor=c[0]; w2.style.background=c[1]; r2.appendChild(w2);
+     var x2=document.createElement('span'); x2.textContent=c[2]+' (Badge-Farbe)'; r2.appendChild(x2); box.appendChild(r2);});
+    var note=document.createElement('div'); note.className='leg-note'; note.textContent='VLM färbt die Geometrie nicht um; Randfarbe bleibt EarthPV-Kategorie.'; box.appendChild(note);
    }});
   if(!any)box.innerHTML='<div class="leg-empty">Keine Ebene aktiv</div>';
  }
