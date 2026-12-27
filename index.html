@@ -1192,6 +1192,15 @@ body:not([data-context="tk8143"]) #tk8143Info{display:none!important}
 #map.leaflet-container{touch-action:none}
 #topbar,#mapMenu{pointer-events:none}
 #menuPanel,#mapMenuBtn,#mapMenuBody,#legend,#sheet,#zoomCtl{pointer-events:auto}
+/* Popup ueber ATKIS: Pane liegt im Dokumentkoerper (siehe JS), damit sie
+   nicht unter dem festen ATKIS-Overlay (z 405) landet. Explizit sichtbar
+   und ohne bildschirmfuellende transformierte Flaeche (0x0, overflow
+   visible) - die fruehere inset:0-Flaeche wurde auf dem Geraet nicht
+   zuverlaessig gemalt, das Popup blieb unsichtbar. Swipe-Griff z 950 und
+   Panels z 1000 bleiben darueber. */
+body > .leaflet-popup-pane{position:fixed;left:0;top:0;width:0;height:0;
+  overflow:visible;z-index:940;pointer-events:none;transform-origin:0 0}
+body > .leaflet-popup-pane .leaflet-popup{opacity:1!important;visibility:visible;pointer-events:auto}
 </style>
 </head>
 <body>
@@ -1390,7 +1399,7 @@ body:not([data-context="tk8143"]) #tk8143Info{display:none!important}
 <div id="legend" class="panel collapsed">
   <div id="legendHandle" tabindex="0" aria-label="Info-Panel verschieben: am Griff ziehen oder Pfeiltasten nutzen" title="Ziehen zum Verschieben · Doppelklick: zurück an die Standardposition">
     <svg width="10" height="16" viewBox="0 0 10 16" aria-hidden="true"><circle cx="2.5" cy="2.5" r="1.6" fill="currentColor"/><circle cx="7.5" cy="2.5" r="1.6" fill="currentColor"/><circle cx="2.5" cy="8" r="1.6" fill="currentColor"/><circle cx="7.5" cy="8" r="1.6" fill="currentColor"/><circle cx="2.5" cy="13.5" r="1.6" fill="currentColor"/><circle cx="7.5" cy="13.5" r="1.6" fill="currentColor"/></svg>
-    <span>Info &amp; Legende</span><span id="version">v27.12-23:14</span><span class="spacer"></span>
+    <span>Info &amp; Legende</span><span id="version">v27.12-23:36</span><span class="spacer"></span>
     <button id="legendToggle" type="button" aria-expanded="false" aria-controls="legendBody" aria-label="Info aufklappen" title="Info aufklappen">▸</button>
   </div>
   <div id="legendBody">
@@ -1679,10 +1688,24 @@ var map = L.map('map', {zoomControl:false, zoomSnap:0.1}); /* Zoom-Tasten unten 
 (function(){
   var pp = map.getPane('popupPane'), mp = map.getPane('mapPane');
   document.body.appendChild(pp);
-  pp.style.position = 'fixed'; pp.style.inset = '0';
+  pp.style.position = 'fixed'; pp.style.left = '0'; pp.style.top = '0';
+  pp.style.width = '0'; pp.style.height = '0'; pp.style.overflow = 'visible';
   pp.style.zIndex = 940; pp.style.pointerEvents = 'none';
+  pp.style.transformOrigin = '0 0';
   function syncPopupPane(){ pp.style.transform = mp.style.transform; }
-  map.on('move zoom viewreset zoomanim popupopen', syncPopupPane);
+  /* Auch moveend/zoomend/resize: der letzte Transform-Schritt einer
+     Pan-/Zoom-/AutoPan-Animation darf nicht verpasst werden, sonst
+     steht das Popup an der alten Stelle (ggf. ausserhalb des Bilds).
+     Nach dem Oeffnen zusaetzlich per rAF nachziehen, falls AutoPan
+     erst im naechsten Frame pan't. */
+  map.on('move moveend zoom zoomend viewreset zoomanim resize popupopen',
+         syncPopupPane);
+  map.on('popupopen', function(){
+    requestAnimationFrame(syncPopupPane);
+    setTimeout(syncPopupPane, 60);
+    setTimeout(syncPopupPane, 320);
+  });
+  window.__syncPopupPane = syncPopupPane;
   syncPopupPane();
 })();
 /* Startansicht (ATKIS-Test): Zoom 13 auf den Nordrand-Komplex bei
@@ -3024,7 +3047,7 @@ function showGt04(animate, keepLayerState){
     paddingBottomRight:padBR, animate:!!animate});
   positionFrameLabel();
   document.getElementById('areaStatus').textContent = '';
-  document.title = 'PV-Treffer Gebiet GT 04 · v27.12-23:14';
+  document.title = 'PV-Treffer Gebiet GT 04 · v27.12-23:36';
   document.getElementById('map').setAttribute('aria-label',
     'Karte mit Gebiet GT 04, 56 TK25-Blätter bis 8544 im '
     + 'Südosten, nur bayerischer Anteil');
@@ -3226,7 +3249,12 @@ function focusItem(id){
     paddingBottomRight:[window.innerWidth < 760 ? 12 : 396, 12]});
   setTimeout(function(){
     var anchor = L.latLng(b.getNorth(), it.latlng[1]);
-    L.popup(popOpts).setLatLng(anchor).setContent(it.html).openOn(map);
+    /* closeOnClick aus: der Tipp auf den Listenpunkt darf das Popup
+       nicht gleich wieder schliessen (Klick faellt nach dem Schliessen
+       der Liste auf die Karte durch). Schliessen per X. */
+    L.popup(Object.assign({}, popOpts, {closeOnClick:false}))
+      .setLatLng(anchor).setContent(it.html).openOn(map);
+    if (window.__syncPopupPane) window.__syncPopupPane();
     map.once('popupclose', function(){
       if (selectedId === id) setSelected(null);
     });
@@ -3303,7 +3331,7 @@ function setArea(key, fly, startView){
   document.getElementById('landshutBtn').setAttribute('aria-pressed','false');
   document.getElementById('tk8143Btn').setAttribute('aria-pressed','false');
   syncSentinelOverlay(); /* Sentinel bleibt an/aus wie eingestellt */
-  document.title = 'PV-Treffer ' + area().label + ' · v27.12-23:14';
+  document.title = 'PV-Treffer ' + area().label + ' · v27.12-23:36';
   document.getElementById('map').setAttribute('aria-label',
     'Karte der PV-Treffer im TK25-' + area().blatt);
   document.getElementById('blattName').textContent = area().blatt;
@@ -3735,7 +3763,7 @@ document.getElementById('landshutBtn').addEventListener('click',function(){
   sentinelKey='landshut'; syncSentinelOverlay();
   document.querySelectorAll('[data-area]').forEach(function(c){c.setAttribute('aria-pressed','false');});
   document.getElementById('parsbergBtn').setAttribute('aria-pressed','false');
-  document.title='PV-Treffer Landshut West 7438 \u00b7 v27.12-23:14';
+  document.title='PV-Treffer Landshut West 7438 \u00b7 v27.12-23:36';
   document.getElementById('map').setAttribute('aria-label','Karte der PV-Treffer im TK25-Blatt 7438 Landshut West');
   document.getElementById('areaInfo').textContent='Blatt 7438 Landshut West \u00b7 U-Net 1000 Chips + manuelle Sichtung \u00b7 49 Kandidaten';
   document.getElementById('vlmSummary').textContent='Muse VLM Landshut West: eigene Ebene, Bewertung nur in den Popups.';
@@ -3818,7 +3846,7 @@ document.getElementById('tk8143Btn').addEventListener('click',function(){
   document.querySelectorAll('[data-area]').forEach(function(c){c.setAttribute('aria-pressed','false');});
   document.getElementById('parsbergBtn').setAttribute('aria-pressed','false');
   document.getElementById('landshutBtn').setAttribute('aria-pressed','false');
-  document.title='PV-Treffer TK25 8143 \u00b7 v27.12-23:14';
+  document.title='PV-Treffer TK25 8143 \u00b7 v27.12-23:36';
   document.getElementById('map').setAttribute('aria-label','Karte der PV-Treffer im TK25-Blatt 8143');
   document.getElementById('areaInfo').textContent='Blatt TK25 8143 \u00b7 U-Net 500 Chips (cpu500) 3 Kandidaten \u00b7 U-Net 1000 Chips + manuelle Sichtung (cpu1000_review) 7 Kandidaten';
   document.getElementById('vlmSummary').textContent='Muse VLM-Vollscan TK25 8143 (nur Sentinel RGB+NIR, ohne Ground Truth): keine klare Freifl\u00e4chen-PV, keine neuen Treffer.';
@@ -3937,7 +3965,7 @@ function syncContextUI(){
   if (ctx === 'parsberg'){
     document.getElementById('areaInfo').textContent =
       'Blatt 6836 Parsberg · U-Net + EarthPV · Einzelszene 26.09.2026';
-    document.title = 'PV-Treffer Parsberg 6836 · v27.12-23:14';
+    document.title = 'PV-Treffer Parsberg 6836 · v27.12-23:36';
     document.getElementById('map').setAttribute('aria-label',
       'Karte der PV-Treffer im TK25-Blatt 6836 Parsberg');
   }
@@ -4120,19 +4148,29 @@ function renderGenericList(earthActive, actives){
 }
 function focusGeneric(g,f){
   var ll=featLatLon(f);
-  map.flyTo(ll, Math.max(map.getZoom(),15), {duration:0.6});
-  setTimeout(function(){
+  if (window.innerWidth<760) toggleSheet(false);
+  var opened=false;
+  function openIt(){
+    if (opened) return; opened=true;
     var sub=null;
     g.subs.forEach(function(x){ if(x.feature===f) sub=x; });
-    if (sub && sub.getPopup()) L.popup(popOpts).setLatLng(ll)
-      .setContent(sub.getPopup().getContent()).openOn(map);
+    var content=null;
+    if (sub && sub.getPopup()) content=sub.getPopup().getContent();
     else g.layer().eachLayer(function(x){
-      if (x.getLatLng && Math.abs(x.getLatLng().lat-ll[0])<1e-9
-          && Math.abs(x.getLatLng().lng-ll[1])<1e-9 && x.getPopup)
-        x.openPopup();
+      if (!content && x.getLatLng && Math.abs(x.getLatLng().lat-ll[0])<1e-9
+          && Math.abs(x.getLatLng().lng-ll[1])<1e-9 && x.getPopup && x.getPopup())
+        content=x.getPopup().getContent();
     });
-  },650);
-  if (window.innerWidth<760) toggleSheet(false);
+    if (content) L.popup(Object.assign({}, popOpts, {closeOnClick:false}))
+      .setLatLng(ll).setContent(content).openOn(map);
+    if (window.__syncPopupPane) window.__syncPopupPane();
+  }
+  /* Erst nach dem Flug oeffnen: ein fester 650-ms-Timer konnte vor dem
+     Ende von flyTo/AutoPan feuern, dann stand das Popup falsch bzw.
+     wurde von der laufenden Animation verschluckt. */
+  map.once('moveend', function(){ setTimeout(openIt, 30); });
+  setTimeout(openIt, 1100); /* Fallback, falls kein moveend kommt */
+  map.flyTo(ll, Math.max(map.getZoom(),15), {duration:0.6});
 }
 /* Alle Sync-Wege laufen durch syncGenericHits */
 ['applyFilter','syncSep','syncUnetNied','syncPars','syncLandshut',
