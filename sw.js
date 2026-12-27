@@ -1,5 +1,5 @@
-const CACHE = 'pv-detektion-v15';
-const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon.svg'];
+const CACHE = 'pv-detektion-v17';
+const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon.svg', 'data/sentinel_sep_nied.js', 'data/sentinel_sep_pars.js', 'data/sentinel_20260929_nied.js', 'data/sentinel_landshut.js', 'data/sentinel_tk8143.js'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
 });
