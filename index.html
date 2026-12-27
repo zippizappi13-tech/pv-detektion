@@ -1390,7 +1390,7 @@ body:not([data-context="tk8143"]) #tk8143Info{display:none!important}
 <div id="legend" class="panel collapsed">
   <div id="legendHandle" tabindex="0" aria-label="Info-Panel verschieben: am Griff ziehen oder Pfeiltasten nutzen" title="Ziehen zum Verschieben · Doppelklick: zurück an die Standardposition">
     <svg width="10" height="16" viewBox="0 0 10 16" aria-hidden="true"><circle cx="2.5" cy="2.5" r="1.6" fill="currentColor"/><circle cx="7.5" cy="2.5" r="1.6" fill="currentColor"/><circle cx="2.5" cy="8" r="1.6" fill="currentColor"/><circle cx="7.5" cy="8" r="1.6" fill="currentColor"/><circle cx="2.5" cy="13.5" r="1.6" fill="currentColor"/><circle cx="7.5" cy="13.5" r="1.6" fill="currentColor"/></svg>
-    <span>Info &amp; Legende</span><span id="version">v27.12-21:24</span><span class="spacer"></span>
+    <span>Info &amp; Legende</span><span id="version">v27.12-23:14</span><span class="spacer"></span>
     <button id="legendToggle" type="button" aria-expanded="false" aria-controls="legendBody" aria-label="Info aufklappen" title="Info aufklappen">▸</button>
   </div>
   <div id="legendBody">
@@ -1474,12 +1474,23 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')m.hidden=tru
 <p>Die Lehre daraus ist fachlich wichtig: Mehr Trainingsdaten verschieben oft nur den Arbeitspunkt (mehr Recall, weniger Precision) und verbessern nicht automatisch beides. Auch Trainingszufall (Seed, Reihenfolge) wirkt ähnlich stark wie eine kleine Datenbereinigung. Deshalb werden Läufe nur bei gleichem Datensplit, gleicher Schrittzahl und gleichen Hyperparametern verglichen. Hyperparameter sind die vor dem Training festgelegten Einstellungen wie Lernrate, Epochenzahl und Batchgröße; eine Epoche ist ein vollständiger Durchlauf durch alle Trainings-Chips.</p>
 <p>Chips in der Nähe der Testblätter wurden aus dem Training herausgehalten, damit das Modell das Testgebiet nicht schon gesehen hat („Datenleckage“). Wo ein Trainings-Chip trotzdem im Testblatt lag, ist das Ergebnis als optimistisch zu werten und wird so benannt.</p>
 
+<h4>Kritische Hebel am eigenen U-Net (nicht bewiesen)</h4>
+<p>Die folgenden Punkte sind eine ehrliche Kritik an den eigenen Einstellungen — Hebel und Hypothesen, keine bewiesenen Verbesserungen. Es werden keine Ergebniszahlen vorweggenommen; die Testläufe laufen separat und zählen nur als kontrollierter Vergleich (gleicher Datensplit, gleiche Schrittzahl, mehrere Seeds, Bewertung auf ganzen Blättern).</p>
+<ul>
+<li><b>Doppelte Recall-Betonung:</b> Die Verlustfunktion kombiniert Binary Cross-Entropy mit <code>pos_weight</code> bis 15 (übersehene PV-Pixel zählen bis fünfzehnfach) und Dice-Verlust, der zusätzlich auf Überlappung drängt. Dice geht aber schon mit Klassenungleichgewicht um — beides zusammen betont den Recall doppelt und kann Über-Segmentierung und Precision-Verlust erzeugen. Als Test ist <code>pos_weight</code> 3–5 statt 15 vorgesehen, bewertet über Precision, Recall, IoU und Schwellenkurve gemeinsam.</li>
+<li><b>75-%-Fokus gegen reale Fläche:</b> Bei positiven Chips werden 75 % der Trainingsausschnitte so gewählt, dass PV enthalten ist. Damit ist die im Training erlebte Grundhäufigkeit (Prior) von PV weit höher als in der realen Landschaft, wo PV selten ist. Das Modell „erwartet“ PV und meldet eher Fehlalarme. Gegengewicht sind schwierige Negativ-Chips (Industriedächer, Gewächshäuser, Wasser/Moor, dunkle Äcker, versiegelte Flächen); ob weniger Fokus oder mehr schwierige Negative hilft, ist offen.</li>
+<li><b>Rezeptives Feld nur ca. 400 m:</b> Die Chipgröße 224 × 224 Pixel (2,24 km) ist nicht der Kontext, den eine Pixelvorhersage nutzt. Das rezeptive Feld — der Bildbereich, der einen Ausgabepixel beeinflussen kann — liegt bei ca. 40 × 40 Pixeln, also rund 400 × 400 m. Mehr Kontext über eine zusätzliche Encoderstufe (E5) oder dilatierte Faltungen (Kerne mit Lücken) ist eine Option, aber mit Overfitting-Risiko bei der kleinen Chipzahl und möglichem Verlust feiner Anlagen.</li>
+<li><b>Voll-konvolutionell, 128 zu 224:</b> Das Netz hat keine Schicht mit fester Eingabegröße. Trainiert wird auf 128×128-Ausschnitten, angewendet auf 224×224-Kacheln mit denselben Gewichten. Die größere Kachel vergrößert den Kontext je Pixel nicht, sie verringert nur Kachelränder.</li>
+<li><b>TTA 4-fach als Test:</b> Bisher mittelt die Inferenz zwei Ansichten (Original und gespiegelt). Vier Spiegelungen zu mitteln könnte Grenzen stabilisieren, kleine Anlagen aber auch verwischen und kostet rund doppelte Rechenzeit. Entschieden wird das nur am selben Modell mit gleicher Schwelle auf denselben Testblättern.</li>
+</ul>
+<p>Unabhängig davon bleibt die visuelle VLM-Prüfung des ganzen Blatts Teil der Gesamtmethodik; sie ist in Abschnitt 6 beschrieben und ist weder Trainingslabel des U-Nets noch Ersatz für diese kontrollierten Tests.</p>
+
 <h3>5. Vom Pixel zum Kandidaten</h3>
 <p>Beide Modelle geben je Pixel eine Wahrscheinlichkeit zwischen 0 und 1 aus. Eine Schwelle (Threshold), hier 0,3, entscheidet: darüber PV, darunter nicht. Niedrige Schwelle findet mehr, erzeugt aber mehr Fehlalarme. Zusammenhängende PV-Pixel werden zu Polygonen zusammengefasst („polygonisiert“); sehr kleine Polygone unter 50 m² fallen weg. Benachbarte Anlagen können zu einem verbundenen Kandidaten verschmelzen; das wird als verbunden markiert statt künstlich getrennt.</p>
 <p>Der Prozentwert „ATKIS-Überlappung“ im Popup ist die Schnittfläche von Kandidat und ATKIS-Modulflächen, geteilt durch die Kandidatenfläche. 69 % heißt: 69 % des Kandidaten liegen auf amtlicher Modulfläche, 31 % daneben, etwa Wege, Grasstreifen oder die grobe 10-m-Kante.</p>
 
 <h3>6. Visuelle Prüfung (VLM)</h3>
-<p>Ein Vision-Language-Modell ist ein KI-Modell, das Bilder und Text gemeinsam verarbeitet. Es prüft das Sentinel-Bild rein visuell: Das ganze Blatt wird in überlappende Kacheln maximaler Auflösung zerlegt, in Echtfarbe und Nahinfrarot-Falschfarbe, mit Übersicht zur Orientierung und vergrößerten Randstreifen. Jede Kachel wird angesehen, auch direkt neben bereits gefundenen Anlagen. Entscheidend: Dabei wird keine Referenzkarte benutzt, sonst wäre die Prüfung nicht unabhängig. Das VLM urteilt in Klassen wie Boden-PV, möglich, unsicher oder Dach/Fehlalarm und begründet kurz. Es ist eine Aufmerksamkeitsprüfung, kein Messverfahren, und kann Anlagen übersehen.</p>
+<p>Ein Vision-Language-Modell ist ein KI-Modell, das Bilder und Text gemeinsam verarbeitet. Es prüft das Sentinel-Bild rein visuell: Das ganze Blatt wird in überlappende Kacheln maximaler Auflösung zerlegt, in Echtfarbe und Nahinfrarot-Falschfarbe, mit Übersicht zur Orientierung und vergrößerten Randstreifen. Jede Kachel wird angesehen, auch direkt neben bereits gefundenen Anlagen. Entscheidend: Dabei wird keine Referenzkarte benutzt, sonst wäre die Prüfung nicht unabhängig. Das VLM urteilt in Klassen wie Boden-PV, möglich, unsicher oder Dach/Fehlalarm und begründet kurz. Es ist eine Aufmerksamkeitsprüfung, kein Messverfahren, und kann Anlagen übersehen. Im Gesamtverfahren steht diese VLM-Prüfung neben EarthPV und dem eigenen U-Net (Abschnitt 4, inklusive der dort genannten kritischen Hebel): Sie liefert keine Trainingslabels für das U-Net und ersetzt keine kontrollierten Modelltests.</p>
 
 <h3>7. Bewertung: Precision, Recall, IoU</h3>
 <figure><svg viewBox="0 0 520 220" role="img" aria-label="Precision Recall IoU"><g font-family="sans-serif" font-size="14" fill="#eef3e8">
@@ -1504,7 +1515,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')m.hidden=tru
 <p>„Inferenz“ heißt der Vorwärtslauf eines fertig trainierten Modells auf neuen Daten, im Gegensatz zum Training, bei dem die Gewichte angepasst werden. Gewichte sind die gelernten Zahlen des neuronalen Netzes.</p>
 
 <h3>10. Grenzen und ehrliche Einordnung</h3>
-<p>Sentinel-2 sieht 10-m-Pixel; Modulreihen, Wege und Gras innerhalb einer Anlage mischen sich in einem Pixel. Dunkle Wasserflächen, feuchte Äcker, Schatten und große Dächer ähneln PV. Komposite mitteln über Monate und können Bauphasen verwischen; Einzelszenen hängen an Wetter und Sonnenstand. ATKIS als Referenz hat Erfassungsgrenzen, OpenStreetMap ist ungleichmäßig gepflegt. Die Modelle sind auf die gezeigten Testblätter ehrlich bewertet, aber kein bayernweiter Nachweis. Nächste sinnvolle Schritte wären ein Gebäudefilter als eigener GIS-Schnitt, ein zweiter Trainingslauf mit anderem Seed zum Vergleich und größere, räumlich sauber getrennte Testgebiete.</p>
+<p>Sentinel-2 sieht 10-m-Pixel; Modulreihen, Wege und Gras innerhalb einer Anlage mischen sich in einem Pixel. Dunkle Wasserflächen, feuchte Äcker, Schatten und große Dächer ähneln PV. Komposite mitteln über Monate und können Bauphasen verwischen; Einzelszenen hängen an Wetter und Sonnenstand. ATKIS als Referenz hat Erfassungsgrenzen, OpenStreetMap ist ungleichmäßig gepflegt. Die Modelle sind auf die gezeigten Testblätter ehrlich bewertet, aber kein bayernweiter Nachweis. Nächste sinnvolle Schritte wären ein Gebäudefilter als eigener GIS-Schnitt, ein zweiter Trainingslauf mit anderem Seed zum Vergleich und größere, räumlich sauber getrennte Testgebiete. Dazu kommen die in Abschnitt 4 genannten, noch nicht bewiesenen Hebel als getrennte Tests: <code>pos_weight</code> 3–5 statt 15, 75-%-Fokus und schwierige Negativ-Chips, TTA 4-fach sowie E5/dilatierte Faltungen gegen das kleine rezeptive Feld von ca. 400 m.</p>
 <p>Quellen und Lizenzen: Sentinel-2 © Copernicus; ATKIS © Bayerische Vermessungsverwaltung, CC BY 4.0; Hintergrundkarten LDBV und Esri; EarthPV als offenes Forschungsmodell. Treffer sind Modellkandidaten und ersetzen keine amtliche Erfassung.</p>
 </div></div>
 <script>
@@ -3013,7 +3024,7 @@ function showGt04(animate, keepLayerState){
     paddingBottomRight:padBR, animate:!!animate});
   positionFrameLabel();
   document.getElementById('areaStatus').textContent = '';
-  document.title = 'PV-Treffer Gebiet GT 04 · v27.12-21:24';
+  document.title = 'PV-Treffer Gebiet GT 04 · v27.12-23:14';
   document.getElementById('map').setAttribute('aria-label',
     'Karte mit Gebiet GT 04, 56 TK25-Blätter bis 8544 im '
     + 'Südosten, nur bayerischer Anteil');
@@ -3292,7 +3303,7 @@ function setArea(key, fly, startView){
   document.getElementById('landshutBtn').setAttribute('aria-pressed','false');
   document.getElementById('tk8143Btn').setAttribute('aria-pressed','false');
   syncSentinelOverlay(); /* Sentinel bleibt an/aus wie eingestellt */
-  document.title = 'PV-Treffer ' + area().label + ' · v27.12-21:24';
+  document.title = 'PV-Treffer ' + area().label + ' · v27.12-23:14';
   document.getElementById('map').setAttribute('aria-label',
     'Karte der PV-Treffer im TK25-' + area().blatt);
   document.getElementById('blattName').textContent = area().blatt;
@@ -3724,7 +3735,7 @@ document.getElementById('landshutBtn').addEventListener('click',function(){
   sentinelKey='landshut'; syncSentinelOverlay();
   document.querySelectorAll('[data-area]').forEach(function(c){c.setAttribute('aria-pressed','false');});
   document.getElementById('parsbergBtn').setAttribute('aria-pressed','false');
-  document.title='PV-Treffer Landshut West 7438 \u00b7 v27.12-21:24';
+  document.title='PV-Treffer Landshut West 7438 \u00b7 v27.12-23:14';
   document.getElementById('map').setAttribute('aria-label','Karte der PV-Treffer im TK25-Blatt 7438 Landshut West');
   document.getElementById('areaInfo').textContent='Blatt 7438 Landshut West \u00b7 U-Net 1000 Chips + manuelle Sichtung \u00b7 49 Kandidaten';
   document.getElementById('vlmSummary').textContent='Muse VLM Landshut West: eigene Ebene, Bewertung nur in den Popups.';
@@ -3807,7 +3818,7 @@ document.getElementById('tk8143Btn').addEventListener('click',function(){
   document.querySelectorAll('[data-area]').forEach(function(c){c.setAttribute('aria-pressed','false');});
   document.getElementById('parsbergBtn').setAttribute('aria-pressed','false');
   document.getElementById('landshutBtn').setAttribute('aria-pressed','false');
-  document.title='PV-Treffer TK25 8143 \u00b7 v27.12-21:24';
+  document.title='PV-Treffer TK25 8143 \u00b7 v27.12-23:14';
   document.getElementById('map').setAttribute('aria-label','Karte der PV-Treffer im TK25-Blatt 8143');
   document.getElementById('areaInfo').textContent='Blatt TK25 8143 \u00b7 U-Net 500 Chips (cpu500) 3 Kandidaten \u00b7 U-Net 1000 Chips + manuelle Sichtung (cpu1000_review) 7 Kandidaten';
   document.getElementById('vlmSummary').textContent='Muse VLM-Vollscan TK25 8143 (nur Sentinel RGB+NIR, ohne Ground Truth): keine klare Freifl\u00e4chen-PV, keine neuen Treffer.';
@@ -3926,7 +3937,7 @@ function syncContextUI(){
   if (ctx === 'parsberg'){
     document.getElementById('areaInfo').textContent =
       'Blatt 6836 Parsberg · U-Net + EarthPV · Einzelszene 26.09.2026';
-    document.title = 'PV-Treffer Parsberg 6836 · v27.12-21:24';
+    document.title = 'PV-Treffer Parsberg 6836 · v27.12-23:14';
     document.getElementById('map').setAttribute('aria-label',
       'Karte der PV-Treffer im TK25-Blatt 6836 Parsberg');
   }
