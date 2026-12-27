@@ -727,6 +727,7 @@ body.earthpv-off .earthpv-only{display:none!important}
 #legendHandle svg{flex:0 0 auto;opacity:.55}
 #legendHandle .dragHint{font-weight:600;font-size:11px;color:#666}
 #legend.dragging{box-shadow:0 6px 24px rgba(0,0,0,.4)}
+.leg-row{display:flex;align-items:center;gap:8px;padding:2px 0}.leg-row .swatch{flex:0 0 auto;width:20px;height:13px;border-radius:3px;border:3px solid #888}.leg-empty{opacity:.75}
 #legendBody{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:5px 10px 7px}
 .sw{display:inline-block;width:14px;height:10px;border-radius:2px;vertical-align:-1px;margin-right:5px;border:3px solid;background:transparent}
 .sw.g{border-color:#0b6e31}.sw.o{border-color:#c75b00}.sw.b{border-color:#1565d8}
@@ -1357,12 +1358,12 @@ body:not([data-context="tk8143"]) #tk8143Info{display:none!important}
 <div id="legend" class="panel collapsed">
   <div id="legendHandle" tabindex="0" aria-label="Info-Panel verschieben: am Griff ziehen oder Pfeiltasten nutzen" title="Ziehen zum Verschieben · Doppelklick: zurück an die Standardposition">
     <svg width="10" height="16" viewBox="0 0 10 16" aria-hidden="true"><circle cx="2.5" cy="2.5" r="1.6" fill="currentColor"/><circle cx="7.5" cy="2.5" r="1.6" fill="currentColor"/><circle cx="2.5" cy="8" r="1.6" fill="currentColor"/><circle cx="7.5" cy="8" r="1.6" fill="currentColor"/><circle cx="2.5" cy="13.5" r="1.6" fill="currentColor"/><circle cx="7.5" cy="13.5" r="1.6" fill="currentColor"/></svg>
-    <span>Info &amp; Legende</span><span id="version">v27.12-12:56</span><span class="spacer"></span>
+    <span>Info &amp; Legende</span><span id="version">v27.12-13:55</span><span class="spacer"></span>
     <button id="legendToggle" type="button" aria-expanded="false" aria-controls="legendBody" aria-label="Info aufklappen" title="Info aufklappen">▸</button>
   </div>
   <div id="legendBody">
-  <div><span class="sw" style="border-color:#0f766e;background:rgba(20,184,166,.28)"></span><b>Gebiet GT 04</b> (türkis): 56 TK25-Blätter, Zeilen 78–85, Spalten 38–44, Ecken 7838 Albaching (Nordwesten), 7844 (Nordosten), 8538 (Südwesten) und 8544 Funtensee (Südosten). Gefüllt ist nur der bayerische Anteil (ca. 4.400 km²; 23 Blätter ganz, 21 teilweise in Bayern, 12 ohne Bayern-Anteil: 7844, 7944, 8044, 8438–8441, 8538–8542). Gestrichelt sind die gedachten TK-Grenzen außerhalb Bayerns, sie bleiben leer. Noch kein Modelllauf für Gebiet GT 04 gestartet.</div>
-  <!-- Platzhalter für JS-Referenzen; Info & Legende zeigt nur Gebiet GT 04 -->
+  <div id="dynamicLegend"></div>
+  <!-- Platzhalter für JS-Referenzen -->
   <div hidden><span id="blattName"></span><div id="areaInfo"></div><div id="vlmSummary"></div><div id="vlmScanInfo"></div><div id="note"></div><div id="sepInfo"></div><div id="unetNiedInfo"></div><div id="parsbergInfo"></div><div id="landshutInfo"></div><div id="tk8143Info"></div></div>
   </div>
 </div>
@@ -2841,7 +2842,7 @@ function showGt04(animate, keepLayerState){
   positionFrameLabel();
   document.getElementById('areaStatus').textContent =
     'Gebiet GT 04 · bis 8544 im Südosten · 56 TK25-Blätter · nur Bayern';
-  document.title = 'PV-Treffer Gebiet GT 04 · v27.12-12:56';
+  document.title = 'PV-Treffer Gebiet GT 04 · v27.12-13:55';
   document.getElementById('map').setAttribute('aria-label',
     'Karte mit Gebiet GT 04, 56 TK25-Blätter bis 8544 im '
     + 'Südosten, nur bayerischer Anteil');
@@ -3116,7 +3117,7 @@ function setArea(key, fly, startView){
   document.getElementById('landshutBtn').setAttribute('aria-pressed','false');
   document.getElementById('tk8143Btn').setAttribute('aria-pressed','false');
   syncSentinelOverlay(); /* Sentinel bleibt an/aus wie eingestellt */
-  document.title = 'PV-Treffer ' + area().label + ' · v27.12-12:56';
+  document.title = 'PV-Treffer ' + area().label + ' · v27.12-13:55';
   document.getElementById('map').setAttribute('aria-label',
     'Karte der PV-Treffer im TK25-' + area().blatt);
   document.getElementById('blattName').textContent = area().blatt;
@@ -3547,7 +3548,7 @@ document.getElementById('landshutBtn').addEventListener('click',function(){
   sentinelKey='landshut'; syncSentinelOverlay();
   document.querySelectorAll('[data-area]').forEach(function(c){c.setAttribute('aria-pressed','false');});
   document.getElementById('parsbergBtn').setAttribute('aria-pressed','false');
-  document.title='PV-Treffer Landshut West 7438 \u00b7 v27.12-12:56';
+  document.title='PV-Treffer Landshut West 7438 \u00b7 v27.12-13:55';
   document.getElementById('map').setAttribute('aria-label','Karte der PV-Treffer im TK25-Blatt 7438 Landshut West');
   document.getElementById('areaInfo').textContent='Blatt 7438 Landshut West \u00b7 U-Net 1000 Chips + manuelle Sichtung \u00b7 49 Kandidaten';
   document.getElementById('vlmSummary').textContent='Muse VLM Landshut West: eigene Ebene, Bewertung nur in den Popups.';
@@ -3630,7 +3631,7 @@ document.getElementById('tk8143Btn').addEventListener('click',function(){
   document.querySelectorAll('[data-area]').forEach(function(c){c.setAttribute('aria-pressed','false');});
   document.getElementById('parsbergBtn').setAttribute('aria-pressed','false');
   document.getElementById('landshutBtn').setAttribute('aria-pressed','false');
-  document.title='PV-Treffer TK25 8143 \u00b7 v27.12-12:56';
+  document.title='PV-Treffer TK25 8143 \u00b7 v27.12-13:55';
   document.getElementById('map').setAttribute('aria-label','Karte der PV-Treffer im TK25-Blatt 8143');
   document.getElementById('areaInfo').textContent='Blatt TK25 8143 \u00b7 U-Net 500 Chips (cpu500) 3 Kandidaten \u00b7 U-Net 1000 Chips + manuelle Sichtung (cpu1000_review) 7 Kandidaten';
   document.getElementById('vlmSummary').textContent='Muse VLM-Vollscan TK25 8143 (nur Sentinel RGB+NIR, ohne Ground Truth): keine klare Freifl\u00e4chen-PV, keine neuen Treffer.';
@@ -3749,7 +3750,7 @@ function syncContextUI(){
   if (ctx === 'parsberg'){
     document.getElementById('areaInfo').textContent =
       'Blatt 6836 Parsberg · U-Net + EarthPV · Einzelszene 26.09.2026';
-    document.title = 'PV-Treffer Parsberg 6836 · v27.12-12:56';
+    document.title = 'PV-Treffer Parsberg 6836 · v27.12-13:55';
     document.getElementById('map').setAttribute('aria-label',
       'Karte der PV-Treffer im TK25-Blatt 6836 Parsberg');
   }
@@ -3773,6 +3774,25 @@ if (window.innerWidth >= 760) toggleSheet(true);
    nur die Basiskarte (LDBV Webkarte) ist an. Die Modellgebiete bleiben oben
    unter "Gebiet" waehlbar, jede Ebene wird von Hand eingeschaltet. */
 showGt04(false, true);
+
+/* Dynamische Legende: nur aktive Ebenen */
+(function(){
+ var ids=['earthPvBtn','sepBtn','unetNiedBtn','parsUnetBtn','parsEarthBtn','landUnetBtn','landVlmBtn','tk8143UnetBtn','tk8143Unet500Btn','vlmScanBtn','tk25Btn','gt04Btn','atkisModulBtn','atkisAnlageBtn','sentinelBtn','swipeBtn'];
+ var box=document.getElementById('dynamicLegend');
+ function render(){
+  box.innerHTML=''; var any=false;
+  ids.forEach(function(id){var b=document.getElementById(id); if(!b||b.getAttribute('aria-pressed')!=='true')return;
+   if(b.offsetParent===null && getComputedStyle(b).display==='none')return;
+   any=true; var row=document.createElement('div'); row.className='leg-row';
+   var sw=b.querySelector('.swatch,.scan-sw'); if(sw)row.appendChild(sw.cloneNode(true));
+   var lab=b.querySelector('.lname'); var t=document.createElement('span'); t.textContent=lab?lab.textContent:id; row.appendChild(t); box.appendChild(row);});
+  if(!any)box.innerHTML='<div class="leg-empty">Keine Ebene aktiv</div>';
+ }
+ ids.forEach(function(id){var b=document.getElementById(id); if(b)new MutationObserver(render).observe(b,{attributes:true,attributeFilter:['aria-pressed']});});
+ new MutationObserver(render).observe(document.body,{attributes:true,attributeFilter:['data-context']});
+ var sl=document.getElementById('sentinelLabel'); if(sl)new MutationObserver(render).observe(sl,{childList:true,characterData:true,subtree:true});
+ render();
+})();
 </script>
 <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}</script></body>
 </html>
