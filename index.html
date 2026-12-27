@@ -950,6 +950,11 @@ body.earthpv-off .earthpv-only{display:none!important}
 #tk25Status.is-error{color:#991b1b}
 .layer-row:focus-visible,.chip:focus-visible,#menuBtn:focus-visible,.base-seg button:focus-visible{outline:3px solid #1565d8;outline-offset:1px}
 .subhead{font-size:11.5px;font-weight:800;color:#66755e;margin:8px 2px 3px}
+.subhead-toggle{display:flex;align-items:center;gap:6px;width:calc(100% - 4px);min-height:34px;padding:4px 2px;background:transparent;border:0;box-shadow:none;text-align:left;cursor:pointer;font:inherit}
+.subhead-toggle .grow{flex:1;min-width:0}
+.subhead-toggle .chev{flex:0 0 auto;font-size:13px}
+#blattActiveHint{font-weight:750;color:#b8860b}
+.subhead-toggle:focus-visible{outline:3px solid #1565d8;outline-offset:1px}
 /* Nur Ebenen des aktiven Gebiets zeigen */
 body[data-context="niederviehbach"] .ctx-pars,body[data-context="niederviehbach"] .ctx-land,body[data-context="niederviehbach"] .ctx-8143,
 body[data-context="trostberg"] .ctx-nied,body[data-context="trostberg"] .ctx-pars,body[data-context="trostberg"] .ctx-land,body[data-context="trostberg"] .ctx-8143,
@@ -1277,7 +1282,11 @@ body:not([data-context="tk8143"]) #tk8143Info{display:none!important}
          <span class="switch" aria-hidden="true"></span><b id="vlmScanState" class="sr-only">aus</b>
        </button>
      </div>
-     <div class="subhead">Blattschnitte</div>
+     <button id="blattToggle" class="subhead subhead-toggle" aria-expanded="false" aria-controls="blattBody" title="Blattschnitte ein-/ausklappen">
+       <span class="grow">Blattschnitte <span id="blattActiveHint" hidden>· aktiv</span></span>
+       <span id="blattChevron" class="chev" aria-hidden="true">▸</span>
+     </button>
+     <div id="blattBody" hidden>
      <div class="layer-list">
        <button id="tk25Btn" class="layer-row tk25-row" aria-pressed="false" title="TK25-Blattschnitte Bayern online ein-/ausblenden (UmweltAtlas Bayern); Blatt antippen zeigt Nummer und amtlichen Namen">
          <span class="swatch sw-tk25" aria-hidden="true"></span>
@@ -1295,6 +1304,7 @@ body:not([data-context="tk8143"]) #tk8143Info{display:none!important}
      </div>
      <div id="tk25Status" aria-live="polite" hidden>TK25-Blattschnitte aus. Einschalten lädt sie online vom UmweltAtlas Bayern.</div>
      <div id="gt04Status" aria-live="polite" hidden></div>
+     </div>
      <div class="subhead">Ground Truth (ATKIS Bayern)</div>
      <p class="atkis-note">Lokal eingebettet · ganz Bayern · Abruf 24.12.2026</p>
      <div class="layer-list">
@@ -1380,7 +1390,7 @@ body:not([data-context="tk8143"]) #tk8143Info{display:none!important}
 <div id="legend" class="panel collapsed">
   <div id="legendHandle" tabindex="0" aria-label="Info-Panel verschieben: am Griff ziehen oder Pfeiltasten nutzen" title="Ziehen zum Verschieben · Doppelklick: zurück an die Standardposition">
     <svg width="10" height="16" viewBox="0 0 10 16" aria-hidden="true"><circle cx="2.5" cy="2.5" r="1.6" fill="currentColor"/><circle cx="7.5" cy="2.5" r="1.6" fill="currentColor"/><circle cx="2.5" cy="8" r="1.6" fill="currentColor"/><circle cx="7.5" cy="8" r="1.6" fill="currentColor"/><circle cx="2.5" cy="13.5" r="1.6" fill="currentColor"/><circle cx="7.5" cy="13.5" r="1.6" fill="currentColor"/></svg>
-    <span>Info &amp; Legende</span><span id="version">v27.12-21:20</span><span class="spacer"></span>
+    <span>Info &amp; Legende</span><span id="version">v27.12-21:24</span><span class="spacer"></span>
     <button id="legendToggle" type="button" aria-expanded="false" aria-controls="legendBody" aria-label="Info aufklappen" title="Info aufklappen">▸</button>
   </div>
   <div id="legendBody">
@@ -2707,6 +2717,23 @@ function syncTk25(){
   if (typeof drawGt04 === 'function') drawGt04();
   requestAnimationFrame(positionLayersControl);
 }
+/* Blattschnitte-Bereich klappbar, Start eingeklappt (Platz auf
+   kleinen Smartphone-Screens). Aktive Ebene bleibt im Kopf sichtbar. */
+var blattToggle = document.getElementById('blattToggle');
+var blattBody = document.getElementById('blattBody');
+function syncBlattHint(){
+  var active = document.getElementById('tk25Btn').getAttribute('aria-pressed') === 'true'
+    || document.getElementById('gt04Btn').getAttribute('aria-pressed') === 'true';
+  document.getElementById('blattActiveHint').hidden = !active;
+}
+blattToggle.addEventListener('click', function(){
+  var open = blattBody.hidden;
+  blattBody.hidden = !open;
+  blattToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  document.getElementById('blattChevron').textContent = open ? '▾' : '▸';
+});
+blattBody.addEventListener('click', syncBlattHint);
+syncBlattHint();
 document.getElementById('tk25Btn').addEventListener('click', function(){
   tk25On = !tk25On; syncTk25();
 });
@@ -2986,7 +3013,7 @@ function showGt04(animate, keepLayerState){
     paddingBottomRight:padBR, animate:!!animate});
   positionFrameLabel();
   document.getElementById('areaStatus').textContent = '';
-  document.title = 'PV-Treffer Gebiet GT 04 · v27.12-21:20';
+  document.title = 'PV-Treffer Gebiet GT 04 · v27.12-21:24';
   document.getElementById('map').setAttribute('aria-label',
     'Karte mit Gebiet GT 04, 56 TK25-Blätter bis 8544 im '
     + 'Südosten, nur bayerischer Anteil');
@@ -3265,7 +3292,7 @@ function setArea(key, fly, startView){
   document.getElementById('landshutBtn').setAttribute('aria-pressed','false');
   document.getElementById('tk8143Btn').setAttribute('aria-pressed','false');
   syncSentinelOverlay(); /* Sentinel bleibt an/aus wie eingestellt */
-  document.title = 'PV-Treffer ' + area().label + ' · v27.12-21:20';
+  document.title = 'PV-Treffer ' + area().label + ' · v27.12-21:24';
   document.getElementById('map').setAttribute('aria-label',
     'Karte der PV-Treffer im TK25-' + area().blatt);
   document.getElementById('blattName').textContent = area().blatt;
@@ -3697,7 +3724,7 @@ document.getElementById('landshutBtn').addEventListener('click',function(){
   sentinelKey='landshut'; syncSentinelOverlay();
   document.querySelectorAll('[data-area]').forEach(function(c){c.setAttribute('aria-pressed','false');});
   document.getElementById('parsbergBtn').setAttribute('aria-pressed','false');
-  document.title='PV-Treffer Landshut West 7438 \u00b7 v27.12-21:20';
+  document.title='PV-Treffer Landshut West 7438 \u00b7 v27.12-21:24';
   document.getElementById('map').setAttribute('aria-label','Karte der PV-Treffer im TK25-Blatt 7438 Landshut West');
   document.getElementById('areaInfo').textContent='Blatt 7438 Landshut West \u00b7 U-Net 1000 Chips + manuelle Sichtung \u00b7 49 Kandidaten';
   document.getElementById('vlmSummary').textContent='Muse VLM Landshut West: eigene Ebene, Bewertung nur in den Popups.';
@@ -3780,7 +3807,7 @@ document.getElementById('tk8143Btn').addEventListener('click',function(){
   document.querySelectorAll('[data-area]').forEach(function(c){c.setAttribute('aria-pressed','false');});
   document.getElementById('parsbergBtn').setAttribute('aria-pressed','false');
   document.getElementById('landshutBtn').setAttribute('aria-pressed','false');
-  document.title='PV-Treffer TK25 8143 \u00b7 v27.12-21:20';
+  document.title='PV-Treffer TK25 8143 \u00b7 v27.12-21:24';
   document.getElementById('map').setAttribute('aria-label','Karte der PV-Treffer im TK25-Blatt 8143');
   document.getElementById('areaInfo').textContent='Blatt TK25 8143 \u00b7 U-Net 500 Chips (cpu500) 3 Kandidaten \u00b7 U-Net 1000 Chips + manuelle Sichtung (cpu1000_review) 7 Kandidaten';
   document.getElementById('vlmSummary').textContent='Muse VLM-Vollscan TK25 8143 (nur Sentinel RGB+NIR, ohne Ground Truth): keine klare Freifl\u00e4chen-PV, keine neuen Treffer.';
@@ -3899,7 +3926,7 @@ function syncContextUI(){
   if (ctx === 'parsberg'){
     document.getElementById('areaInfo').textContent =
       'Blatt 6836 Parsberg · U-Net + EarthPV · Einzelszene 26.09.2026';
-    document.title = 'PV-Treffer Parsberg 6836 · v27.12-21:20';
+    document.title = 'PV-Treffer Parsberg 6836 · v27.12-21:24';
     document.getElementById('map').setAttribute('aria-label',
       'Karte der PV-Treffer im TK25-Blatt 6836 Parsberg');
   }
