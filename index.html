@@ -733,7 +733,7 @@ body.earthpv-off .earthpv-only{display:none!important}
 #legendHandle svg{flex:0 0 auto;opacity:.55}
 #legendHandle .dragHint{font-weight:600;font-size:11px;color:#666}
 #legend.dragging{box-shadow:0 6px 24px rgba(0,0,0,.4)}
-.leg-row{display:flex;align-items:center;gap:8px;padding:2px 0}.leg-row .swatch{flex:0 0 auto;width:20px;height:13px;border-radius:3px;border:3px solid #888}.leg-empty{opacity:.75}.leg-row{align-items:flex-start;padding:4px 0}.leg-row .swatch{margin-top:2px}.leg-row .scan-sw{flex:0 0 auto;margin-top:1px}.leg-main{min-width:0}.leg-title{font-weight:800;line-height:1.3}.leg-desc{display:block;font-size:11.5px;opacity:.82;line-height:1.35}.leg-sub{margin-left:28px;padding:2px 4px;border-radius:6px}.leg-sub .swatch{width:18px;height:11px}.leg-sub.is-selected{background:rgba(127,127,127,.18);font-weight:750}.leg-sel{font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.02em}
+.leg-row{display:flex;align-items:center;gap:8px;padding:2px 0}.leg-row .swatch{flex:0 0 auto;width:20px;height:13px;border-radius:3px;border-width:3px;border-style:solid;border-color:#888;background:transparent;box-shadow:0 0 0 1px #111}.leg-row .swatch.dash{border-style:dashed}.leg-empty{opacity:.75}.leg-row{align-items:flex-start;padding:4px 0}.leg-row .swatch{margin-top:2px}.leg-row .scan-sw{flex:0 0 auto;margin-top:1px}.leg-main{min-width:0}.leg-title{font-weight:800;line-height:1.3}.leg-desc{display:block;font-size:11.5px;opacity:.82;line-height:1.35}.leg-sub{margin-left:28px;padding:2px 4px;border-radius:6px}.leg-sub .swatch{width:18px;height:11px}.leg-sub.is-selected{background:rgba(127,127,127,.18);font-weight:750}.leg-sel{font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.02em}
 #legendBody{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:5px 10px 7px}
 .sw{display:inline-block;width:14px;height:10px;border-radius:2px;vertical-align:-1px;margin-right:5px;border:3px solid;background:transparent}
 .filter-hint{font-size:11.5px;font-weight:600;color:#66755e;margin:2px 2px 5px;line-height:1.35}
@@ -910,17 +910,17 @@ body.earthpv-off .earthpv-only{display:none!important}
 .layer-row .grow{flex:1;min-width:0}
 .layer-row .lname{display:block;font-weight:750;line-height:1.25}
 .layer-row .lsub{display:block;font-size:11.5px;font-weight:600;color:#66755e;line-height:1.3;margin-top:1px}
-.layer-row .swatch{flex:0 0 auto;width:20px;height:13px;border-radius:3px;border:3px solid #888;background:transparent;box-shadow:0 0 0 1px #111}
+.layer-row .swatch{flex:0 0 auto;width:20px;height:13px;border-radius:3px;border-width:3px;border-style:solid;border-color:#888;background:transparent;box-shadow:0 0 0 1px #111}
 .leaflet-overlay-pane path{filter:drop-shadow(0 0 1.2px #fff) drop-shadow(0 0 1.2px rgba(0,0,0,.9))}
-.layer-row .swatch.dash{border-style:dashed}
-.sw-earthpv{border-color:#FF006E}.sw-sep{border-color:#FF006E}.sw-unetnied{border-color:#FFD500}
-.sw-parsunet{border-color:#FF2020}.sw-parsearth{border-color:#FF006E}.sw-landunet{border-color:#FF6D00}
-.sw-tk8143unet{border-color:#AA00FF}.sw-tk8143unet500{border-color:#FF3D00}
+.layer-row .swatch.dash,.leg-row .swatch.dash{border-style:dashed}
+.swatch.sw-earthpv{border-color:#FF006E}.swatch.sw-sep{border-color:#FF006E}.swatch.sw-unetnied{border-color:#FFD500}
+.swatch.sw-parsunet{border-color:#FF2020}.swatch.sw-parsearth{border-color:#FF006E}.swatch.sw-landunet{border-color:#FF6D00}
+.swatch.sw-tk8143unet{border-color:#AA00FF}.swatch.sw-tk8143unet500{border-color:#FF3D00}
 .chip.area.wide{grid-column:1/-1}
-.sw-atkismodul{border-color:#7C00FF;background:rgba(124,0,255,.22)}
-.sw-atkisanlage{border-color:#FFEA00;background:rgba(255,234,0,.22)}
-.sw-sentinel{border-color:#475569;background:linear-gradient(135deg,#cbd5e1 50%,#64748b 50%)}
-.sw-tk25{border-color:#FFD500;background:rgba(255,207,0,.20)}
+.swatch.sw-atkismodul{border-color:#7C00FF;background:rgba(124,0,255,.25)}
+.swatch.sw-atkisanlage{border-color:#FFEA00;background:rgba(255,234,0,.18)}
+.swatch.sw-sentinel{border-color:#475569;background:linear-gradient(135deg,#cbd5e1 50%,#64748b 50%)}
+.swatch.sw-tk25{border-color:#ffcf00;background:transparent}
 .layer-row .scan-sw{margin-right:0;width:20px;height:20px;font-size:11px}
 .switch{flex:0 0 auto;width:40px;height:23px;border-radius:999px;background:rgba(23,33,15,.22);position:relative;transition:background .15s}
 .switch::after{content:"";position:absolute;top:2.5px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.35);transition:transform .15s}
@@ -977,7 +977,7 @@ body[data-context="tk8143"] .ctx-nied,body[data-context="tk8143"] .ctx-pars,body
 .gt04-sheet-label{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
   font-size:11.5px;font-weight:800;fill:#111111;text-anchor:middle;
   stroke:rgba(255,255,255,.88);stroke-width:3px;paint-order:stroke;stroke-linejoin:round}
-.sw-gt04{border-color:#111111;background:rgba(255,255,255,.28)}
+.swatch.sw-gt04{border-color:#111111;background:rgba(255,255,255,.16)}
 .layer-row.gt04-row[aria-pressed="true"]{background:rgba(255,255,255,.14)}
 .layer-row.gt04-row[aria-pressed="true"] .switch{background:#111111}
 .gt04-wrap{position:relative}
@@ -1293,7 +1293,7 @@ body:not([data-context="tk8143"]) #tk8143Info{display:none!important}
        </button>
        <button id="atkisAnlageBtn" class="layer-row atkis-anlage" aria-pressed="false" title="ATKIS Bayern Ground Truth: Anlagenflächen 41002 ein-/ausblenden">
          <span class="swatch sw-atkisanlage" aria-hidden="true"></span>
-         <span class="grow"><span class="lname">ATKIS Anlagenflächen</span><span class="lsub">41002 · pink</span></span>
+         <span class="grow"><span class="lname">ATKIS Anlagenflächen</span><span class="lsub">41002 · signalgelb</span></span>
          <span class="switch" aria-hidden="true"></span><b id="atkisAnlageState" class="sr-only">aus</b>
        </button>
      </div>
@@ -1368,7 +1368,7 @@ body:not([data-context="tk8143"]) #tk8143Info{display:none!important}
 <div id="legend" class="panel collapsed">
   <div id="legendHandle" tabindex="0" aria-label="Info-Panel verschieben: am Griff ziehen oder Pfeiltasten nutzen" title="Ziehen zum Verschieben · Doppelklick: zurück an die Standardposition">
     <svg width="10" height="16" viewBox="0 0 10 16" aria-hidden="true"><circle cx="2.5" cy="2.5" r="1.6" fill="currentColor"/><circle cx="7.5" cy="2.5" r="1.6" fill="currentColor"/><circle cx="2.5" cy="8" r="1.6" fill="currentColor"/><circle cx="7.5" cy="8" r="1.6" fill="currentColor"/><circle cx="2.5" cy="13.5" r="1.6" fill="currentColor"/><circle cx="7.5" cy="13.5" r="1.6" fill="currentColor"/></svg>
-    <span>Info &amp; Legende</span><span id="version">v27.12-17:12</span><span class="spacer"></span>
+    <span>Info &amp; Legende</span><span id="version">v27.12-17:22</span><span class="spacer"></span>
     <button id="legendToggle" type="button" aria-expanded="false" aria-controls="legendBody" aria-label="Info aufklappen" title="Info aufklappen">▸</button>
   </div>
   <div id="legendBody">
@@ -2871,7 +2871,7 @@ function showGt04(animate, keepLayerState){
     paddingBottomRight:padBR, animate:!!animate});
   positionFrameLabel();
   document.getElementById('areaStatus').textContent = '';
-  document.title = 'PV-Treffer Gebiet GT 04 · v27.12-17:12';
+  document.title = 'PV-Treffer Gebiet GT 04 · v27.12-17:22';
   document.getElementById('map').setAttribute('aria-label',
     'Karte mit Gebiet GT 04, 56 TK25-Blätter bis 8544 im '
     + 'Südosten, nur bayerischer Anteil');
@@ -3150,7 +3150,7 @@ function setArea(key, fly, startView){
   document.getElementById('landshutBtn').setAttribute('aria-pressed','false');
   document.getElementById('tk8143Btn').setAttribute('aria-pressed','false');
   syncSentinelOverlay(); /* Sentinel bleibt an/aus wie eingestellt */
-  document.title = 'PV-Treffer ' + area().label + ' · v27.12-17:12';
+  document.title = 'PV-Treffer ' + area().label + ' · v27.12-17:22';
   document.getElementById('map').setAttribute('aria-label',
     'Karte der PV-Treffer im TK25-' + area().blatt);
   document.getElementById('blattName').textContent = area().blatt;
@@ -3581,7 +3581,7 @@ document.getElementById('landshutBtn').addEventListener('click',function(){
   sentinelKey='landshut'; syncSentinelOverlay();
   document.querySelectorAll('[data-area]').forEach(function(c){c.setAttribute('aria-pressed','false');});
   document.getElementById('parsbergBtn').setAttribute('aria-pressed','false');
-  document.title='PV-Treffer Landshut West 7438 \u00b7 v27.12-17:12';
+  document.title='PV-Treffer Landshut West 7438 \u00b7 v27.12-17:22';
   document.getElementById('map').setAttribute('aria-label','Karte der PV-Treffer im TK25-Blatt 7438 Landshut West');
   document.getElementById('areaInfo').textContent='Blatt 7438 Landshut West \u00b7 U-Net 1000 Chips + manuelle Sichtung \u00b7 49 Kandidaten';
   document.getElementById('vlmSummary').textContent='Muse VLM Landshut West: eigene Ebene, Bewertung nur in den Popups.';
@@ -3664,7 +3664,7 @@ document.getElementById('tk8143Btn').addEventListener('click',function(){
   document.querySelectorAll('[data-area]').forEach(function(c){c.setAttribute('aria-pressed','false');});
   document.getElementById('parsbergBtn').setAttribute('aria-pressed','false');
   document.getElementById('landshutBtn').setAttribute('aria-pressed','false');
-  document.title='PV-Treffer TK25 8143 \u00b7 v27.12-17:12';
+  document.title='PV-Treffer TK25 8143 \u00b7 v27.12-17:22';
   document.getElementById('map').setAttribute('aria-label','Karte der PV-Treffer im TK25-Blatt 8143');
   document.getElementById('areaInfo').textContent='Blatt TK25 8143 \u00b7 U-Net 500 Chips (cpu500) 3 Kandidaten \u00b7 U-Net 1000 Chips + manuelle Sichtung (cpu1000_review) 7 Kandidaten';
   document.getElementById('vlmSummary').textContent='Muse VLM-Vollscan TK25 8143 (nur Sentinel RGB+NIR, ohne Ground Truth): keine klare Freifl\u00e4chen-PV, keine neuen Treffer.';
@@ -3783,7 +3783,7 @@ function syncContextUI(){
   if (ctx === 'parsberg'){
     document.getElementById('areaInfo').textContent =
       'Blatt 6836 Parsberg · U-Net + EarthPV · Einzelszene 26.09.2026';
-    document.title = 'PV-Treffer Parsberg 6836 · v27.12-17:12';
+    document.title = 'PV-Treffer Parsberg 6836 · v27.12-17:22';
     document.getElementById('map').setAttribute('aria-label',
       'Karte der PV-Treffer im TK25-Blatt 6836 Parsberg');
   }
