@@ -1342,7 +1342,7 @@ body:not([data-context="tk8143"]) #tk8143Info{display:none!important}
      <div class="subhead">Basiskarte</div>
      <div class="base-seg" role="group" aria-label="Basiskarte wählen">
        <button data-base="DOP20 Farbe (LDBV)" aria-pressed="false" title="Luftbild DOP20 (LDBV)">DOP20</button>
-       <button data-base="Webkarte Vektor (LDBV)" aria-pressed="true" title="Webkarte Vektor (LDBV)">Webkarte</button>
+       <button data-base="Webkarte (LDBV)" aria-pressed="true" title="Webkarte (LDBV)">Webkarte</button>
        <button data-base="Esri Satellit" aria-pressed="false" title="Esri Satellit">Esri</button>
      </div>
      <p class="hint">Die Basiskarte liegt unter dem Sentinel-Bild und wird beim Swipe-Vergleich links gezeigt.</p>
@@ -1357,7 +1357,7 @@ body:not([data-context="tk8143"]) #tk8143Info{display:none!important}
 <div id="legend" class="panel collapsed">
   <div id="legendHandle" tabindex="0" aria-label="Info-Panel verschieben: am Griff ziehen oder Pfeiltasten nutzen" title="Ziehen zum Verschieben · Doppelklick: zurück an die Standardposition">
     <svg width="10" height="16" viewBox="0 0 10 16" aria-hidden="true"><circle cx="2.5" cy="2.5" r="1.6" fill="currentColor"/><circle cx="7.5" cy="2.5" r="1.6" fill="currentColor"/><circle cx="2.5" cy="8" r="1.6" fill="currentColor"/><circle cx="7.5" cy="8" r="1.6" fill="currentColor"/><circle cx="2.5" cy="13.5" r="1.6" fill="currentColor"/><circle cx="7.5" cy="13.5" r="1.6" fill="currentColor"/></svg>
-    <span>Info &amp; Legende</span><span id="version">v27.12-12:45</span><span class="spacer"></span>
+    <span>Info &amp; Legende</span><span id="version">v27.12-12:56</span><span class="spacer"></span>
     <button id="legendToggle" type="button" aria-expanded="false" aria-controls="legendBody" aria-label="Info aufklappen" title="Info aufklappen">▸</button>
   </div>
   <div id="legendBody">
@@ -1554,7 +1554,11 @@ var dop = L.tileLayer.wms('https://geoservices.bayern.de/od/wms/dop/v1/dop20?', 
   attribution:'DOP20 © ' + LDBV});
 var esri = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
   maxZoom:19, attribution:'Esri, Maxar, Earthstar Geographics'});
-var webkarte = L.layerGroup([], {attribution:'Webkarte Vektor © ' + LDBV + ' · © GeoBasis-DE / BKG (Daten verändert), CC BY 4.0'});
+/* Webkarte als Raster (WMTS Geobasisdaten Bayern, smerc = XYZ):
+   MapLibre-Vektor kämpfte beim Pan mit Leaflet (ruckelig, Zurückspringen). */
+var webkarte = L.tileLayer('https://wmtsod{s}.bayernwolke.de/wmts/by_webkarte/smerc/{z}/{x}/{y}', {
+  subdomains:'123456789', maxZoom:20, maxNativeZoom:19,
+  attribution:'Webkarte © ' + LDBV + ' · © GeoBasis-DE / BKG (Daten verändert), CC BY 4.0'});
 map.createPane('sentinelPane');
 map.getPane('sentinelPane').style.zIndex = 350; /* ueber tilePane/MapLibre (200), unter overlayPane (400) */
 map.getPane('sentinelPane').style.pointerEvents = 'none';
@@ -1655,35 +1659,9 @@ function ensureSentinel(){
   bringSentinelIntoView();
   syncSentinelBtn();
 }
-var bases = {'DOP20 Farbe (LDBV)':dop, 'Webkarte Vektor (LDBV)':webkarte, 'Esri Satellit':esri}; /* Sentinel = Overlay, keine Basiskarte */
-var webkarteLoaded = false;
-function loadOnce(src, isCss){
-  return new Promise(function(res, rej){
-    var el = document.createElement(isCss ? 'link' : 'script');
-    if (isCss){ el.rel='stylesheet'; el.href=src; } else { el.src=src; }
-    el.onload = res; el.onerror = rej; document.head.appendChild(el);
-  });
-}
-function loadWebkarte(){
-  if (webkarteLoaded) return;
-  webkarteLoaded = true;
-  loadOnce('https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.2/dist/maplibre-gl.css', true)
-    .then(function(){ return loadOnce('https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.2/dist/maplibre-gl.js'); })
-    .then(function(){ return loadOnce('https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.0.22/leaflet-maplibre-gl.js'); })
-    .then(function(){
-      if (L.maplibreGL){ webkarte.addLayer(L.maplibreGL({
-        style:'https://vtod1.bayernwolke.de/styles/by_style_standard.json',
-        pane:'tilePane', interactive:false}));
-        map.dragging.enable(); }
-    })
-    .catch(function(){ webkarteLoaded = false; });
-}
-map.on('baselayerchange', function(e){
-  if (e.layer === webkarte) loadWebkarte();
-});
+var bases = {'DOP20 Farbe (LDBV)':dop, 'Webkarte (LDBV)':webkarte, 'Esri Satellit':esri}; /* Sentinel = Overlay, keine Basiskarte */
 /* Start/Reload: LDBV Webkarte als Standard-Hintergrundkarte */
 webkarte.addTo(map);
-loadWebkarte();
 var layersControl = L.control.layers(bases, null, {position:'topright', collapsed:true}).addTo(map);
 L.control.scale({imperial:false, position:'bottomleft'}).addTo(map);
 /* Klarer Gebietsrahmen: TK25-Blattgrenze, kräftig gestrichelt mit
@@ -1767,10 +1745,10 @@ function positionLayersControl(){
 }
 
 /* Swipe-Vergleich: links gewählte Basemap, rechts Sentinel-Bild des Gebiets (Datum in der Beschriftung) */
-var shortNames = {'DOP20 Farbe (LDBV)':'DOP20', 'Webkarte Vektor (LDBV)':'Webkarte',
+var shortNames = {'DOP20 Farbe (LDBV)':'DOP20', 'Webkarte (LDBV)':'Webkarte',
   'Esri Satellit':'Esri Satellit', 'Sentinel-2 Testbild':'Sentinel-2'};
 var swipeOn = false, swipePos = 0.5;
-var lastBaseName = 'Webkarte Vektor (LDBV)';
+var lastBaseName = 'Webkarte (LDBV)';
 var sentinelWasOnBeforeSwipe = false;
 var swipeBtn = document.getElementById('swipeBtn');
 var swipeHandle = document.getElementById('swipeHandle');
@@ -2863,7 +2841,7 @@ function showGt04(animate, keepLayerState){
   positionFrameLabel();
   document.getElementById('areaStatus').textContent =
     'Gebiet GT 04 · bis 8544 im Südosten · 56 TK25-Blätter · nur Bayern';
-  document.title = 'PV-Treffer Gebiet GT 04 · v27.12-12:45';
+  document.title = 'PV-Treffer Gebiet GT 04 · v27.12-12:56';
   document.getElementById('map').setAttribute('aria-label',
     'Karte mit Gebiet GT 04, 56 TK25-Blätter bis 8544 im '
     + 'Südosten, nur bayerischer Anteil');
@@ -3138,7 +3116,7 @@ function setArea(key, fly, startView){
   document.getElementById('landshutBtn').setAttribute('aria-pressed','false');
   document.getElementById('tk8143Btn').setAttribute('aria-pressed','false');
   syncSentinelOverlay(); /* Sentinel bleibt an/aus wie eingestellt */
-  document.title = 'PV-Treffer ' + area().label + ' · v27.12-12:45';
+  document.title = 'PV-Treffer ' + area().label + ' · v27.12-12:56';
   document.getElementById('map').setAttribute('aria-label',
     'Karte der PV-Treffer im TK25-' + area().blatt);
   document.getElementById('blattName').textContent = area().blatt;
@@ -3569,7 +3547,7 @@ document.getElementById('landshutBtn').addEventListener('click',function(){
   sentinelKey='landshut'; syncSentinelOverlay();
   document.querySelectorAll('[data-area]').forEach(function(c){c.setAttribute('aria-pressed','false');});
   document.getElementById('parsbergBtn').setAttribute('aria-pressed','false');
-  document.title='PV-Treffer Landshut West 7438 \u00b7 v27.12-12:45';
+  document.title='PV-Treffer Landshut West 7438 \u00b7 v27.12-12:56';
   document.getElementById('map').setAttribute('aria-label','Karte der PV-Treffer im TK25-Blatt 7438 Landshut West');
   document.getElementById('areaInfo').textContent='Blatt 7438 Landshut West \u00b7 U-Net 1000 Chips + manuelle Sichtung \u00b7 49 Kandidaten';
   document.getElementById('vlmSummary').textContent='Muse VLM Landshut West: eigene Ebene, Bewertung nur in den Popups.';
@@ -3652,7 +3630,7 @@ document.getElementById('tk8143Btn').addEventListener('click',function(){
   document.querySelectorAll('[data-area]').forEach(function(c){c.setAttribute('aria-pressed','false');});
   document.getElementById('parsbergBtn').setAttribute('aria-pressed','false');
   document.getElementById('landshutBtn').setAttribute('aria-pressed','false');
-  document.title='PV-Treffer TK25 8143 \u00b7 v27.12-12:45';
+  document.title='PV-Treffer TK25 8143 \u00b7 v27.12-12:56';
   document.getElementById('map').setAttribute('aria-label','Karte der PV-Treffer im TK25-Blatt 8143');
   document.getElementById('areaInfo').textContent='Blatt TK25 8143 \u00b7 U-Net 500 Chips (cpu500) 3 Kandidaten \u00b7 U-Net 1000 Chips + manuelle Sichtung (cpu1000_review) 7 Kandidaten';
   document.getElementById('vlmSummary').textContent='Muse VLM-Vollscan TK25 8143 (nur Sentinel RGB+NIR, ohne Ground Truth): keine klare Freifl\u00e4chen-PV, keine neuen Treffer.';
@@ -3771,7 +3749,7 @@ function syncContextUI(){
   if (ctx === 'parsberg'){
     document.getElementById('areaInfo').textContent =
       'Blatt 6836 Parsberg · U-Net + EarthPV · Einzelszene 26.09.2026';
-    document.title = 'PV-Treffer Parsberg 6836 · v27.12-12:45';
+    document.title = 'PV-Treffer Parsberg 6836 · v27.12-12:56';
     document.getElementById('map').setAttribute('aria-label',
       'Karte der PV-Treffer im TK25-Blatt 6836 Parsberg');
   }
