@@ -1329,8 +1329,8 @@ body:not([data-context="tk8143"]) #tk8143Info{display:none!important}
      </div>
      <div class="subhead">Basiskarte</div>
      <div class="base-seg" role="group" aria-label="Basiskarte wählen">
-       <button data-base="DOP20 Farbe (LDBV)" aria-pressed="true" title="Luftbild DOP20 (LDBV)">DOP20</button>
-       <button data-base="Webkarte Vektor (LDBV)" aria-pressed="false" title="Webkarte Vektor (LDBV)">Webkarte</button>
+       <button data-base="DOP20 Farbe (LDBV)" aria-pressed="false" title="Luftbild DOP20 (LDBV)">DOP20</button>
+       <button data-base="Webkarte Vektor (LDBV)" aria-pressed="true" title="Webkarte Vektor (LDBV)">Webkarte</button>
        <button data-base="Esri Satellit" aria-pressed="false" title="Esri Satellit">Esri</button>
      </div>
      <p class="hint">Die Basiskarte liegt unter dem Sentinel-Bild und wird beim Swipe-Vergleich links gezeigt.</p>
@@ -1345,7 +1345,7 @@ body:not([data-context="tk8143"]) #tk8143Info{display:none!important}
 <div id="legend" class="panel collapsed">
   <div id="legendHandle" tabindex="0" aria-label="Info-Panel verschieben: am Griff ziehen oder Pfeiltasten nutzen" title="Ziehen zum Verschieben · Doppelklick: zurück an die Standardposition">
     <svg width="10" height="16" viewBox="0 0 10 16" aria-hidden="true"><circle cx="2.5" cy="2.5" r="1.6" fill="currentColor"/><circle cx="7.5" cy="2.5" r="1.6" fill="currentColor"/><circle cx="2.5" cy="8" r="1.6" fill="currentColor"/><circle cx="7.5" cy="8" r="1.6" fill="currentColor"/><circle cx="2.5" cy="13.5" r="1.6" fill="currentColor"/><circle cx="7.5" cy="13.5" r="1.6" fill="currentColor"/></svg>
-    <span>Info &amp; Legende</span><span id="version">v27.12-12:27</span><span class="spacer"></span>
+    <span>Info &amp; Legende</span><span id="version">v27.12-12:28</span><span class="spacer"></span>
     <button id="legendToggle" type="button" aria-expanded="false" aria-controls="legendBody" aria-label="Info aufklappen" title="Info aufklappen">▸</button>
   </div>
   <div id="legendBody">
@@ -1356,7 +1356,7 @@ body:not([data-context="tk8143"]) #tk8143Info{display:none!important}
 </div>
 
 <div id="swipeHandle" role="slider" tabindex="0" aria-label="Swipe-Regler: links Basemap, rechts Sentinel-2" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
-  <span class="swipeLabel" id="swipeLabelL">DOP20</span>
+  <span class="swipeLabel" id="swipeLabelL">Webkarte</span>
   <span class="swipeLabel" id="swipeLabelR">Sentinel 26.09.2026</span>
   <span id="swipeGrip" aria-hidden="true"><svg width="24" height="16" viewBox="0 0 24 16" aria-hidden="true"><path d="M8 2 L2 8 L8 14 M16 2 L22 8 L16 14" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
 </div>
@@ -1638,8 +1638,8 @@ function loadOnce(src, isCss){
     el.onload = res; el.onerror = rej; document.head.appendChild(el);
   });
 }
-map.on('baselayerchange', function(e){
-  if (e.layer !== webkarte || webkarteLoaded) return;
+function loadWebkarte(){
+  if (webkarteLoaded) return;
   webkarteLoaded = true;
   loadOnce('https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.2/dist/maplibre-gl.css', true)
     .then(function(){ return loadOnce('https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.2/dist/maplibre-gl.js'); })
@@ -1649,8 +1649,13 @@ map.on('baselayerchange', function(e){
         style:'https://vtod1.bayernwolke.de/styles/by_style_standard.json', pane:'tilePane'}));
     })
     .catch(function(){ webkarteLoaded = false; });
+}
+map.on('baselayerchange', function(e){
+  if (e.layer === webkarte) loadWebkarte();
 });
-dop.addTo(map);
+/* Start/Reload: LDBV Webkarte als Standard-Hintergrundkarte */
+webkarte.addTo(map);
+loadWebkarte();
 var layersControl = L.control.layers(bases, null, {position:'topright', collapsed:true}).addTo(map);
 L.control.scale({imperial:false, position:'bottomleft'}).addTo(map);
 /* Klarer Gebietsrahmen: TK25-Blattgrenze, kräftig gestrichelt mit
@@ -1737,7 +1742,7 @@ function positionLayersControl(){
 var shortNames = {'DOP20 Farbe (LDBV)':'DOP20', 'Webkarte Vektor (LDBV)':'Webkarte',
   'Esri Satellit':'Esri Satellit', 'Sentinel-2 Testbild':'Sentinel-2'};
 var swipeOn = false, swipePos = 0.5;
-var baseIsSentinel = false, lastBaseName = 'DOP20 Farbe (LDBV)';
+var baseIsSentinel = false, lastBaseName = 'Webkarte Vektor (LDBV)';
 var swipeBtn = document.getElementById('swipeBtn');
 var swipeHandle = document.getElementById('swipeHandle');
 var swipeLabelL = document.getElementById('swipeLabelL');
@@ -2831,7 +2836,7 @@ function showGt04(animate, keepLayerState){
   positionFrameLabel();
   document.getElementById('areaStatus').textContent =
     'Gebiet GT 04 · bis 8544 im Südosten · 56 TK25-Blätter · nur Bayern';
-  document.title = 'PV-Treffer Gebiet GT 04 · v27.12-12:27';
+  document.title = 'PV-Treffer Gebiet GT 04 · v27.12-12:28';
   document.getElementById('map').setAttribute('aria-label',
     'Karte mit Gebiet GT 04, 56 TK25-Blätter bis 8544 im '
     + 'Südosten, nur bayerischer Anteil');
@@ -3106,7 +3111,7 @@ function setArea(key, fly, startView){
   document.getElementById('landshutBtn').setAttribute('aria-pressed','false');
   document.getElementById('tk8143Btn').setAttribute('aria-pressed','false');
   syncSentinelOverlay(); /* Sentinel bleibt an/aus wie eingestellt */
-  document.title = 'PV-Treffer ' + area().label + ' · v27.12-12:27';
+  document.title = 'PV-Treffer ' + area().label + ' · v27.12-12:28';
   document.getElementById('map').setAttribute('aria-label',
     'Karte der PV-Treffer im TK25-' + area().blatt);
   document.getElementById('blattName').textContent = area().blatt;
@@ -3537,7 +3542,7 @@ document.getElementById('landshutBtn').addEventListener('click',function(){
   sentinelKey='landshut'; syncSentinelOverlay();
   document.querySelectorAll('[data-area]').forEach(function(c){c.setAttribute('aria-pressed','false');});
   document.getElementById('parsbergBtn').setAttribute('aria-pressed','false');
-  document.title='PV-Treffer Landshut West 7438 \u00b7 v27.12-12:27';
+  document.title='PV-Treffer Landshut West 7438 \u00b7 v27.12-12:28';
   document.getElementById('map').setAttribute('aria-label','Karte der PV-Treffer im TK25-Blatt 7438 Landshut West');
   document.getElementById('areaInfo').textContent='Blatt 7438 Landshut West \u00b7 U-Net 1000 Chips + manuelle Sichtung \u00b7 49 Kandidaten';
   document.getElementById('vlmSummary').textContent='Muse VLM Landshut West: eigene Ebene, Bewertung nur in den Popups.';
@@ -3620,7 +3625,7 @@ document.getElementById('tk8143Btn').addEventListener('click',function(){
   document.querySelectorAll('[data-area]').forEach(function(c){c.setAttribute('aria-pressed','false');});
   document.getElementById('parsbergBtn').setAttribute('aria-pressed','false');
   document.getElementById('landshutBtn').setAttribute('aria-pressed','false');
-  document.title='PV-Treffer TK25 8143 \u00b7 v27.12-12:27';
+  document.title='PV-Treffer TK25 8143 \u00b7 v27.12-12:28';
   document.getElementById('map').setAttribute('aria-label','Karte der PV-Treffer im TK25-Blatt 8143');
   document.getElementById('areaInfo').textContent='Blatt TK25 8143 \u00b7 U-Net 500 Chips (cpu500) 3 Kandidaten \u00b7 U-Net 1000 Chips + manuelle Sichtung (cpu1000_review) 7 Kandidaten';
   document.getElementById('vlmSummary').textContent='Muse VLM-Vollscan TK25 8143 (nur Sentinel RGB+NIR, ohne Ground Truth): keine klare Freifl\u00e4chen-PV, keine neuen Treffer.';
@@ -3736,7 +3741,7 @@ function syncContextUI(){
   if (ctx === 'parsberg'){
     document.getElementById('areaInfo').textContent =
       'Blatt 6836 Parsberg · U-Net + EarthPV · Einzelszene 26.09.2026';
-    document.title = 'PV-Treffer Parsberg 6836 · v27.12-12:27';
+    document.title = 'PV-Treffer Parsberg 6836 · v27.12-12:28';
     document.getElementById('map').setAttribute('aria-label',
       'Karte der PV-Treffer im TK25-Blatt 6836 Parsberg');
   }
@@ -3757,7 +3762,7 @@ syncUnetNied();
 syncAtkis();
 if (window.innerWidth >= 760) toggleSheet(true);
 /* Start: Gebiet GT 04 ganz im Bild, aber alle Ebenen/Schalter aus –
-   nur die Basiskarte (DOP20) ist an. Die Modellgebiete bleiben oben
+   nur die Basiskarte (LDBV Webkarte) ist an. Die Modellgebiete bleiben oben
    unter "Gebiet" waehlbar, jede Ebene wird von Hand eingeschaltet. */
 showGt04(false, true);
 </script>
