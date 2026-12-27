@@ -678,6 +678,12 @@ svg.leaflet-image-layer.leaflet-interactive path {
 		print-color-adjust: exact;
 		}
 	}
+#anleitungBtn{margin:8px 0 4px;padding:7px 14px;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;font-weight:750;cursor:pointer}
+#anleitungModal{position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px}
+#anleitungModal[hidden]{display:none}
+#anleitungBox{background:#14201a;color:#eef3e8;max-width:560px;max-height:85vh;overflow-y:auto;border-radius:16px;padding:20px 22px;line-height:1.55;font-size:14px}
+#anleitungBox h2{margin:0 0 10px;font-size:18px}#anleitungBox h3{margin:14px 0 4px;font-size:14.5px}
+#anleitungClose{float:right;border:0;background:transparent;color:inherit;font-size:20px;cursor:pointer;padding:4px 8px}
 </style>
 <style>
 /* iPad/iPhone: UI-Groesse stabil. Feste px-Schriften, kein Safari-Text-Autosizing, kein Dokument-Overflow (Kacheln/Leaflet-Panes duerfen die Seite nicht breiter machen), Container fest auf 100vw/100dvh. */
@@ -1361,11 +1367,11 @@ body:not([data-context="tk8143"]) #tk8143Info{display:none!important}
 <div id="legend" class="panel collapsed">
   <div id="legendHandle" tabindex="0" aria-label="Info-Panel verschieben: am Griff ziehen oder Pfeiltasten nutzen" title="Ziehen zum Verschieben · Doppelklick: zurück an die Standardposition">
     <svg width="10" height="16" viewBox="0 0 10 16" aria-hidden="true"><circle cx="2.5" cy="2.5" r="1.6" fill="currentColor"/><circle cx="7.5" cy="2.5" r="1.6" fill="currentColor"/><circle cx="2.5" cy="8" r="1.6" fill="currentColor"/><circle cx="7.5" cy="8" r="1.6" fill="currentColor"/><circle cx="2.5" cy="13.5" r="1.6" fill="currentColor"/><circle cx="7.5" cy="13.5" r="1.6" fill="currentColor"/></svg>
-    <span>Info &amp; Legende</span><span id="version">v27.12-16:52</span><span class="spacer"></span>
+    <span>Info &amp; Legende</span><span id="version">v27.12-16:55</span><span class="spacer"></span>
     <button id="legendToggle" type="button" aria-expanded="false" aria-controls="legendBody" aria-label="Info aufklappen" title="Info aufklappen">▸</button>
   </div>
   <div id="legendBody">
-  <div id="dynamicLegend"></div>
+  <div id="dynamicLegend"></div><button id="anleitungBtn" type="button">Anleitung</button>
   <!-- Platzhalter für JS-Referenzen -->
   <div hidden><span id="blattName"></span><div id="areaInfo"></div><div id="vlmSummary"></div><div id="vlmScanInfo"></div><div id="note"></div><div id="sepInfo"></div><div id="unetNiedInfo"></div><div id="parsbergInfo"></div><div id="landshutInfo"></div><div id="tk8143Info"></div></div>
   </div>
@@ -1377,6 +1383,24 @@ body:not([data-context="tk8143"]) #tk8143Info{display:none!important}
   <span id="swipeGrip" aria-hidden="true"><svg width="24" height="16" viewBox="0 0 24 16" aria-hidden="true"><path d="M8 2 L2 8 L8 14 M16 2 L22 8 L16 14" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
 </div>
 
+<div id="anleitungModal" hidden role="dialog" aria-modal="true" aria-labelledby="anleitungTitle"><div id="anleitungBox">
+<button id="anleitungClose" type="button" aria-label="Anleitung schließen">✕</button>
+<h2 id="anleitungTitle">Anleitung</h2>
+<p>Der PV-Modellviewer zeigt Kandidaten für Freiflächen-Photovoltaik aus Sentinel-2-Satellitenbildern auf Kartenblättern der TK25. Treffer sind Modellvorschläge und vor einer fachlichen Verwendung zu prüfen.</p>
+<h3>Gebiet wählen</h3><p>Im Panel links oben das getestete Gebiet aus der klappbaren Liste wählen, z. B. Parsberg TK25-6836. Erneutes Antippen des aktiven Gebiets zeigt das ganze Blatt.</p>
+<h3>Ebenen</h3><p>Schalter blenden Ebenen ein und aus: Modelltreffer (EarthPV, U-Net), visuelle Prüfung (VLM), TK25-Blattschnitte, Gebiet GT 04 sowie ATKIS-Modul- und Anlagenflächen als amtliche Referenz. Beim Start sind alle Ebenen aus, nur die Hintergrundkarte ist sichtbar.</p>
+<h3>Filter, Nummern, Trefferliste</h3><p>Bei aktiver Treffer-Ebene erscheinen Filter. Eine Kategorie zeigt nur diese Treffer; erneutes Drücken blendet alle aus. Nummern und Trefferliste helfen, einzelne Treffer zu finden; ein Klick in der Liste springt zum Treffer mit Detail-Popup.</p>
+<h3>Hintergrundkarte und Sentinel</h3><p>Oben rechts unter „Karte“ Hintergrund wählen: Webkarte (LDBV), DOP20, Esri oder Leer. Sentinel blendet das Satellitenbild der Auswertung ein; Swipe vergleicht Hintergrundkarte links mit Sentinel rechts.</p>
+<h3>Legende</h3><p>Info &amp; Legende erklärt nur die gerade aktiven Ebenen: Symbol und Farbe entsprechen der Darstellung auf der Karte.</p>
+<h3>Bedeutung der Kategorien</h3><p>Strict Boden: Treffer ohne Gebäudeüberlagerung. OSM-bekannt: Treffer deckt sich mit einer in OpenStreetMap eingetragenen Anlage. Neu: Treffer ohne OSM-Entsprechung, mögliche neue Anlage oder Fehlalarm. ATKIS-Flächen sind amtliche Referenz, keine Modellausgabe.</p>
+</div></div>
+<script>
+(function(){var m=document.getElementById('anleitungModal');
+document.getElementById('anleitungBtn').addEventListener('click',function(){m.hidden=false;});
+document.getElementById('anleitungClose').addEventListener('click',function(){m.hidden=true;});
+m.addEventListener('click',function(e){if(e.target===m)m.hidden=true;});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')m.hidden=true;});})();
+</script>
 <section id="sheet" class="panel" aria-label="Trefferliste">
   <div id="sheetHead"><h2 id="sheetTitle">Treffer</h2><button id="closeBtn" aria-label="Liste schließen">✕</button></div>
   <div id="list"></div>
@@ -2847,7 +2871,7 @@ function showGt04(animate, keepLayerState){
   positionFrameLabel();
   document.getElementById('areaStatus').textContent =
     'Gebiet GT 04 · bis 8544 im Südosten · 56 TK25-Blätter · nur Bayern';
-  document.title = 'PV-Treffer Gebiet GT 04 · v27.12-16:52';
+  document.title = 'PV-Treffer Gebiet GT 04 · v27.12-16:55';
   document.getElementById('map').setAttribute('aria-label',
     'Karte mit Gebiet GT 04, 56 TK25-Blätter bis 8544 im '
     + 'Südosten, nur bayerischer Anteil');
@@ -3126,7 +3150,7 @@ function setArea(key, fly, startView){
   document.getElementById('landshutBtn').setAttribute('aria-pressed','false');
   document.getElementById('tk8143Btn').setAttribute('aria-pressed','false');
   syncSentinelOverlay(); /* Sentinel bleibt an/aus wie eingestellt */
-  document.title = 'PV-Treffer ' + area().label + ' · v27.12-16:52';
+  document.title = 'PV-Treffer ' + area().label + ' · v27.12-16:55';
   document.getElementById('map').setAttribute('aria-label',
     'Karte der PV-Treffer im TK25-' + area().blatt);
   document.getElementById('blattName').textContent = area().blatt;
@@ -3557,7 +3581,7 @@ document.getElementById('landshutBtn').addEventListener('click',function(){
   sentinelKey='landshut'; syncSentinelOverlay();
   document.querySelectorAll('[data-area]').forEach(function(c){c.setAttribute('aria-pressed','false');});
   document.getElementById('parsbergBtn').setAttribute('aria-pressed','false');
-  document.title='PV-Treffer Landshut West 7438 \u00b7 v27.12-16:52';
+  document.title='PV-Treffer Landshut West 7438 \u00b7 v27.12-16:55';
   document.getElementById('map').setAttribute('aria-label','Karte der PV-Treffer im TK25-Blatt 7438 Landshut West');
   document.getElementById('areaInfo').textContent='Blatt 7438 Landshut West \u00b7 U-Net 1000 Chips + manuelle Sichtung \u00b7 49 Kandidaten';
   document.getElementById('vlmSummary').textContent='Muse VLM Landshut West: eigene Ebene, Bewertung nur in den Popups.';
@@ -3640,7 +3664,7 @@ document.getElementById('tk8143Btn').addEventListener('click',function(){
   document.querySelectorAll('[data-area]').forEach(function(c){c.setAttribute('aria-pressed','false');});
   document.getElementById('parsbergBtn').setAttribute('aria-pressed','false');
   document.getElementById('landshutBtn').setAttribute('aria-pressed','false');
-  document.title='PV-Treffer TK25 8143 \u00b7 v27.12-16:52';
+  document.title='PV-Treffer TK25 8143 \u00b7 v27.12-16:55';
   document.getElementById('map').setAttribute('aria-label','Karte der PV-Treffer im TK25-Blatt 8143');
   document.getElementById('areaInfo').textContent='Blatt TK25 8143 \u00b7 U-Net 500 Chips (cpu500) 3 Kandidaten \u00b7 U-Net 1000 Chips + manuelle Sichtung (cpu1000_review) 7 Kandidaten';
   document.getElementById('vlmSummary').textContent='Muse VLM-Vollscan TK25 8143 (nur Sentinel RGB+NIR, ohne Ground Truth): keine klare Freifl\u00e4chen-PV, keine neuen Treffer.';
@@ -3759,7 +3783,7 @@ function syncContextUI(){
   if (ctx === 'parsberg'){
     document.getElementById('areaInfo').textContent =
       'Blatt 6836 Parsberg · U-Net + EarthPV · Einzelszene 26.09.2026';
-    document.title = 'PV-Treffer Parsberg 6836 · v27.12-16:52';
+    document.title = 'PV-Treffer Parsberg 6836 · v27.12-16:55';
     document.getElementById('map').setAttribute('aria-label',
       'Karte der PV-Treffer im TK25-Blatt 6836 Parsberg');
   }
