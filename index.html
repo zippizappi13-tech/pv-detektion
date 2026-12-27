@@ -1345,55 +1345,13 @@ body:not([data-context="tk8143"]) #tk8143Info{display:none!important}
 <div id="legend" class="panel collapsed">
   <div id="legendHandle" tabindex="0" aria-label="Info-Panel verschieben: am Griff ziehen oder Pfeiltasten nutzen" title="Ziehen zum Verschieben · Doppelklick: zurück an die Standardposition">
     <svg width="10" height="16" viewBox="0 0 10 16" aria-hidden="true"><circle cx="2.5" cy="2.5" r="1.6" fill="currentColor"/><circle cx="7.5" cy="2.5" r="1.6" fill="currentColor"/><circle cx="2.5" cy="8" r="1.6" fill="currentColor"/><circle cx="7.5" cy="8" r="1.6" fill="currentColor"/><circle cx="2.5" cy="13.5" r="1.6" fill="currentColor"/><circle cx="7.5" cy="13.5" r="1.6" fill="currentColor"/></svg>
-    <span>Info &amp; Legende</span><span id="version">v27.12-12:26</span><span class="spacer"></span>
+    <span>Info &amp; Legende</span><span id="version">v27.12-12:27</span><span class="spacer"></span>
     <button id="legendToggle" type="button" aria-expanded="false" aria-controls="legendBody" aria-label="Info aufklappen" title="Info aufklappen">▸</button>
   </div>
   <div id="legendBody">
-  <h3>Aktuelles Gebiet</h3>
-  <div id="areaInfo"></div>
-  <h3>Legende</h3>
-  <div class="earthpv-only">
-    <div><span class="sw g"></span>EarthPV strict Boden (0 % Gebäudeüberlappung, ≥ 400 m²)</div>
-    <div><span class="sw o"></span>EarthPV übrige Kandidaten</div>
-    <div><span class="sw b"></span>★ in OSM bekannt · gestrichelt: <span id="blattName">Blatt 7340 Niederviehbach</span></div>
-  </div>
-  <div class="ctx-8143"><span class="sw" style="border-color:#0d9488"></span>U-Net 1000 Chips + manuelle Sichtung TK25 8143 (türkis, cpu1000_review, 7 Kandidaten)</div>
-  <div class="ctx-8143"><span class="sw" style="border-color:#ea580c;border-style:dashed"></span>U-Net 500 Chips TK25 8143 (orange gestrichelt, cpu500, 3 Kandidaten)</div>
-  <div><span class="sw v"></span>ATKIS Modulflächen 51002 (violett)</div>
-  <div><span class="sw m"></span>ATKIS Anlagenflächen 41002 (pink)</div>
-  <div><span class="sw y"></span>TK25-Blattschnitte (gelb, online) – Blatt antippen zeigt Nummer und amtlichen Namen</div>
   <div><span class="sw" style="border-color:#0f766e;background:rgba(20,184,166,.28)"></span><b>Gebiet GT 04</b> (türkis): 56 TK25-Blätter, Zeilen 78–85, Spalten 38–44, Ecken 7838 Albaching (Nordwesten), 7844 (Nordosten), 8538 (Südwesten) und 8544 Funtensee (Südosten). Gefüllt ist nur der bayerische Anteil (ca. 4.400 km²; 23 Blätter ganz, 21 teilweise in Bayern, 12 ohne Bayern-Anteil: 7844, 7944, 8044, 8438–8441, 8538–8542). Gestrichelt sind die gedachten TK-Grenzen außerhalb Bayerns, sie bleiben leer. Noch kein Modelllauf für Gebiet GT 04 gestartet.</div>
-  <h3>Ergebnisse &amp; Einschätzung</h3>
-  <div id="vlmSummary">Muse VLM (nur Sentinel, kein ATKIS/DOP): 16× Boden-PV, 2× möglich, 3× unsicher, 21× Fehlalarm/Dach.</div>
-  <div id="vlmScanInfo">
-    <p>VLM-Vollscan: Marker D–G im reinen VLM-Neuscan (25 Kacheln) klar sichtbar – mit Offenlegung (siehe Scan-Notizen und Popups).</p>
-    <details>
-      <summary>Scan-Notizen (16 Kacheln + Neuscan 25 Kacheln)</summary>
-      <ul>
-        <li>A92-Kette und Anlagen in der Ebene entsprechen Kandidaten Nr. 2–16/18/19.</li>
-        <li>Industriegebiet Osten: nur Dach-PV.</li>
-        <li>Süden jenseits der Isar: keine Boden-PV sichtbar.</li>
-        <li>Wald/Hügel im Norden: keine Anlagen.</li>
-        <li>Marker A–C: Nordrand-Komplex, jetzt als großer Modell-Blob Nr. 1 erfasst (verbundene Anlagen, keine OSM-Ersetzung).</li>
-        <li>Ränder: Kacheln überlappen, damit an Kachelgrenzen nichts verloren geht; angeschnittene Anlagen am Blattrand Nord wurden nicht verworfen, sondern als A–C markiert.</li>
-        <li>Marker D–G: Im reinen VLM-Neuscan (25 Kacheln) klar sichtbar. Offenlegung: Muse hatte diese Stellen vorher regelwidrig über Ground-Truth-Debug gesehen; Übernahme mit ausdrücklicher Einwilligung.</li>
-      </ul>
-    </details>
-  </div>
-  <div id="note" class="earthpv-only">EarthPV v28 · Sentinel-2 Apr–Sep 2026 · Schwelle 0,3 · Modell-Geometrie (keine OSM-Ersetzung, OSM nur als ★-Attribut; große Blobs = verbundene Anlagen als ein Kandidat). Kandidaten sind Prüfhinweise – <i>ground_adjacent</i> kann Dächer enthalten. „Swipe“ vergleicht das Sentinel-2-Bild mit der gewählten Basemap.</div>
-  <div id="sepInfo">EarthPV September (Einzelszene 26.09.2026): 42 Kandidaten · 105,43 ha · Precision 48 % · Recall 90 % (ATKIS 51002), Modell-Geometrie ohne OSM-Ersetzung, Keine VLM-Bewertung.</div>
-  <div id="unetNiedInfo">U-Net Niederviehbach 1000 Chips + manuelle Sichtung (Modell cpu1000_review, Einzelszene 29.09.2026, nur U-Net, kein EarthPV-Lauf): 66 Kandidaten · Precision 42 % (28/66) · Recall 81 % (25/31) · Pixel-IoU 0,41 (ATKIS 51002), Schwelle 0,5, kein Gebäudefilter, reine Modell-Geometrie. Das Sentinel-Bild zeigt 29.09., solange diese Ebene an ist (Sentinel-Schalter in der Kartenauswahl). Keine VLM-Bewertung.</div>
-  <div id="parsbergInfo">Testblatt 6836 Parsberg (Einzelszene 26.09.2026): U-Net 69 Kandidaten · Precision 59 % · Recall 100 % · EarthPV 40 Kandidaten · Precision 68 % · Recall 100 % (ATKIS 51002, Objekte). Keine VLM-Bewertung.</div>
-  <div id="landshutInfo" style="display:none">Testblatt 7438 Landshut West (Einzelszene 26.09.2026, Wolken 0,52 %): U-Net 1000 Chips + manuelle Sichtung (Modell cpu1000_review), 49 Kandidaten · Precision 80 % (39/49) · Recall 94 % (44/47) · Pixel-IoU 0,68 (ATKIS 51002, 47 Anlagen / 70,6 ha im Blatt). Reine Modell-Geometrie, Schwelle 0,5, kein Gebäudefilter, keine OSM-Geometrie-Ersetzung. Sentinel-Hintergrund 26.09.2026. VLM-Ebene unabhängig schaltbar, Bewertung nur in Karte/Popup. ATKIS Modul/Anlage über die ATKIS-Schalter.</div>
-  <div id="tk8143Info" style="display:none">Testblatt TK25 8143 (Einzelszene 26.09.2026): U-Net 1000 Chips + manuelle Sichtung (Modell cpu1000_review), 7 Kandidaten · 7,54 ha · Objekt-Precision 29 % (2/7) · Recall 100 % (2/2) · Pixel P/R/IoU 0,59/0,93/0,56 (ATKIS 51002). Schwelle 0,5, Mindestfläche 400 m², reine Modellgeometrie, kein Gebäudefilter, keine OSM-Geometrie-Ersetzung. Zum Vergleich dasselbe Blatt mit dem 500-Chips-Modell (cpu500, orange gestrichelt, gleiche Sentinel-Szene 26.09.2026, Schwelle 0,5, Mindestfläche 400 m², reine Modellgeometrie, kein Gebäudefilter): 3 Kandidaten · 8,45 ha · Objekt-Precision 67 % (2/3) · Objekt-Recall 100 % (2/2) · Pixel P/R/IoU 0,51/0,89/0,48 (ATKIS 51002). Vergleich: cpu500 meldet nur 1 Fehlalarm statt 5 bei cpu1000_review und findet wie dieses beide Anlagen, zeichnet die Flächen aber großzügiger (8,45 ha statt 7,54 ha) und pixelgenau schwächer (IoU 0,48 statt 0,56). Beide Ebenen sind einzeln an-/ausschaltbar. Sentinel-Hintergrund 26.09.2026 (Copernicus True Color Optimized). Ehrlich: nur 2 ATKIS-Anlagen im Blatt und Trainingschip Nr. 280 liegt im Blatt – kein sauberer externer Test, die Prozentwerte sind bei so wenigen Anlagen kaum belastbar. VLM-Vollscan (nur Sentinel RGB+NIR, ohne Ground Truth): keine klare Freiflächen-PV, keine neuen Treffer. ATKIS Modul/Anlage über die ATKIS-Schalter.</div>
-  <details>
-    <summary>Methodik &amp; Quellen</summary>
-    <div id="sentinelStandard">Sentinel-Darstellung standardisiert: Sentinel-2 L2A True Colour (B04/B03/B02), Reflektanz DN/10000, Copernicus-Browser-Verfahren „L2A True Color Optimized“ (maxR 3,0 · midR 0,13 · Sättigung 1,2 · Gamma 1,8 · sRGB), gleiche Skalierung für alle Gebiete, keine Szenen-Automatik. Komposit = Median wolkenarmer Szenen Apr–Sep 2026 (Trostberg 8, Niederviehbach 6) und bleibt optisch von Einzelszenen verschieden. U-Net-Eingabe getrennt: feste Reflektanz-Skalierung clip(DN/10000/[0,30;0,30;0,30;0,50], 0, 1,5), Training und Inferenz identisch.</div>
-    <div id="sentinelSources">Quellen: <a href="https://custom-scripts.sentinel-hub.com/sentinel-2/l2a_optimized/" target="_blank" rel="noopener">Sentinel Hub „L2A True Color Optimized“</a> · <a href="https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/UserGuides/Sentinel2BandsComposites.html" target="_blank" rel="noopener">Copernicus Sentinel-2-Bänder/Komposite</a> · U-Net-Normalisierung: <a href="https://dx.doi.org/10.3390/RS13112181" target="_blank" rel="noopener">MixChannel, Remote Sensing 2021</a>, <a href="https://arxiv.org/abs/1904.08128" target="_blank" rel="noopener">nnU-Net (Isensee et al.)</a></div>
-    <div id="atkisSource">ATKIS Bayern, lokal eingebettet, ganz Bayern: 5.091 Modulflächen (51002), 4.381 Anlagenflächen (41002), Abruf 24.12.2026. Bayerische Vermessungsverwaltung – www.geodaten.bayern.de, CC BY 4.0</div>
-    <div id="tk25Source">TK25-Blattschnitte: online vom <a href="https://umweltatlas.bayern.de/arcgis/rest/services/umweltatlas/statischerteilbaum/MapServer/6" target="_blank" rel="noopener">UmweltAtlas Bayern (LfU), Ebene „blattschnitte25“</a> (Blattnummer und amtlicher Blattname, Abruf beim Einschalten). Zwei Hinweise: Die amtliche Blattgeometrie liegt rund 100 m westlich/südlich des gerundeten Gradnetzes, mit dem die bisherigen Modellläufe und der schwarze Blattrahmen arbeiten, und Blatt 7340 heißt amtlich „Dingolfing West“, im Viewer „Niederviehbach“. Im LDBV-OpenData-Portal stecken die Blattschnitte im ATKIS Basis-DLM plus (GeoPackage für ganz Bayern); als schlanker Online-Dienst sind sie dort nicht abrufbar, der LDBV-WFS zum Basis-DLM enthält keine Blattschnitt-Ebene.</div>
-    <div id="gt04Source">Gebiet GT 04: Blattflächen aus der Ebene „blattschnitte25“ und Landesgrenze aus der Ebene „bayern25“, beide <a href="https://umweltatlas.bayern.de/arcgis/rest/services/umweltatlas/statischerteilbaum/MapServer" target="_blank" rel="noopener">UmweltAtlas Bayern (LfU)</a>, abgerufen 26.12.2026. Für 44 der 56 Blätter gibt es dort eine Geometrie (auch 8544 Funtensee, ca. 8 km² Bayern-Anteil); für die 12 Blätter ohne Bayern-Anteil (7844, 7944, 8044, 8438–8441, 8538–8542) gibt es keine Geometrie in der Ebene, ihre gedachten TK-Grenzen wurden aus dem amtlichen Blattschnitt-Raster der Nachbarblätter fortgesetzt und gestrichelt gezeichnet. Die Blattflächen wurden geometrisch mit der bayerischen Landesgrenze verschnitten (nur Bayern-Anteil) und für die Anzeige leicht vereinfacht (ca. 10 m); die Geometrie ist lokal eingebettet und braucht kein Netz. Keine Ground Truth (ATKIS/OSM/DOP) wurde zum Finden von PV-Treffern verwendet.</div>
-  </details>
+  <!-- Platzhalter für JS-Referenzen; Info & Legende zeigt nur Gebiet GT 04 -->
+  <div hidden><span id="blattName"></span><div id="areaInfo"></div><div id="vlmSummary"></div><div id="vlmScanInfo"></div><div id="note"></div><div id="sepInfo"></div><div id="unetNiedInfo"></div><div id="parsbergInfo"></div><div id="landshutInfo"></div><div id="tk8143Info"></div></div>
   </div>
 </div>
 
@@ -2873,7 +2831,7 @@ function showGt04(animate, keepLayerState){
   positionFrameLabel();
   document.getElementById('areaStatus').textContent =
     'Gebiet GT 04 · bis 8544 im Südosten · 56 TK25-Blätter · nur Bayern';
-  document.title = 'PV-Treffer Gebiet GT 04 · v27.12-12:26';
+  document.title = 'PV-Treffer Gebiet GT 04 · v27.12-12:27';
   document.getElementById('map').setAttribute('aria-label',
     'Karte mit Gebiet GT 04, 56 TK25-Blätter bis 8544 im '
     + 'Südosten, nur bayerischer Anteil');
@@ -3148,7 +3106,7 @@ function setArea(key, fly, startView){
   document.getElementById('landshutBtn').setAttribute('aria-pressed','false');
   document.getElementById('tk8143Btn').setAttribute('aria-pressed','false');
   syncSentinelOverlay(); /* Sentinel bleibt an/aus wie eingestellt */
-  document.title = 'PV-Treffer ' + area().label + ' · v27.12-12:26';
+  document.title = 'PV-Treffer ' + area().label + ' · v27.12-12:27';
   document.getElementById('map').setAttribute('aria-label',
     'Karte der PV-Treffer im TK25-' + area().blatt);
   document.getElementById('blattName').textContent = area().blatt;
@@ -3579,7 +3537,7 @@ document.getElementById('landshutBtn').addEventListener('click',function(){
   sentinelKey='landshut'; syncSentinelOverlay();
   document.querySelectorAll('[data-area]').forEach(function(c){c.setAttribute('aria-pressed','false');});
   document.getElementById('parsbergBtn').setAttribute('aria-pressed','false');
-  document.title='PV-Treffer Landshut West 7438 \u00b7 v27.12-12:26';
+  document.title='PV-Treffer Landshut West 7438 \u00b7 v27.12-12:27';
   document.getElementById('map').setAttribute('aria-label','Karte der PV-Treffer im TK25-Blatt 7438 Landshut West');
   document.getElementById('areaInfo').textContent='Blatt 7438 Landshut West \u00b7 U-Net 1000 Chips + manuelle Sichtung \u00b7 49 Kandidaten';
   document.getElementById('vlmSummary').textContent='Muse VLM Landshut West: eigene Ebene, Bewertung nur in den Popups.';
@@ -3662,7 +3620,7 @@ document.getElementById('tk8143Btn').addEventListener('click',function(){
   document.querySelectorAll('[data-area]').forEach(function(c){c.setAttribute('aria-pressed','false');});
   document.getElementById('parsbergBtn').setAttribute('aria-pressed','false');
   document.getElementById('landshutBtn').setAttribute('aria-pressed','false');
-  document.title='PV-Treffer TK25 8143 \u00b7 v27.12-12:26';
+  document.title='PV-Treffer TK25 8143 \u00b7 v27.12-12:27';
   document.getElementById('map').setAttribute('aria-label','Karte der PV-Treffer im TK25-Blatt 8143');
   document.getElementById('areaInfo').textContent='Blatt TK25 8143 \u00b7 U-Net 500 Chips (cpu500) 3 Kandidaten \u00b7 U-Net 1000 Chips + manuelle Sichtung (cpu1000_review) 7 Kandidaten';
   document.getElementById('vlmSummary').textContent='Muse VLM-Vollscan TK25 8143 (nur Sentinel RGB+NIR, ohne Ground Truth): keine klare Freifl\u00e4chen-PV, keine neuen Treffer.';
@@ -3778,7 +3736,7 @@ function syncContextUI(){
   if (ctx === 'parsberg'){
     document.getElementById('areaInfo').textContent =
       'Blatt 6836 Parsberg · U-Net + EarthPV · Einzelszene 26.09.2026';
-    document.title = 'PV-Treffer Parsberg 6836 · v27.12-12:26';
+    document.title = 'PV-Treffer Parsberg 6836 · v27.12-12:27';
     document.getElementById('map').setAttribute('aria-label',
       'Karte der PV-Treffer im TK25-Blatt 6836 Parsberg');
   }
