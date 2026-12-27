@@ -1156,6 +1156,17 @@ body:not([data-context="tk8143"]) #tk8143Info{display:none!important}
   #mapMenuBtn,#areaToggle{background:#eef3e8;color:#17210f;border-color:#eef3e8}
   #areaToggleSub{color:#43513c}
 }
+
+/* Pan-Fix 27.12.: Webkarte (MapLibre-Canvas) und feste SVG-Overlays
+   duerfen Maus/Touch nicht abfangen - Leaflet muss den Drag bekommen.
+   Panels/Buttons bleiben klickbar, Swipe nur am Griff. */
+.leaflet-gl-layer,.leaflet-gl-layer *,.maplibregl-map,.maplibregl-canvas,
+.maplibregl-canvas-container{pointer-events:none!important}
+#atkisOverlay,#atkisOverlay *,#tk25Overlay,#tk25Overlay *,
+#gt04Overlay,#gt04Overlay *,.sentinel-img,.frame-label{pointer-events:none!important}
+#map.leaflet-container{touch-action:none}
+#topbar,#mapMenu{pointer-events:none}
+#menuPanel,#mapMenuBtn,#mapMenuBody,#legend,#sheet,#zoomCtl{pointer-events:auto}
 </style>
 </head>
 <body>
@@ -1346,7 +1357,7 @@ body:not([data-context="tk8143"]) #tk8143Info{display:none!important}
 <div id="legend" class="panel collapsed">
   <div id="legendHandle" tabindex="0" aria-label="Info-Panel verschieben: am Griff ziehen oder Pfeiltasten nutzen" title="Ziehen zum Verschieben · Doppelklick: zurück an die Standardposition">
     <svg width="10" height="16" viewBox="0 0 10 16" aria-hidden="true"><circle cx="2.5" cy="2.5" r="1.6" fill="currentColor"/><circle cx="7.5" cy="2.5" r="1.6" fill="currentColor"/><circle cx="2.5" cy="8" r="1.6" fill="currentColor"/><circle cx="7.5" cy="8" r="1.6" fill="currentColor"/><circle cx="2.5" cy="13.5" r="1.6" fill="currentColor"/><circle cx="7.5" cy="13.5" r="1.6" fill="currentColor"/></svg>
-    <span>Info &amp; Legende</span><span id="version">v27.12-12:40</span><span class="spacer"></span>
+    <span>Info &amp; Legende</span><span id="version">v27.12-12:45</span><span class="spacer"></span>
     <button id="legendToggle" type="button" aria-expanded="false" aria-controls="legendBody" aria-label="Info aufklappen" title="Info aufklappen">▸</button>
   </div>
   <div id="legendBody">
@@ -1660,8 +1671,10 @@ function loadWebkarte(){
     .then(function(){ return loadOnce('https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.2/dist/maplibre-gl.js'); })
     .then(function(){ return loadOnce('https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.0.22/leaflet-maplibre-gl.js'); })
     .then(function(){
-      if (L.maplibreGL) webkarte.addLayer(L.maplibreGL({
-        style:'https://vtod1.bayernwolke.de/styles/by_style_standard.json', pane:'tilePane'}));
+      if (L.maplibreGL){ webkarte.addLayer(L.maplibreGL({
+        style:'https://vtod1.bayernwolke.de/styles/by_style_standard.json',
+        pane:'tilePane', interactive:false}));
+        map.dragging.enable(); }
     })
     .catch(function(){ webkarteLoaded = false; });
 }
@@ -2850,7 +2863,7 @@ function showGt04(animate, keepLayerState){
   positionFrameLabel();
   document.getElementById('areaStatus').textContent =
     'Gebiet GT 04 · bis 8544 im Südosten · 56 TK25-Blätter · nur Bayern';
-  document.title = 'PV-Treffer Gebiet GT 04 · v27.12-12:40';
+  document.title = 'PV-Treffer Gebiet GT 04 · v27.12-12:45';
   document.getElementById('map').setAttribute('aria-label',
     'Karte mit Gebiet GT 04, 56 TK25-Blätter bis 8544 im '
     + 'Südosten, nur bayerischer Anteil');
@@ -3125,7 +3138,7 @@ function setArea(key, fly, startView){
   document.getElementById('landshutBtn').setAttribute('aria-pressed','false');
   document.getElementById('tk8143Btn').setAttribute('aria-pressed','false');
   syncSentinelOverlay(); /* Sentinel bleibt an/aus wie eingestellt */
-  document.title = 'PV-Treffer ' + area().label + ' · v27.12-12:40';
+  document.title = 'PV-Treffer ' + area().label + ' · v27.12-12:45';
   document.getElementById('map').setAttribute('aria-label',
     'Karte der PV-Treffer im TK25-' + area().blatt);
   document.getElementById('blattName').textContent = area().blatt;
@@ -3556,7 +3569,7 @@ document.getElementById('landshutBtn').addEventListener('click',function(){
   sentinelKey='landshut'; syncSentinelOverlay();
   document.querySelectorAll('[data-area]').forEach(function(c){c.setAttribute('aria-pressed','false');});
   document.getElementById('parsbergBtn').setAttribute('aria-pressed','false');
-  document.title='PV-Treffer Landshut West 7438 \u00b7 v27.12-12:40';
+  document.title='PV-Treffer Landshut West 7438 \u00b7 v27.12-12:45';
   document.getElementById('map').setAttribute('aria-label','Karte der PV-Treffer im TK25-Blatt 7438 Landshut West');
   document.getElementById('areaInfo').textContent='Blatt 7438 Landshut West \u00b7 U-Net 1000 Chips + manuelle Sichtung \u00b7 49 Kandidaten';
   document.getElementById('vlmSummary').textContent='Muse VLM Landshut West: eigene Ebene, Bewertung nur in den Popups.';
@@ -3639,7 +3652,7 @@ document.getElementById('tk8143Btn').addEventListener('click',function(){
   document.querySelectorAll('[data-area]').forEach(function(c){c.setAttribute('aria-pressed','false');});
   document.getElementById('parsbergBtn').setAttribute('aria-pressed','false');
   document.getElementById('landshutBtn').setAttribute('aria-pressed','false');
-  document.title='PV-Treffer TK25 8143 \u00b7 v27.12-12:40';
+  document.title='PV-Treffer TK25 8143 \u00b7 v27.12-12:45';
   document.getElementById('map').setAttribute('aria-label','Karte der PV-Treffer im TK25-Blatt 8143');
   document.getElementById('areaInfo').textContent='Blatt TK25 8143 \u00b7 U-Net 500 Chips (cpu500) 3 Kandidaten \u00b7 U-Net 1000 Chips + manuelle Sichtung (cpu1000_review) 7 Kandidaten';
   document.getElementById('vlmSummary').textContent='Muse VLM-Vollscan TK25 8143 (nur Sentinel RGB+NIR, ohne Ground Truth): keine klare Freifl\u00e4chen-PV, keine neuen Treffer.';
@@ -3758,7 +3771,7 @@ function syncContextUI(){
   if (ctx === 'parsberg'){
     document.getElementById('areaInfo').textContent =
       'Blatt 6836 Parsberg · U-Net + EarthPV · Einzelszene 26.09.2026';
-    document.title = 'PV-Treffer Parsberg 6836 · v27.12-12:40';
+    document.title = 'PV-Treffer Parsberg 6836 · v27.12-12:45';
     document.getElementById('map').setAttribute('aria-label',
       'Karte der PV-Treffer im TK25-Blatt 6836 Parsberg');
   }
