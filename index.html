@@ -1374,7 +1374,7 @@ body:not([data-context="tk8143"]) #tk8143Info{display:none!important}
 <div id="legend" class="panel collapsed">
   <div id="legendHandle" tabindex="0" aria-label="Info-Panel verschieben: am Griff ziehen oder Pfeiltasten nutzen" title="Ziehen zum Verschieben · Doppelklick: zurück an die Standardposition">
     <svg width="10" height="16" viewBox="0 0 10 16" aria-hidden="true"><circle cx="2.5" cy="2.5" r="1.6" fill="currentColor"/><circle cx="7.5" cy="2.5" r="1.6" fill="currentColor"/><circle cx="2.5" cy="8" r="1.6" fill="currentColor"/><circle cx="7.5" cy="8" r="1.6" fill="currentColor"/><circle cx="2.5" cy="13.5" r="1.6" fill="currentColor"/><circle cx="7.5" cy="13.5" r="1.6" fill="currentColor"/></svg>
-    <span>Info &amp; Legende</span><span id="version">v27.12-16:31</span><span class="spacer"></span>
+    <span>Info &amp; Legende</span><span id="version">v27.12-16:35</span><span class="spacer"></span>
     <button id="legendToggle" type="button" aria-expanded="false" aria-controls="legendBody" aria-label="Info aufklappen" title="Info aufklappen">▸</button>
   </div>
   <div id="legendBody">
@@ -2860,7 +2860,7 @@ function showGt04(animate, keepLayerState){
   positionFrameLabel();
   document.getElementById('areaStatus').textContent =
     'Gebiet GT 04 · bis 8544 im Südosten · 56 TK25-Blätter · nur Bayern';
-  document.title = 'PV-Treffer Gebiet GT 04 · v27.12-16:31';
+  document.title = 'PV-Treffer Gebiet GT 04 · v27.12-16:35';
   document.getElementById('map').setAttribute('aria-label',
     'Karte mit Gebiet GT 04, 56 TK25-Blätter bis 8544 im '
     + 'Südosten, nur bayerischer Anteil');
@@ -3139,7 +3139,7 @@ function setArea(key, fly, startView){
   document.getElementById('landshutBtn').setAttribute('aria-pressed','false');
   document.getElementById('tk8143Btn').setAttribute('aria-pressed','false');
   syncSentinelOverlay(); /* Sentinel bleibt an/aus wie eingestellt */
-  document.title = 'PV-Treffer ' + area().label + ' · v27.12-16:31';
+  document.title = 'PV-Treffer ' + area().label + ' · v27.12-16:35';
   document.getElementById('map').setAttribute('aria-label',
     'Karte der PV-Treffer im TK25-' + area().blatt);
   document.getElementById('blattName').textContent = area().blatt;
@@ -3570,7 +3570,7 @@ document.getElementById('landshutBtn').addEventListener('click',function(){
   sentinelKey='landshut'; syncSentinelOverlay();
   document.querySelectorAll('[data-area]').forEach(function(c){c.setAttribute('aria-pressed','false');});
   document.getElementById('parsbergBtn').setAttribute('aria-pressed','false');
-  document.title='PV-Treffer Landshut West 7438 \u00b7 v27.12-16:31';
+  document.title='PV-Treffer Landshut West 7438 \u00b7 v27.12-16:35';
   document.getElementById('map').setAttribute('aria-label','Karte der PV-Treffer im TK25-Blatt 7438 Landshut West');
   document.getElementById('areaInfo').textContent='Blatt 7438 Landshut West \u00b7 U-Net 1000 Chips + manuelle Sichtung \u00b7 49 Kandidaten';
   document.getElementById('vlmSummary').textContent='Muse VLM Landshut West: eigene Ebene, Bewertung nur in den Popups.';
@@ -3653,7 +3653,7 @@ document.getElementById('tk8143Btn').addEventListener('click',function(){
   document.querySelectorAll('[data-area]').forEach(function(c){c.setAttribute('aria-pressed','false');});
   document.getElementById('parsbergBtn').setAttribute('aria-pressed','false');
   document.getElementById('landshutBtn').setAttribute('aria-pressed','false');
-  document.title='PV-Treffer TK25 8143 \u00b7 v27.12-16:31';
+  document.title='PV-Treffer TK25 8143 \u00b7 v27.12-16:35';
   document.getElementById('map').setAttribute('aria-label','Karte der PV-Treffer im TK25-Blatt 8143');
   document.getElementById('areaInfo').textContent='Blatt TK25 8143 \u00b7 U-Net 500 Chips (cpu500) 3 Kandidaten \u00b7 U-Net 1000 Chips + manuelle Sichtung (cpu1000_review) 7 Kandidaten';
   document.getElementById('vlmSummary').textContent='Muse VLM-Vollscan TK25 8143 (nur Sentinel RGB+NIR, ohne Ground Truth): keine klare Freifl\u00e4chen-PV, keine neuen Treffer.';
@@ -3772,7 +3772,7 @@ function syncContextUI(){
   if (ctx === 'parsberg'){
     document.getElementById('areaInfo').textContent =
       'Blatt 6836 Parsberg · U-Net + EarthPV · Einzelszene 26.09.2026';
-    document.title = 'PV-Treffer Parsberg 6836 · v27.12-16:31';
+    document.title = 'PV-Treffer Parsberg 6836 · v27.12-16:35';
     document.getElementById('map').setAttribute('aria-label',
       'Karte der PV-Treffer im TK25-Blatt 6836 Parsberg');
   }
@@ -3990,23 +3990,23 @@ if (window.innerWidth >= 760) toggleSheet(true);
    unter "Gebiet" waehlbar, jede Ebene wird von Hand eingeschaltet. */
 showGt04(false, true);
 
-/* Dynamische Legende: nur aktive Ebenen, mit Symbol + Kurztext für Laien */
+/* Dynamische Legende: nur aktive Ebenen, mit Symbol und neutralem Kurztext */
 (function(){
  var ids=['earthPvBtn','sepBtn','unetNiedBtn','parsUnetBtn','parsEarthBtn','landUnetBtn','landVlmBtn','tk8143UnetBtn','tk8143Unet500Btn','vlmScanBtn','tk25Btn','gt04Btn','atkisModulBtn','atkisAnlageBtn','sentinelBtn','swipeBtn'];
  var box=document.getElementById('dynamicLegend');
  var info={
   sepBtn:['EarthPV September','Himmelblau gestrichelte Umrisse = EarthPV-Treffer aus der Einzelszene 26.09.2026.'],
-  unetNiedBtn:['U-Net Niederviehbach','Schiefergraue Umrisse = Treffer des eigenen U-Net-Modells (1000 Chips + manuelle Sichtung).'],
-  parsUnetBtn:['U-Net Parsberg','Rote Umrisse = Treffer des eigenen U-Net-Modells in Parsberg.'],
+  unetNiedBtn:['U-Net Niederviehbach','Schiefergraue Umrisse = Treffer des U-Net-Modells (1000 Trainingsbilder, manuell geprüfte Auswahl).'],
+  parsUnetBtn:['U-Net Parsberg','Rote Umrisse = Treffer des U-Net-Modells in Parsberg.'],
   parsEarthBtn:['EarthPV Parsberg','Limettengrün gestrichelte Umrisse = EarthPV-Treffer in Parsberg.'],
-  landUnetBtn:['U-Net Landshut West','Amberfarbene Umrisse = Treffer des eigenen U-Net-Modells in Landshut West.'],
-  landVlmBtn:['VLM-Marker Landshut','Blauer runder Pin mit Zahl = Stelle, die die Bild-KI (VLM) im Sentinel-Bild markiert hat. Antippen zeigt die Einschätzung.'],
+  landUnetBtn:['U-Net Landshut West','Amberfarbene Umrisse = Treffer des U-Net-Modells in Landshut West.'],
+  landVlmBtn:['VLM-Marker Landshut','Blauer runder Pin mit Zahl = Im Sentinel-Bild markierte Stelle (visuelle Prüfung, VLM). Antippen zeigt die Einschätzung.'],
   tk8143UnetBtn:['U-Net TK25 8143 · 1000 Chips','Olivgrüne Umrisse = Treffer des U-Net-Modells mit 1000 Trainingsbildern.'],
   tk8143Unet500Btn:['U-Net TK25 8143 · 500 Chips','Orange gestrichelte Umrisse = Treffer des U-Net-Modells mit 500 Trainingsbildern.'],
-  vlmScanBtn:['VLM-Vollscan A–G','Blauer runder Pin mit Buchstabe = Stelle, die die Bild-KI (VLM) beim Durchsuchen des Sentinel-Bildes gefunden hat. Antippen zeigt die Einschätzung.'],
+  vlmScanBtn:['VLM-Vollscan A–G','Blauer runder Pin mit Buchstabe = Beim Durchsuchen des Sentinel-Bildes markierte Stelle (visuelle Prüfung, VLM). Antippen zeigt die Einschätzung.'],
   tk25Btn:['TK25-Blattschnitte','Gelbe Linien = Grenzen der amtlichen Kartenblätter (TK25) in Bayern. Ein Blatt antippen zeigt Nummer und Namen.'],
-  gt04Btn:['Gebiet GT 04','Türkise Fläche mit Linie = ausgewähltes Gebiet GT 04 (56 TK25-Blätter, nur bayerischer Anteil).'],
-  atkisModulBtn:['ATKIS Modulflächen','Violett gefüllte Flächen = amtlich erfasste Modulflächen von PV-Anlagen (ATKIS 51002), zum Vergleich mit den Modell-Treffern.'],
+  gt04Btn:['Gebiet GT 04','Türkise Fläche mit Linie = Gebiet GT 04 (56 TK25-Blätter, nur bayerischer Anteil).'],
+  atkisModulBtn:['ATKIS Modulflächen','Violett gefüllte Flächen = amtlich erfasste Modulflächen von PV-Anlagen (ATKIS 51002), Referenz für den Abgleich mit Modelltreffern.'],
   atkisAnlageBtn:['ATKIS Anlagenflächen','Pink gefüllte Flächen = amtlich erfasste, meist größere Gesamtflächen von PV-Anlagen (ATKIS 41002).'],
   swipeBtn:['Swipe-Vergleich','Geteilte Ansicht: links Basiskarte, rechts Sentinel-Satellitenbild. Am Griff in der Mitte ziehen, um beide Bilder zu vergleichen.']
  };
@@ -4031,24 +4031,24 @@ showGt04(false, true);
    var sw=b.querySelector('.swatch,.scan-sw');
    var symbol=sw?sw.cloneNode(true):null;
    if(id==='earthPvBtn'){
-    row(symbol,'EarthPV · Blattschnitt TK25'+(area?' '+area:''),'Umrisse = vom EarthPV-Modell im Sentinel-Bild gefundene mögliche Boden-PV-Anlagen. Die Randfarbe zeigt die Kategorie:');
-    [['strict','#0b6e31','Grünes Kästchen, grün durchgezogen','Strict Bodenanlagen: sehr wahrscheinlich echte Boden-PV, keine Gebäude-Überschneidung.'],
+    row(symbol,'EarthPV · Blattschnitt TK25'+(area?' '+area:''),'Umrisse = EarthPV-Kandidaten für Boden-PV aus dem Sentinel-Bild. Die Randfarbe zeigt die Kategorie:');
+    [['strict','#0b6e31','Grünes Kästchen, grün durchgezogen','Strict Bodenanlagen: keine Gebäude-Überschneidung, hohe Wahrscheinlichkeit für Boden-PV.'],
      ['osm','#1565d8','Blaues Kästchen, blau durchgezogen','OSM-bekannt: Anlage ist schon in OpenStreetMap eingetragen (blau auch dann, wenn sie zusätzlich Strict ist).'],
-     ['neu','#c75b00','Oranges Kästchen, orange durchgezogen','Neu: noch nicht in OpenStreetMap eingetragen und nicht Strict – bitte besonders prüfen.'],
+     ['neu','#c75b00','Oranges Kästchen, orange durchgezogen','Neu: nicht in OpenStreetMap eingetragen, nicht Strict; Prüfung empfohlen.'],
      ['alle','#888','Dreifarbiges Kästchen','Alle Kategorien gemeinsam anzeigen.']].forEach(function(c){
       row(swatch(c[1]),c[2],c[3],true,pressed('[data-filter="'+c[0]+'"]'));});
     var vlmHead=row(null,'VLM-Einschätzung','Farbige Abzeichen in Liste und Popup – sie färben die Umrisse auf der Karte nicht um:',true,false);
-    [['boden','#12803c','#12803c','Grünes Abzeichen','Boden-PV: Bild-KI hält es für eine echte Boden-PV-Anlage.'],
+    [['boden','#12803c','#12803c','Grünes Abzeichen','Boden-PV: visuelle Prüfung: Boden-PV wahrscheinlich.'],
      ['moeglich','#12803c','#d9f0e0','Hellgrünes Abzeichen','Möglich: könnte Boden-PV sein, nicht sicher.'],
-     ['unsicher','#d97706','#fef3c7','Gelbes Abzeichen','Unsicher: Bild-KI kann es nicht klar einordnen.'],
-     ['dach','#374151','#e5e7eb','Graues Abzeichen','Dach/Fehlalarm: eher Dachanlage oder gar keine PV.'],
+     ['unsicher','#d97706','#fef3c7','Gelbes Abzeichen','Unsicher: visuelle Prüfung: keine klare Einordnung.'],
+     ['dach','#374151','#e5e7eb','Graues Abzeichen','Dach/Fehlalarm: Dachanlage oder keine PV-Anlage.'],
      ['alle','#888','linear-gradient(90deg,#12803c 25%,#d9f0e0 25% 50%,#fef3c7 50% 75%,#e5e7eb 75%)','Mehrfarbiges Abzeichen','Alle VLM-Einschätzungen gemeinsam anzeigen.']].forEach(function(c){
       row(swatch(c[1],c[2]),c[3],c[4],true,pressed('[data-vlm="'+c[0]+'"]'));});
     return;
    }
    if(id==='sentinelBtn'){
     var lab=document.getElementById('sentinelLabel');
-    row(symbol,lab?lab.textContent:'Sentinel','Graues Bildsymbol = Sentinel-2-Satellitenbild des Gebiets über der Basiskarte. Darauf haben die Modelle gesucht.');
+    row(symbol,lab?lab.textContent:'Sentinel','Sentinel-2-Aufnahme des Gebiets als Overlay über der Basiskarte; Eingangsbild der Modelle.');
     return;
    }
    var inf=info[id];
@@ -4060,7 +4060,7 @@ showGt04(false, true);
     row(null,'Filter: '+(sel?names[sel]:'aus'),sel?'Nur diese Auswahl wird gezeigt; die Umrissfarbe bleibt die Farbe dieser Ebene.':'Kein Filter aktiv – Treffer sind ausgeblendet.',true,!!sel);
    }
   });
-  if(!any)box.innerHTML='<div class="leg-empty">Keine Ebene aktiv. Im Ebenen-Panel eine Ebene einschalten – hier erscheint dann ihre Erklärung.</div>';
+  if(!any)box.innerHTML='<div class="leg-empty">Keine Ebene aktiv. Aktive Ebenen werden hier mit Symbol und Kurzbeschreibung erklärt.</div>';
  }
  ids.forEach(function(id){var b=document.getElementById(id); if(b)new MutationObserver(render).observe(b,{attributes:true,attributeFilter:['aria-pressed']});});
  document.querySelectorAll('[data-vlm],[data-filter]').forEach(function(b){new MutationObserver(render).observe(b,{attributes:true,attributeFilter:['aria-pressed']});});
