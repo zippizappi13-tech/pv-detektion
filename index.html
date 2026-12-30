@@ -1194,11 +1194,9 @@ body:not([data-context="tk7142"]) #tk7142Info{display:none!important}
   #areaToggleSub{color:#43513c}
 }
 
-/* Pan-Fix 27.12.: Webkarte (MapLibre-Canvas) und feste SVG-Overlays
-   duerfen Maus/Touch nicht abfangen - Leaflet muss den Drag bekommen.
+/* Pan-Fix 27.12.: feste SVG-Overlays duerfen Maus/Touch nicht
+   abfangen - Leaflet muss den Drag bekommen.
    Panels/Buttons bleiben klickbar, Swipe nur am Griff. */
-.leaflet-gl-layer,.leaflet-gl-layer *,.maplibregl-map,.maplibregl-canvas,
-.maplibregl-canvas-container{pointer-events:none!important}
 #atkisOverlay,#atkisOverlay *,#tk25Overlay,#tk25Overlay *,
 #gt04Overlay,#gt04Overlay *,.sentinel-img,.frame-label{pointer-events:none!important}
 #map.leaflet-container{touch-action:none}
@@ -1415,11 +1413,10 @@ body > .leaflet-popup-pane .leaflet-popup{opacity:1!important;visibility:visible
        <button data-base="DOP30 WMTS (LDBV)" aria-pressed="false" title="Luftbild DOP ca. 30 cm WMTS (LDBV, nur online)">DOP 30<span class="wmts-sub">(WMTS)</span></button>
        <button data-base="Webkarte (LDBV)" aria-pressed="true" title="Webkarte (LDBV)">Webkarte</button>
        <button data-base="OpenStreetMap" aria-pressed="false" title="OpenStreetMap Rasterkacheln (nur online)">OSM<span class="wmts-sub">(Raster)</span></button>
-        <button data-base="OpenFreeMap Vektor" aria-pressed="false" title="OpenFreeMap Vektorkarte mit OSM-PV-Anlagen (nur online)">OSM<span class="wmts-sub">(Vektor)</span></button>
        <button data-base="Esri Satellit" aria-pressed="false" title="Esri Satellit">Esri</button>
        <button data-base="Leer" aria-pressed="false" title="Kein Hintergrund">Leer</button>
      </div>
-     <p class="hint">Die Basiskarte liegt unter dem Sentinel-Bild und wird beim Swipe-Vergleich links gezeigt. OSM (Vektor) = OpenFreeMap: Industrieflächen dunkel mit oranger Kante, OSM-PV-Anlagen werden ab Zoom 11 dynamisch als orange Flächen nachgeladen (nur online).</p>
+     <p class="hint">Die Basiskarte liegt unter dem Sentinel-Bild und wird beim Swipe-Vergleich links gezeigt.</p>
    </section>
   </div>
 </div>
@@ -1431,7 +1428,7 @@ body > .leaflet-popup-pane .leaflet-popup{opacity:1!important;visibility:visible
 <div id="legend" class="panel collapsed">
   <div id="legendHandle" tabindex="0" aria-label="Info-Panel verschieben: am Griff ziehen oder Pfeiltasten nutzen" title="Ziehen zum Verschieben · Doppelklick: zurück an die Standardposition">
     <svg width="10" height="16" viewBox="0 0 10 16" aria-hidden="true"><circle cx="2.5" cy="2.5" r="1.6" fill="currentColor"/><circle cx="7.5" cy="2.5" r="1.6" fill="currentColor"/><circle cx="2.5" cy="8" r="1.6" fill="currentColor"/><circle cx="7.5" cy="8" r="1.6" fill="currentColor"/><circle cx="2.5" cy="13.5" r="1.6" fill="currentColor"/><circle cx="7.5" cy="13.5" r="1.6" fill="currentColor"/></svg>
-    <span>Info &amp; Legende</span><span id="version">v30.12-11:32</span><span class="spacer"></span>
+    <span>Info &amp; Legende</span><span id="version">v30.12-11:40</span><span class="spacer"></span>
     <button id="legendToggle" type="button" aria-expanded="false" aria-controls="legendBody" aria-label="Info aufklappen" title="Info aufklappen">▸</button>
   </div>
   <div id="legendBody">
@@ -1454,7 +1451,7 @@ body > .leaflet-popup-pane .leaflet-popup{opacity:1!important;visibility:visible
 <h3>Gebiet wählen</h3><p>Beim Start ist kein Gebiet gesetzt. Im Panel links oben das getestete Gebiet aus der klappbaren Liste wählen, z. B. Parsberg · TK25-6836; erst danach erscheinen Treffer-Ebenen und Filter. Erneutes Antippen des aktiven Gebiets zeigt das ganze Blatt.</p>
 <h3>Ebenen</h3><p>Schalter blenden Ebenen ein und aus: Modelltreffer (EarthPV, U-Net), visuelle Prüfung (VLM), TK25-Blattschnitte, Gebiet GT 04 sowie ATKIS-Modul- und Anlagenflächen als amtliche Referenz. Beim Start sind alle Ebenen aus, nur die Hintergrundkarte ist sichtbar.</p>
 <h3>Filter, Nummern, Trefferliste</h3><p>Bei aktiver Treffer-Ebene erscheinen Filter. Eine Kategorie zeigt nur diese Treffer; erneutes Drücken blendet alle aus. Nummern und Trefferliste helfen, einzelne Treffer zu finden; ein Klick in der Liste springt zum Treffer mit Detail-Popup.</p>
-<h3>Hintergrundkarte und Sentinel</h3><p>Oben rechts unter „Karte“ Hintergrund wählen: Webkarte (LDBV), DOP20, DOP 30 (WMTS), OpenStreetMap (Raster), OSM (Vektor, OpenFreeMap mit dynamisch nachgeladenen OSM-PV-Anlagen), Esri oder Leer. Sentinel blendet das Satellitenbild der Auswertung ein; Swipe vergleicht Hintergrundkarte links mit Sentinel rechts.</p>
+<h3>Hintergrundkarte und Sentinel</h3><p>Oben rechts unter „Karte“ Hintergrund wählen: Webkarte (LDBV), DOP20, DOP 30 (WMTS), OpenStreetMap (Raster), Esri oder Leer. Sentinel blendet das Satellitenbild der Auswertung ein; Swipe vergleicht Hintergrundkarte links mit Sentinel rechts.</p>
 <h3>Legende</h3><p>Info &amp; Legende erklärt nur die gerade aktiven Ebenen: Symbol und Farbe entsprechen der Darstellung auf der Karte.</p>
 <h3>Bedeutung der Kategorien</h3><p>Strict Boden: Treffer ohne Gebäudeüberlagerung. OSM-bekannt: Treffer deckt sich mit einer in OpenStreetMap eingetragenen Anlage. Neu: Treffer ohne OSM-Entsprechung, mögliche neue Anlage oder Fehlalarm. ATKIS-Flächen sind amtliche Referenz, keine Modellausgabe.</p>
 </div></div>
@@ -1489,7 +1486,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')m.hidden=tru
 <h4>ATKIS als Referenz</h4>
 <p>ATKIS ist das amtliche topographisch-kartographische Informationssystem der Vermessungsverwaltung. Zwei Ebenen werden als Referenz („Ground Truth“, also Vergleichswahrheit) genutzt: <b>Modulflächen</b> (Objektart 51002, Bauwerksfunktion Photovoltaik) beschreiben die Modulfläche selbst, <b>Anlagenflächen</b> (41002, Funktion Industrie/Gewerbe mit Primärenergie Sonne) die größere Betriebsfläche. Für ganz Bayern sind 5.091 Modul- und 4.381 Anlagenflächen lokal eingebettet (Abruf 24.12.2026, CC BY 4.0). ATKIS ist sehr gut, aber nicht absolut vollständig: Erfassungsgrenzen und Aktualisierungsverzug lassen kleine oder neue Anlagen fehlen.</p>
 <h4>OpenStreetMap und Hintergrundkarten</h4>
-<p>OpenStreetMap dient nur als Kennzeichnung „OSM-bekannt“, wenn ein Treffer mit einer dort eingetragenen Anlage übereinstimmt; die Geometrie bleibt immer die Modellgeometrie. Webkarte, DOP20-Luftbild (WMS), DOP30-Luftbild (WMTS-Kacheln, ca. 30 cm, nur online), OpenStreetMap (XYZ-Rasterkacheln, nur online; ein WMTS-Dienst wird vom OSM-Projekt nicht angeboten), OpenFreeMap (Vektorkacheln im Liberty-Stil, Industrieflächen hervorgehoben; OSM-PV-Anlagen werden dynamisch per Overpass als Flächen nachgeladen, weil das OpenMapTiles-Schema keine eigene Solar-Klasse enthält) und Esri-Satellit sind reine Hintergrundkarten zur Sichtprüfung und fließen nicht in die Modellerkennung ein.</p>
+<p>OpenStreetMap dient nur als Kennzeichnung „OSM-bekannt“, wenn ein Treffer mit einer dort eingetragenen Anlage übereinstimmt; die Geometrie bleibt immer die Modellgeometrie. Webkarte, DOP20-Luftbild (WMS), DOP30-Luftbild (WMTS-Kacheln, ca. 30 cm, nur online), OpenStreetMap (XYZ-Rasterkacheln, nur online; ein WMTS-Dienst wird vom OSM-Projekt nicht angeboten) und Esri-Satellit sind reine Hintergrundkarten zur Sichtprüfung und fließen nicht in die Modellerkennung ein.</p>
 
 <h3>3. Modell 1: EarthPV</h3>
 <p>EarthPV ist ein offenes Forschungsmodell zur weltweiten PV-Erkennung. Eingesetzt wird Version v28: ein <b>U-Net</b> zur semantischen Segmentierung mit ResNet-50-Encoder. Semantische Segmentierung bedeutet: Jedes Pixel erhält eine Klasse beziehungsweise eine Wahrscheinlichkeit „PV / nicht PV“, statt nur ein Etikett für das ganze Bild. Der Encoder wurde mit MoCo (Momentum Contrast, einem selbstüberwachten Lernverfahren auf Satellitenbildern ohne Handlabels) vortrainiert und anschließend mit rund 29.000 beschrifteten Bildausschnitten feinjustiert. Trainiert wurde mit Tversky-Verlust, der verpasste PV-Fläche stärker bestraft als Fehlalarm, also auf hohe Wiederfindungsrate zielt.</p>
@@ -1793,137 +1790,8 @@ var osm = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
   maxZoom:19,
   attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap-Mitwirkende</a>'});
 
-/* OpenFreeMap Vektor-Basiskarte (Test 30.12.):
-   MapLibre GL + OpenFreeMap Liberty, Bibliotheken erst bei Auswahl
-   lazy geladen (Start bleibt leicht). Stil wird angepasst:
-   Industrieflaechen (landuse=industrial, darin liegen viele
-   PV-Anlagen) dunkel gefuellt + orange Kante + Industrie-Symbol.
-   Das OpenMapTiles-Schema hat keine eigene Solar-Klasse, darum
-   werden OSM-PV-Anlagen zusaetzlich dynamisch per Overpass fuer
-   den sichtbaren Ausschnitt geladen (ab Zoom 11, nur online)
-   und als orange Flaechen in eigener Pane unter dem Sentinel
-   gezeigt (Swipe: links sichtbar, rechts vom Sentinel verdeckt).
-   Reine Hintergrund-Info, fliesst nicht in Erkennung/VLM ein. */
-map.createPane('osmPvPane');
-map.getPane('osmPvPane').style.zIndex = 340; /* unter sentinelPane 350 */
-map.getPane('osmPvPane').style.pointerEvents = 'none';
-var osmPvLayer = L.geoJSON(null, {pane:'osmPvPane', interactive:false,
-  style:{color:'#ff7a00', weight:2, fillColor:'#ffb020', fillOpacity:0.45}});
-var ofmGroup = L.layerGroup([], {
-  attribution:'OpenFreeMap © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap-Mitwirkende</a> (ODbL)'});
-var ofmGL = null, ofmLoading = null, ofmWanted = false;
-function ofmLoadScript(src){
-  return new Promise(function(res, rej){
-    var el = document.createElement('script');
-    el.src = src; el.onload = res; el.onerror = rej;
-    document.head.appendChild(el);
-  });
-}
-function ofmStyle(){
-  return fetch('https://tiles.openfreemap.org/styles/liberty')
-    .then(function(r){ return r.json(); })
-    .then(function(style){
-      var extra = [
-        {id:'pv_industrial_fill', type:'fill', source:'openmaptiles',
-         'source-layer':'landuse', minzoom:10,
-         filter:['==',['get','class'],'industrial'],
-         paint:{'fill-color':'#475569','fill-opacity':0.5}},
-        {id:'pv_industrial_outline', type:'line', source:'openmaptiles',
-         'source-layer':'landuse', minzoom:10,
-         filter:['==',['get','class'],'industrial'],
-         paint:{'line-color':'#ff7a00',
-           'line-width':['interpolate',['linear'],['zoom'],10,1,14,2.5,17,4]}},
-        {id:'pv_industrial_symbol', type:'symbol', source:'openmaptiles',
-         'source-layer':'landuse', minzoom:13,
-         filter:['==',['get','class'],'industrial'],
-         layout:{'icon-image':'industry_11','icon-size':1.1,
-           'icon-allow-overlap':false}}
-      ];
-      var idx = style.layers.findIndex(function(l){
-        return /^(building|road_|tunnel_|bridge_)/.test(l.id); });
-      if (idx < 0) idx = style.layers.length;
-      style.layers.splice.apply(style.layers, [idx,0].concat(extra));
-      return style;
-    })
-    .catch(function(){ return 'https://tiles.openfreemap.org/styles/liberty'; });
-}
-function ofmEnsure(){
-  if (ofmGL || ofmLoading) return ofmLoading;
-  var css = document.createElement('link');
-  css.rel = 'stylesheet';
-  css.href = 'https://unpkg.com/maplibre-gl@5.23.0/dist/maplibre-gl.css';
-  document.head.appendChild(css);
-  ofmLoading = ofmLoadScript('https://unpkg.com/maplibre-gl@5.23.0/dist/maplibre-gl.js')
-    .then(function(){ return ofmLoadScript(
-      'https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.1.3/leaflet-maplibre-gl.js'); })
-    .then(ofmStyle)
-    .then(function(style){
-      if (!ofmWanted) return;
-      ofmGL = L.maplibreGL({style:style, interactive:false,
-        attribution:'OpenFreeMap © OpenStreetMap-Mitwirkende'});
-      ofmGL.addTo(ofmGroup);
-    })
-    .catch(function(){ /* offline/CDN-Fehler: PV-Overlay bleibt, Karte leer */ })
-    .then(function(){ ofmLoading = null; });
-  return ofmLoading;
-}
-var osmPvTimer = null, osmPvAbort = null, osmPvKey = '';
-function osmPvRefresh(){
-  if (!ofmWanted) return;
-  clearTimeout(osmPvTimer);
-  osmPvTimer = setTimeout(function(){
-    if (!ofmWanted || map.getZoom() < 11) { osmPvLayer.clearLayers(); return; }
-    var b = map.getBounds().pad(0.15);
-    if ((b.getEast()-b.getWest()) > 0.6) { osmPvLayer.clearLayers(); return; }
-    var key = [b.getSouth(),b.getWest(),b.getNorth(),b.getEast()]
-      .map(function(v){ return v.toFixed(3); }).join(',');
-    if (key === osmPvKey) return;
-    osmPvKey = key;
-    if (osmPvAbort) osmPvAbort.abort();
-    osmPvAbort = ('AbortController' in window) ? new AbortController() : null;
-    var bb = '(' + b.getSouth() + ',' + b.getWest() + ',' +
-             b.getNorth() + ',' + b.getEast() + ')';
-    var q = '[out:json][timeout:25];(' +
-      'way["power"~"^(generator|plant)$"]["generator:source"~"solar"]' + bb + ';' +
-      'way["power"~"^(generator|plant)$"]["plant:source"~"solar"]' + bb + ';' +
-      'way["generator:method"="photovoltaic"]' + bb + ';' +
-      ');out geom;';
-    fetch('https://overpass-api.de/api/interpreter', {
-      method:'POST', body:'data=' + encodeURIComponent(q),
-      headers:{'Content-Type':'application/x-www-form-urlencoded'},
-      signal: osmPvAbort ? osmPvAbort.signal : undefined})
-    .then(function(r){ return r.json(); })
-    .then(function(d){
-      if (!ofmWanted) return;
-      var feats = (d.elements || []).filter(function(e){
-        return e.geometry && e.geometry.length > 2;
-      }).map(function(e){
-        return {type:'Feature', properties:{name:(e.tags||{}).name||''},
-          geometry:{type:'Polygon', coordinates:[e.geometry.map(
-            function(g){ return [g.lon, g.lat]; })]}};
-      });
-      osmPvLayer.clearLayers();
-      osmPvLayer.addData({type:'FeatureCollection', features:feats});
-    })
-    .catch(function(){ /* Overpass langsam/offline: alte Flaechen bleiben */ });
-  }, 600);
-}
-ofmGroup.on('add', function(){
-  ofmWanted = true;
-  ofmEnsure();
-  if (!map.hasLayer(osmPvLayer)) osmPvLayer.addTo(map);
-  osmPvKey = ''; osmPvRefresh();
-});
-ofmGroup.on('remove', function(){
-  ofmWanted = false;
-  clearTimeout(osmPvTimer);
-  if (osmPvAbort) osmPvAbort.abort();
-  if (map.hasLayer(osmPvLayer)) map.removeLayer(osmPvLayer);
-  if (ofmGL) { ofmGroup.removeLayer(ofmGL); ofmGL = null; }
-});
-map.on('moveend zoomend', osmPvRefresh);
 map.createPane('sentinelPane');
-map.getPane('sentinelPane').style.zIndex = 350; /* ueber tilePane/MapLibre (200), unter overlayPane (400) */
+map.getPane('sentinelPane').style.zIndex = 350; /* ueber tilePane (200), unter overlayPane (400) */
 map.getPane('sentinelPane').style.pointerEvents = 'none';
 /* Zeichenreihenfolge: U-Net ueber ATKIS. ATKIS liegt als eigenes
    SVG-Overlay (#atkisOverlay, z-index 405) ueber der Karte, alle
@@ -2027,7 +1895,7 @@ function ensureSentinel(){
   syncSentinelBtn();
 }
 var leerBase = L.layerGroup(); /* Leer: kein Hintergrund, nur Ebenen */
-var bases = {'DOP20 Farbe (LDBV)':dop, 'DOP30 WMTS (LDBV)':dop30, 'Webkarte (LDBV)':webkarte, 'OpenStreetMap':osm, 'OpenFreeMap Vektor':ofmGroup, 'Esri Satellit':esri, 'Leer':leerBase}; /* Sentinel = Overlay, keine Basiskarte */
+var bases = {'DOP20 Farbe (LDBV)':dop, 'DOP30 WMTS (LDBV)':dop30, 'Webkarte (LDBV)':webkarte, 'OpenStreetMap':osm, 'Esri Satellit':esri, 'Leer':leerBase}; /* Sentinel = Overlay, keine Basiskarte */
 /* Start/Reload: LDBV Webkarte als Standard-Hintergrundkarte */
 webkarte.addTo(map);
 var layersControl = L.control.layers(bases, null, {position:'topright', collapsed:true}).addTo(map);
@@ -2114,7 +1982,7 @@ function positionLayersControl(){
 
 /* Swipe-Vergleich: links gewählte Basemap, rechts Sentinel-Bild des Gebiets (Datum in der Beschriftung) */
 var shortNames = {'DOP20 Farbe (LDBV)':'DOP20', 'DOP30 WMTS (LDBV)':'DOP30 WMTS', 'Webkarte (LDBV)':'Webkarte',
-  'OpenStreetMap':'OSM Raster', 'OpenFreeMap Vektor':'OSM Vektor', 'Esri Satellit':'Esri Satellit', 'Leer':'Leer', 'Sentinel-2 Testbild':'Sentinel-2'};
+  'OpenStreetMap':'OSM Raster', 'Esri Satellit':'Esri Satellit', 'Leer':'Leer', 'Sentinel-2 Testbild':'Sentinel-2'};
 var swipeOn = false, swipePos = 0.5;
 var lastBaseName = 'Webkarte (LDBV)';
 var sentinelWasOnBeforeSwipe = false;
@@ -3225,7 +3093,7 @@ function showGt04(animate, keepLayerState){
     paddingBottomRight:padBR, animate:!!animate});
   positionFrameLabel();
   document.getElementById('areaStatus').textContent = '';
-  document.title = 'PV-Treffer Gebiet GT 04 · v30.12-11:32';
+  document.title = 'PV-Treffer Gebiet GT 04 · v30.12-11:40';
   document.getElementById('map').setAttribute('aria-label',
     'Karte mit Gebiet GT 04, 56 TK25-Blätter bis 8544 im '
     + 'Südosten, nur bayerischer Anteil');
@@ -3511,7 +3379,7 @@ function setArea(key, fly, startView){
   document.getElementById('tk8143Btn').setAttribute('aria-pressed','false');
   document.getElementById('tk7142Btn').setAttribute('aria-pressed','false');
   syncSentinelOverlay(); /* Sentinel bleibt an/aus wie eingestellt */
-  document.title = 'PV-Treffer ' + area().label + ' · v30.12-11:32';
+  document.title = 'PV-Treffer ' + area().label + ' · v30.12-11:40';
   document.getElementById('map').setAttribute('aria-label',
     'Karte der PV-Treffer im TK25-' + area().blatt);
   document.getElementById('blattName').textContent = area().blatt;
@@ -3943,7 +3811,7 @@ document.getElementById('landshutBtn').addEventListener('click',function(){
   sentinelKey='landshut'; syncSentinelOverlay();
   document.querySelectorAll('[data-area]').forEach(function(c){c.setAttribute('aria-pressed','false');});
   document.getElementById('parsbergBtn').setAttribute('aria-pressed','false');
-  document.title='PV-Treffer Landshut West 7438 \u00b7 v30.12-11:32';
+  document.title='PV-Treffer Landshut West 7438 \u00b7 v30.12-11:40';
   document.getElementById('map').setAttribute('aria-label','Karte der PV-Treffer im TK25-Blatt 7438 Landshut West');
   document.getElementById('areaInfo').textContent='Blatt 7438 Landshut West \u00b7 U-Net 1000 Chips + manuelle Sichtung \u00b7 49 Kandidaten';
   document.getElementById('vlmSummary').textContent='Muse VLM Landshut West: eigene Ebene, Bewertung nur in den Popups.';
@@ -4026,7 +3894,7 @@ document.getElementById('tk8143Btn').addEventListener('click',function(){
   document.querySelectorAll('[data-area]').forEach(function(c){c.setAttribute('aria-pressed','false');});
   document.getElementById('parsbergBtn').setAttribute('aria-pressed','false');
   document.getElementById('landshutBtn').setAttribute('aria-pressed','false');
-  document.title='PV-Treffer Freilassing · TK25-8143 \u00b7 v30.12-11:32';
+  document.title='PV-Treffer Freilassing · TK25-8143 \u00b7 v30.12-11:40';
   document.getElementById('map').setAttribute('aria-label','Karte der PV-Treffer im TK25-Blatt 8143');
   document.getElementById('areaInfo').textContent='Freilassing · TK25-8143 \u00b7 U-Net 500 Chips (Modell 500) 3 Kandidaten \u00b7 U-Net 1000 Chips + manuelle Sichtung (Modell 1000) 7 Kandidaten';
   document.getElementById('vlmSummary').textContent='Muse VLM-Vollscan TK25 8143 (nur Sentinel RGB+NIR, ohne Ground Truth): keine klare Freifl\u00e4chen-PV, keine neuen Treffer.';
@@ -4115,7 +3983,7 @@ document.getElementById('tk7142Btn').addEventListener('click',function(){
   document.getElementById('parsbergBtn').setAttribute('aria-pressed','false');
   document.getElementById('landshutBtn').setAttribute('aria-pressed','false');
   document.getElementById('tk8143Btn').setAttribute('aria-pressed','false');
-  document.title='PV-Treffer Straßkirchen · TK25-7142 · v30.12-11:32';
+  document.title='PV-Treffer Straßkirchen · TK25-7142 · v30.12-11:40';
   document.getElementById('map').setAttribute('aria-label','Karte der PV-Treffer im TK25-Blatt 7142');
   document.getElementById('areaInfo').textContent='Straßkirchen · TK25-7142 · U-Net 500 Chips (Modell 500) 33 Kandidaten · U-Net 1000 Chips + manuelle Sichtung (Modell 1000) 45 Kandidaten · VLM-Urteil je Treffer im Popup';
   document.getElementById('vlmSummary').textContent='VLM (nur Sentinel RGB+NIR, ohne Ground Truth): Modell 500 8 bestätigt, 7 unsicher, 18 angezweifelt, 2 neue Vollscan-Treffer; Modell 1000 16 bestätigt, 15 unsicher, 14 angezweifelt, keine neuen Treffer.';
@@ -4238,7 +4106,7 @@ function syncContextUI(){
     document.getElementById('currentAreaLabel').textContent = 'Gebiet wählen';
     document.getElementById('areaStatus').textContent =
       'Kein Gebiet gesetzt – bitte oben ein Blatt wählen.';
-    document.title = 'PV-Treffer · Gebiet wählen · v30.12-11:32';
+    document.title = 'PV-Treffer · Gebiet wählen · v30.12-11:40';
     [blattHalo, blattRect, frameLabel].forEach(function(l){
       if (map.hasLayer(l)) map.removeLayer(l); });
     syncBaseSeg();
@@ -4256,7 +4124,7 @@ function syncContextUI(){
   if (ctx === 'parsberg'){
     document.getElementById('areaInfo').textContent =
       'Blatt 6836 Parsberg · U-Net + EarthPV · Einzelszene 26.09.2026';
-    document.title = 'PV-Treffer Parsberg 6836 · v30.12-11:32';
+    document.title = 'PV-Treffer Parsberg 6836 · v30.12-11:40';
     document.getElementById('map').setAttribute('aria-label',
       'Karte der PV-Treffer im TK25-Blatt 6836 Parsberg');
   }
