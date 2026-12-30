@@ -1448,7 +1448,7 @@ body > .leaflet-popup-pane .leaflet-popup{opacity:1!important;visibility:visible
 <div id="legend" class="panel collapsed">
   <div id="legendHandle" tabindex="0" aria-label="Info-Panel verschieben: am Griff ziehen oder Pfeiltasten nutzen" title="Ziehen zum Verschieben · Doppelklick: zurück an die Standardposition">
     <svg width="10" height="16" viewBox="0 0 10 16" aria-hidden="true"><circle cx="2.5" cy="2.5" r="1.6" fill="currentColor"/><circle cx="7.5" cy="2.5" r="1.6" fill="currentColor"/><circle cx="2.5" cy="8" r="1.6" fill="currentColor"/><circle cx="7.5" cy="8" r="1.6" fill="currentColor"/><circle cx="2.5" cy="13.5" r="1.6" fill="currentColor"/><circle cx="7.5" cy="13.5" r="1.6" fill="currentColor"/></svg>
-    <span>Info &amp; Legende</span><span id="version">v30.12-13:10</span><span class="spacer"></span>
+    <span>Info &amp; Legende</span><span id="version">v30.12-13:12</span><span class="spacer"></span>
     <button id="legendToggle" type="button" aria-expanded="false" aria-controls="legendBody" aria-label="Info aufklappen" title="Info aufklappen">▸</button>
   </div>
   <div id="legendBody">
@@ -3141,7 +3141,7 @@ function showGt04(animate, keepLayerState){
     paddingBottomRight:padBR, animate:!!animate});
   positionFrameLabel();
   document.getElementById('areaStatus').textContent = '';
-  document.title = 'PV-Treffer Gebiet GT 04 · v30.12-13:10';
+  document.title = 'PV-Treffer Gebiet GT 04 · v30.12-13:12';
   document.getElementById('map').setAttribute('aria-label',
     'Karte mit Gebiet GT 04, 56 TK25-Blätter bis 8544 im '
     + 'Südosten, nur bayerischer Anteil');
@@ -3427,7 +3427,7 @@ function setArea(key, fly, startView){
   document.getElementById('tk8143Btn').setAttribute('aria-pressed','false');
   document.getElementById('tk7142Btn').setAttribute('aria-pressed','false');
   syncSentinelOverlay(); /* Sentinel bleibt an/aus wie eingestellt */
-  document.title = 'PV-Treffer ' + area().label + ' · v30.12-13:10';
+  document.title = 'PV-Treffer ' + area().label + ' · v30.12-13:12';
   document.getElementById('map').setAttribute('aria-label',
     'Karte der PV-Treffer im TK25-' + area().blatt);
   document.getElementById('blattName').textContent = area().blatt;
@@ -3894,7 +3894,7 @@ document.getElementById('landshutBtn').addEventListener('click',function(){
   sentinelKey='landshut'; syncSentinelOverlay();
   document.querySelectorAll('[data-area]').forEach(function(c){c.setAttribute('aria-pressed','false');});
   document.getElementById('parsbergBtn').setAttribute('aria-pressed','false');
-  document.title='PV-Treffer Landshut West 7438 \u00b7 v30.12-13:10';
+  document.title='PV-Treffer Landshut West 7438 \u00b7 v30.12-13:12';
   document.getElementById('map').setAttribute('aria-label','Karte der PV-Treffer im TK25-Blatt 7438 Landshut West');
   document.getElementById('areaInfo').textContent='Blatt 7438 Landshut West \u00b7 U-Net 1000 Chips + manuelle Sichtung \u00b7 49 Kandidaten';
   document.getElementById('vlmSummary').textContent='Muse VLM Landshut West: eigene Ebene, Bewertung nur in den Popups.';
@@ -3977,7 +3977,7 @@ document.getElementById('tk8143Btn').addEventListener('click',function(){
   document.querySelectorAll('[data-area]').forEach(function(c){c.setAttribute('aria-pressed','false');});
   document.getElementById('parsbergBtn').setAttribute('aria-pressed','false');
   document.getElementById('landshutBtn').setAttribute('aria-pressed','false');
-  document.title='PV-Treffer Freilassing · TK25-8143 \u00b7 v30.12-13:10';
+  document.title='PV-Treffer Freilassing · TK25-8143 \u00b7 v30.12-13:12';
   document.getElementById('map').setAttribute('aria-label','Karte der PV-Treffer im TK25-Blatt 8143');
   document.getElementById('areaInfo').textContent='Freilassing · TK25-8143 \u00b7 U-Net 500 Chips (Modell 500) 3 Kandidaten \u00b7 U-Net 1000 Chips + manuelle Sichtung (Modell 1000) 7 Kandidaten';
   document.getElementById('vlmSummary').textContent='Muse VLM-Vollscan TK25 8143 (nur Sentinel RGB+NIR, ohne Ground Truth): keine klare Freifl\u00e4chen-PV, keine neuen Treffer.';
@@ -4075,7 +4075,7 @@ document.getElementById('tk7142Btn').addEventListener('click',function(){
   document.getElementById('parsbergBtn').setAttribute('aria-pressed','false');
   document.getElementById('landshutBtn').setAttribute('aria-pressed','false');
   document.getElementById('tk8143Btn').setAttribute('aria-pressed','false');
-  document.title='PV-Treffer Straßkirchen · TK25-7142 · v30.12-13:10';
+  document.title='PV-Treffer Straßkirchen · TK25-7142 · v30.12-13:12';
   document.getElementById('map').setAttribute('aria-label','Karte der PV-Treffer im TK25-Blatt 7142');
   document.getElementById('areaInfo').textContent='Straßkirchen · TK25-7142 · U-Net 500 Chips (Modell 500) 33 Kandidaten · U-Net 500 Chips 10-Band 35 Kandidaten · U-Net 1000 Chips + manuelle Sichtung (Modell 1000) 45 Kandidaten · VLM-Urteil je Treffer im Popup (nicht 10-Band)';
   document.getElementById('vlmSummary').textContent='VLM (nur Sentinel RGB+NIR, ohne Ground Truth): Modell 500 8 bestätigt, 7 unsicher, 18 angezweifelt, 2 neue Vollscan-Treffer; Modell 1000 16 bestätigt, 15 unsicher, 14 angezweifelt, keine neuen Treffer.';
@@ -4198,7 +4198,7 @@ function syncContextUI(){
     document.getElementById('currentAreaLabel').textContent = 'Gebiet wählen';
     document.getElementById('areaStatus').textContent =
       'Kein Gebiet gesetzt – bitte oben ein Blatt wählen.';
-    document.title = 'PV-Treffer · Gebiet wählen · v30.12-13:10';
+    document.title = 'PV-Treffer · Gebiet wählen · v30.12-13:12';
     [blattHalo, blattRect, frameLabel].forEach(function(l){
       if (map.hasLayer(l)) map.removeLayer(l); });
     syncBaseSeg();
@@ -4216,7 +4216,7 @@ function syncContextUI(){
   if (ctx === 'parsberg'){
     document.getElementById('areaInfo').textContent =
       'Blatt 6836 Parsberg · U-Net + EarthPV · Einzelszene 26.09.2026';
-    document.title = 'PV-Treffer Parsberg 6836 · v30.12-13:10';
+    document.title = 'PV-Treffer Parsberg 6836 · v30.12-13:12';
     document.getElementById('map').setAttribute('aria-label',
       'Karte der PV-Treffer im TK25-Blatt 6836 Parsberg');
   }
@@ -4530,10 +4530,13 @@ showGt04(false, true);
     row(null,'Filter: '+(sel?names[sel]:'aus'),sel?'Der Filter bestimmt nur, wie viele Treffer angezeigt werden; die Symbolisierung bleibt gleich.':'Kein Filter aktiv – Treffer sind ausgeblendet.',true,!!sel);
    }
   });
+  var baseBtn=document.querySelector('[data-base="Sentinel aktuell"]');
+  if(baseBtn&&baseBtn.getAttribute('aria-pressed')==='true'){any=true;row(null,'Sentinel (aktuell · WMTS)','Sentinel-2 Echtfarbe, nur online: jüngste passende Aufnahme der letzten 60 Tage, max. 20 % Wolken (MAXCC 20), genaues Datum nicht beschriftet. Lädt zum Kontingent-Sparen erst ab Zoom 12.');}
   if(!any)box.innerHTML='<div class="leg-empty">Keine Ebene aktiv. Aktive Ebenen werden hier mit Symbol und Kurzbeschreibung erklärt.</div>';
  }
  ids.forEach(function(id){var b=document.getElementById(id); if(b)new MutationObserver(render).observe(b,{attributes:true,attributeFilter:['aria-pressed']});});
  document.querySelectorAll('[data-vlm],[data-filter]').forEach(function(b){new MutationObserver(render).observe(b,{attributes:true,attributeFilter:['aria-pressed']});});
+ document.querySelectorAll('[data-base]').forEach(function(b){new MutationObserver(render).observe(b,{attributes:true,attributeFilter:['aria-pressed']});});
  new MutationObserver(render).observe(document.body,{attributes:true,attributeFilter:['data-context']});
  var sl=document.getElementById('sentinelLabel'); if(sl)new MutationObserver(render).observe(sl,{childList:true,characterData:true,subtree:true});
  var al=document.getElementById('currentAreaLabel'); if(al)new MutationObserver(render).observe(al,{childList:true,characterData:true,subtree:true});
