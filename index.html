@@ -1463,7 +1463,7 @@ body > .leaflet-popup-pane .leaflet-popup{opacity:1!important;visibility:visible
 <div id="legend" class="panel collapsed">
   <div id="legendHandle" tabindex="0" aria-label="Info-Panel verschieben: am Griff ziehen oder Pfeiltasten nutzen" title="Ziehen zum Verschieben · Doppelklick: zurück an die Standardposition">
     <svg width="10" height="16" viewBox="0 0 10 16" aria-hidden="true"><circle cx="2.5" cy="2.5" r="1.6" fill="currentColor"/><circle cx="7.5" cy="2.5" r="1.6" fill="currentColor"/><circle cx="2.5" cy="8" r="1.6" fill="currentColor"/><circle cx="7.5" cy="8" r="1.6" fill="currentColor"/><circle cx="2.5" cy="13.5" r="1.6" fill="currentColor"/><circle cx="7.5" cy="13.5" r="1.6" fill="currentColor"/></svg>
-    <span>Info &amp; Legende</span><span id="version">v30.12-13:35</span><span class="spacer"></span>
+    <span>Info &amp; Legende</span><span id="version">v30.12-14:10</span><span class="spacer"></span>
     <button id="legendToggle" type="button" aria-expanded="false" aria-controls="legendBody" aria-label="Info aufklappen" title="Info aufklappen">▸</button>
   </div>
   <div id="legendBody">
@@ -3162,7 +3162,7 @@ function showGt04(animate, keepLayerState){
     paddingBottomRight:padBR, animate:!!animate});
   positionFrameLabel();
   document.getElementById('areaStatus').textContent = '';
-  document.title = 'PV-Treffer Gebiet GT 04 · v30.12-13:35';
+  document.title = 'PV-Treffer Gebiet GT 04 · v30.12-14:10';
   document.getElementById('map').setAttribute('aria-label',
     'Karte mit Gebiet GT 04, 56 TK25-Blätter bis 8544 im '
     + 'Südosten, nur bayerischer Anteil');
@@ -3450,7 +3450,7 @@ function setArea(key, fly, startView){
   document.getElementById('regenBtn').setAttribute('aria-pressed','false');
   document.getElementById('muehldorfBtn').setAttribute('aria-pressed','false');
   syncSentinelOverlay(); /* Sentinel bleibt an/aus wie eingestellt */
-  document.title = 'PV-Treffer ' + area().label + ' · v30.12-13:35';
+  document.title = 'PV-Treffer ' + area().label + ' · v30.12-14:10';
   document.getElementById('map').setAttribute('aria-label',
     'Karte der PV-Treffer im TK25-' + area().blatt);
   document.getElementById('blattName').textContent = area().blatt;
@@ -3917,7 +3917,7 @@ document.getElementById('landshutBtn').addEventListener('click',function(){
   sentinelKey='landshut'; syncSentinelOverlay();
   document.querySelectorAll('[data-area]').forEach(function(c){c.setAttribute('aria-pressed','false');});
   document.getElementById('parsbergBtn').setAttribute('aria-pressed','false');
-  document.title='PV-Treffer Landshut West 7438 \u00b7 v30.12-13:35';
+  document.title='PV-Treffer Landshut West 7438 \u00b7 v30.12-14:10';
   document.getElementById('map').setAttribute('aria-label','Karte der PV-Treffer im TK25-Blatt 7438 Landshut West');
   document.getElementById('areaInfo').textContent='Blatt 7438 Landshut West \u00b7 U-Net 1000 Chips + manuelle Sichtung \u00b7 49 Kandidaten';
   document.getElementById('vlmSummary').textContent='Muse VLM Landshut West: eigene Ebene, Bewertung nur in den Popups.';
@@ -4000,7 +4000,7 @@ document.getElementById('tk8143Btn').addEventListener('click',function(){
   document.querySelectorAll('[data-area]').forEach(function(c){c.setAttribute('aria-pressed','false');});
   document.getElementById('parsbergBtn').setAttribute('aria-pressed','false');
   document.getElementById('landshutBtn').setAttribute('aria-pressed','false');
-  document.title='PV-Treffer Freilassing · TK25-8143 \u00b7 v30.12-13:35';
+  document.title='PV-Treffer Freilassing · TK25-8143 \u00b7 v30.12-14:10';
   document.getElementById('map').setAttribute('aria-label','Karte der PV-Treffer im TK25-Blatt 8143');
   document.getElementById('areaInfo').textContent='Freilassing · TK25-8143 \u00b7 U-Net 500 Chips (Modell 500) 3 Kandidaten \u00b7 U-Net 1000 Chips + manuelle Sichtung (Modell 1000) 7 Kandidaten';
   document.getElementById('vlmSummary').textContent='Muse VLM-Vollscan TK25 8143 (nur Sentinel RGB+NIR, ohne Ground Truth): keine klare Freifl\u00e4chen-PV, keine neuen Treffer.';
@@ -4098,7 +4098,7 @@ document.getElementById('tk7142Btn').addEventListener('click',function(){
   document.getElementById('parsbergBtn').setAttribute('aria-pressed','false');
   document.getElementById('landshutBtn').setAttribute('aria-pressed','false');
   document.getElementById('tk8143Btn').setAttribute('aria-pressed','false');
-  document.title='PV-Treffer Straßkirchen · TK25-7142 · v30.12-13:35';
+  document.title='PV-Treffer Straßkirchen · TK25-7142 · v30.12-14:10';
   document.getElementById('map').setAttribute('aria-label','Karte der PV-Treffer im TK25-Blatt 7142');
   document.getElementById('areaInfo').textContent='Straßkirchen · TK25-7142 · U-Net 500 Chips (Modell 500) 33 Kandidaten · U-Net 500 Chips 10-Band 35 Kandidaten · U-Net 1000 Chips + manuelle Sichtung (Modell 1000) 45 Kandidaten · VLM-Urteil je Treffer im Popup (nicht 10-Band)';
   document.getElementById('vlmSummary').textContent='VLM (nur Sentinel RGB+NIR, ohne Ground Truth): Modell 500 8 bestätigt, 7 unsicher, 18 angezweifelt, 2 neue Vollscan-Treffer; Modell 1000 16 bestätigt, 15 unsicher, 14 angezweifelt, keine neuen Treffer.';
@@ -4147,7 +4147,7 @@ function openExtraSheet(key,bounds,label,info,vlm){areaChosen=true;extraSheet=ke
   var b=L.latLngBounds(bounds);setFrame(b,label);sentinelKey=key;syncSentinelOverlay();
   document.querySelectorAll('[data-area]').forEach(function(c){c.setAttribute('aria-pressed','false');});
   ['parsbergBtn','landshutBtn','tk8143Btn','tk7142Btn','regenBtn','muehldorfBtn'].forEach(function(id){document.getElementById(id).setAttribute('aria-pressed','false');});
-  document.title='PV-Treffer '+label+' · v30.12-13:35';
+  document.title='PV-Treffer '+label+' · v30.12-14:10';
   document.getElementById('areaInfo').textContent=info;
   document.getElementById('vlmSummary').textContent=vlm;
   applyFilter(currentFilter);
@@ -4164,7 +4164,7 @@ syncRegen();syncMuehldorf();
 var CHIP_COUNTS_500 = {"6928": 1, "6432": 2, "7031": 2, "6534": 1, "6628": 2, "6632": 1, "6630": 1, "6732": 2, "6831": 2, "6932": 2, "6934": 1, "7030": 2, "7132": 1, "6529": 1, "6635": 1, "6633": 2, "6733": 1, "6727": 1, "6730": 1, "6929": 2, "7032": 2, "7043": 2, "7141": 1, "7244": 3, "7239": 1, "7340": 2, "7348": 1, "7345": 1, "7342": 1, "7439": 1, "7444": 1, "7442": 1, "7544": 2, "7545": 1, "7640": 1, "7644": 2, "7045": 1, "7047": 1, "7138": 2, "7145": 1, "7247": 1, "7343": 2, "7446": 1, "7035": 2, "7137": 1, "7134": 2, "7236": 2, "7334": 1, "7437": 1, "7534": 1, "7538": 1, "7737": 1, "7741": 1, "7833": 1, "7840": 1, "7834": 1, "8032": 2, "8131": 1, "8133": 1, "8237": 1, "8235": 1, "7537": 2, "7936": 2, "8140": 1, "8241": 1, "8334": 1, "8344": 1, "5634": 1, "5737": 1, "5732": 1, "5838": 1, "5833": 2, "5934": 2, "5938": 2, "6036": 1, "6032": 1, "6134": 2, "5936": 2, "6233": 1, "6332": 2, "6038": 2, "5832": 2, "6040": 1, "6137": 1, "6136": 1, "6237": 1, "6235": 1, "6334": 2, "6240": 1, "6238": 2, "6336": 2, "6439": 1, "6537": 1, "6639": 1, "6736": 1, "6742": 1, "6835": 2, "6939": 1, "7036": 2, "7039": 3, "7140": 2, "6340": 3, "6740": 1, "6744": 1, "6942": 1, "7037": 3, "7041": 2, "7131": 3, "7230": 1, "7332": 2, "7328": 1, "7429": 2, "7432": 2, "7529": 2, "7633": 1, "7628": 1, "7730": 1, "7828": 1, "7930": 2, "8028": 2, "8130": 2, "7433": 1, "7626": 1, "7731": 1, "7831": 1, "8431": 1, "5728": 2, "5730": 1, "5828": 1, "5925": 2, "5932": 2, "6026": 2, "6030": 2, "6027": 1, "6128": 1, "6225": 1, "6221": 1, "6428": 2, "6423": 1, "6426": 1, "5628": 1, "5929": 1, "6023": 2, "6125": 2, "6121": 2, "6326": 2, "6626": 1, "6429": 1, "6430": 1, "6436": 1, "6531": 2, "6528": 2, "6535": 1, "6530": 1, "6533": 2, "6629": 1, "6731": 1, "6728": 2, "6833": 1, "6829": 1, "6834": 1, "6827": 1, "6931": 1, "7033": 3, "7029": 2, "6431": 1, "6532": 1, "6634": 1, "6734": 2, "6933": 1, "6944": 3, "7044": 3, "7042": 1, "7143": 2, "7142": 1, "7139": 1, "7241": 1, "7242": 1, "7240": 1, "7238": 1, "7243": 1, "7237": 2, "7344": 1, "7338": 1, "7341": 1, "7337": 1, "7445": 2, "7447": 1, "7440": 1, "7448": 1, "7443": 2, "7540": 1, "7541": 1, "7542": 1, "7539": 1, "7643": 1, "7645": 1, "7744": 1, "6945": 1, "7147": 1, "7246": 1, "7245": 1, "7346": 1, "7438": 1, "7441": 1, "7546": 1, "7034": 1, "7135": 1, "7233": 1, "7234": 1, "7333": 1, "7336": 1, "7434": 1, "7436": 1, "7435": 1, "7536": 1, "7635": 1, "7634": 1, "7641": 1, "7734": 2, "7743": 1, "7740": 1, "7738": 1, "7736": 2, "7735": 1, "7836": 1, "7838": 2, "7843": 1, "7832": 1, "7932": 1, "7934": 1, "7933": 2, "8035": 1, "8040": 2, "8033": 1, "8039": 2, "8142": 1, "8144": 1, "8143": 1, "8139": 1, "8231": 1, "8534": 1, "7636": 1, "7637": 1, "7639": 1, "7739": 1, "7835": 1, "7942": 1, "7940": 1, "8044": 1, "8038": 1, "8042": 1, "8135": 1, "8134": 1, "8244": 2, "8240": 1, "8239": 1, "8337": 1, "8338": 1, "8433": 1, "8544": 1, "5635": 1, "5738": 2, "5731": 1, "5733": 1, "5835": 2, "5837": 1, "5839": 1, "5937": 1, "6039": 2, "6035": 3, "6133": 1, "6333": 1, "6131": 1, "6230": 1, "6132": 2, "6433": 1, "6435": 1, "6434": 2, "5638": 1, "5836": 2, "5834": 1, "6135": 1, "6232": 1, "6234": 2, "6236": 1, "6139": 1, "6239": 1, "6241": 2, "6338": 1, "6441": 2, "6438": 1, "6437": 2, "6539": 2, "6540": 1, "6641": 1, "6638": 2, "6735": 1, "6741": 1, "6838": 1, "6840": 1, "6839": 2, "6843": 2, "6941": 1, "6936": 1, "6937": 2, "6940": 1, "7040": 1, "6141": 1, "6636": 1, "6642": 1, "6640": 1, "6743": 1, "6836": 1, "6842": 1, "6844": 1, "6938": 1, "7038": 1, "7130": 1, "7231": 1, "7330": 1, "7331": 1, "7430": 1, "7531": 1, "7532": 1, "7533": 1, "7630": 1, "7732": 3, "7727": 1, "7729": 1, "7829": 1, "7928": 1, "7927": 1, "8029": 1, "8031": 1, "8030": 1, "8228": 2, "8329": 1, "8328": 2, "8325": 1, "7232": 1, "7527": 1, "7632": 1, "7627": 1, "7728": 1, "8327": 1, "8331": 1, "8326": 1, "8430": 1, "8427": 1, "8428": 1, "8529": 1, "8528": 1, "5729": 1, "5726": 1, "5829": 1, "5827": 1, "5830": 1, "5831": 1, "5928": 2, "5930": 1, "5927": 1, "5931": 1, "6022": 1, "6021": 2, "6028": 1, "6025": 1, "6126": 1, "6227": 1, "6228": 1, "6324": 1, "6328": 2, "6325": 1, "6322": 1, "6327": 1, "6425": 1, "6422": 1, "6527": 1, "5826": 1, "5926": 1, "6024": 1, "6124": 1, "6122": 1, "6129": 1, "6222": 1, "6229": 1, "6329": 1, "6323": 1, "6421": 1};
 var chipGridLayer = L.layerGroup();
 (function(){
-  for(var r=56;r<=86;r++) for(var c=29;c<=47;c++){
+  for(var r=56;r<=86;r++) for(var c=20;c<=47;c++){
     var left=13-(44-c)/6, top=49-(r-70)/10, bottom=top-0.1, right=left+1/6;
     if(right<8.9||left>13.9||top<47.2||bottom>50.6) continue;
     var nr=''+r+c, n=CHIP_COUNTS_500[nr]||0;
@@ -4295,7 +4295,7 @@ function syncContextUI(){
     document.getElementById('currentAreaLabel').textContent = 'Gebiet wählen';
     document.getElementById('areaStatus').textContent =
       'Kein Gebiet gesetzt – bitte oben ein Blatt wählen.';
-    document.title = 'PV-Treffer · Gebiet wählen · v30.12-13:35';
+    document.title = 'PV-Treffer · Gebiet wählen · v30.12-14:10';
     [blattHalo, blattRect, frameLabel].forEach(function(l){
       if (map.hasLayer(l)) map.removeLayer(l); });
     syncBaseSeg();
@@ -4313,7 +4313,7 @@ function syncContextUI(){
   if (ctx === 'parsberg'){
     document.getElementById('areaInfo').textContent =
       'Blatt 6836 Parsberg · U-Net + EarthPV · Einzelszene 26.09.2026';
-    document.title = 'PV-Treffer Parsberg 6836 · v30.12-13:35';
+    document.title = 'PV-Treffer Parsberg 6836 · v30.12-14:10';
     document.getElementById('map').setAttribute('aria-label',
       'Karte der PV-Treffer im TK25-Blatt 6836 Parsberg');
   }
