@@ -1011,12 +1011,18 @@ body.no-area #areaToggle{outline:3px solid #b8860b;outline-offset:1px}
 #gt04ShowBtn:hover{background:rgba(255,255,255,.16)}
 #gt04ShowBtn:focus-visible{outline:3px solid #1565d8;outline-offset:1px}
 #gt04Status{font-size:11.5px;font-weight:650;color:#111111;padding:5px 9px 0;line-height:1.4}
-/* Hintergrund: Basiskarte segmentiert */
-.base-seg{display:flex;border:1px solid rgba(0,0,0,.16);border-radius:11px;overflow:hidden;margin-top:6px}
-.base-seg button{flex:1;min-height:42px;border:0;background:transparent;font-size:12px;font-weight:700;color:#17210f;padding:6px 2px}
-.base-seg button + button{border-left:1px solid rgba(0,0,0,.12)}
-.base-seg button[aria-pressed="true"]{background:#17210f;color:#fff}
-.base-seg .wmts-sub{display:block;text-align:center;font-family:Georgia,'Times New Roman',serif;font-style:italic;font-size:9px;font-weight:400;letter-spacing:.04em;opacity:.75;line-height:1.1}
+/* Hintergrund: Basiskarte als ruhiges Grid mit Umbruch (Handybreite:
+   3 Spalten, nichts gequetscht, Sentinel aktuell volle Breite) */
+.base-seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:6px}
+.base-seg button{min-width:0;min-height:48px;border:1px solid rgba(0,0,0,.18);border-radius:11px;background:rgba(23,33,15,.04);font-size:13.5px;font-weight:800;color:#17210f;padding:7px 4px;line-height:1.15;white-space:normal;overflow-wrap:normal}
+.base-seg button.base-wide{grid-column:1/-1;min-height:48px;font-size:14.5px}
+.base-seg button[aria-pressed="true"]{background:#17210f;color:#fff;border-color:#17210f}
+.base-seg .wmts-sub{display:block;text-align:center;font-family:Georgia,'Times New Roman',serif;font-style:italic;font-size:10px;font-weight:400;letter-spacing:.04em;opacity:.78;line-height:1.15;margin-top:1px}
+.base-seg button.base-wide .wmts-sub{display:inline;margin:0 0 0 5px;font-size:11px}
+@media(prefers-color-scheme:dark){
+  .base-seg button{border-color:rgba(255,255,255,.24);background:rgba(255,255,255,.06)}
+  .base-seg button[aria-pressed="true"]{background:#eef3e8;color:#17210f;border-color:#eef3e8}
+}
 /* Treffer/Filter nur wenn EarthPV an und kein Zusatzblatt */
 body.no-hit-layer #filterSec{display:none!important} body.no-visible-hits .filter-actions{display:none!important} body.no-cat-filter #filterRow,body.no-cat-filter #catHead,body.no-cat-filter #filterHint{display:none!important} body:not(.vlm-filter-available) #vlmRow,body:not(.vlm-filter-available) .vlm-filter-head{display:none!important}
 body.treffer-collapsed #filterBody{display:none}
@@ -1415,8 +1421,9 @@ body > .leaflet-popup-pane .leaflet-popup{opacity:1!important;visibility:visible
        <button data-base="OpenStreetMap" aria-pressed="false" title="OpenStreetMap Rasterkacheln (nur online)">OSM<span class="wmts-sub">(Raster)</span></button>
        <button data-base="Esri Satellit" aria-pressed="false" title="Esri Satellit">Esri</button>
        <button data-base="Leer" aria-pressed="false" title="Kein Hintergrund">Leer</button>
+       <button data-base="Sentinel aktuell" class="base-wide" aria-pressed="false" title="Sentinel-2 aktuell (WMTS, letzte 60 Tage, max. 20 % Wolken, nur online)">Sentinel<span class="wmts-sub">(aktuell · WMTS)</span></button>
      </div>
-     <p class="hint">Die Basiskarte liegt unter dem Sentinel-Bild und wird beim Swipe-Vergleich links gezeigt.</p>
+     <p class="hint">Die Basiskarte liegt unter dem Sentinel-Bild und wird beim Swipe-Vergleich links gezeigt. „Sentinel (aktuell)“ = WMTS, letzte 60 Tage, max. 20 % Wolken, nur online.</p>
    </section>
   </div>
 </div>
@@ -1428,7 +1435,7 @@ body > .leaflet-popup-pane .leaflet-popup{opacity:1!important;visibility:visible
 <div id="legend" class="panel collapsed">
   <div id="legendHandle" tabindex="0" aria-label="Info-Panel verschieben: am Griff ziehen oder Pfeiltasten nutzen" title="Ziehen zum Verschieben · Doppelklick: zurück an die Standardposition">
     <svg width="10" height="16" viewBox="0 0 10 16" aria-hidden="true"><circle cx="2.5" cy="2.5" r="1.6" fill="currentColor"/><circle cx="7.5" cy="2.5" r="1.6" fill="currentColor"/><circle cx="2.5" cy="8" r="1.6" fill="currentColor"/><circle cx="7.5" cy="8" r="1.6" fill="currentColor"/><circle cx="2.5" cy="13.5" r="1.6" fill="currentColor"/><circle cx="7.5" cy="13.5" r="1.6" fill="currentColor"/></svg>
-    <span>Info &amp; Legende</span><span id="version">v30.12-11:40</span><span class="spacer"></span>
+    <span>Info &amp; Legende</span><span id="version">v30.12-12:15</span><span class="spacer"></span>
     <button id="legendToggle" type="button" aria-expanded="false" aria-controls="legendBody" aria-label="Info aufklappen" title="Info aufklappen">▸</button>
   </div>
   <div id="legendBody">
@@ -1451,7 +1458,7 @@ body > .leaflet-popup-pane .leaflet-popup{opacity:1!important;visibility:visible
 <h3>Gebiet wählen</h3><p>Beim Start ist kein Gebiet gesetzt. Im Panel links oben das getestete Gebiet aus der klappbaren Liste wählen, z. B. Parsberg · TK25-6836; erst danach erscheinen Treffer-Ebenen und Filter. Erneutes Antippen des aktiven Gebiets zeigt das ganze Blatt.</p>
 <h3>Ebenen</h3><p>Schalter blenden Ebenen ein und aus: Modelltreffer (EarthPV, U-Net), visuelle Prüfung (VLM), TK25-Blattschnitte, Gebiet GT 04 sowie ATKIS-Modul- und Anlagenflächen als amtliche Referenz. Beim Start sind alle Ebenen aus, nur die Hintergrundkarte ist sichtbar.</p>
 <h3>Filter, Nummern, Trefferliste</h3><p>Bei aktiver Treffer-Ebene erscheinen Filter. Eine Kategorie zeigt nur diese Treffer; erneutes Drücken blendet alle aus. Nummern und Trefferliste helfen, einzelne Treffer zu finden; ein Klick in der Liste springt zum Treffer mit Detail-Popup.</p>
-<h3>Hintergrundkarte und Sentinel</h3><p>Oben rechts unter „Karte“ Hintergrund wählen: Webkarte (LDBV), DOP20, DOP 30 (WMTS), OpenStreetMap (Raster), Esri oder Leer. Sentinel blendet das Satellitenbild der Auswertung ein; Swipe vergleicht Hintergrundkarte links mit Sentinel rechts.</p>
+<h3>Hintergrundkarte und Sentinel</h3><p>Oben rechts unter „Karte“ Hintergrund wählen: Webkarte (LDBV), DOP20, DOP 30 (WMTS), OpenStreetMap (Raster), Esri, Sentinel (aktuell) oder Leer. „Sentinel (aktuell)“ ist eine Sentinel-2-Echtfarben-Basiskarte per WMTS (nur online): Zeitfenster letzte 60 Tage, höchstens 20 % Wolkenbedeckung (MAXCC 20); gezeigt wird die jeweils jüngste passende Aufnahme, ihr genaues Datum kann je nach Wolkenlage bis zu 60 Tage zurückliegen und ist nicht beschriftet. Der Sentinel-Schalter darüber blendet dagegen das feste Satellitenbild der Auswertung mit Datum ein; Swipe vergleicht die gewählte Hintergrundkarte links (also auch Sentinel aktuell) mit diesem festen Sentinel-Bild rechts.</p>
 <h3>Legende</h3><p>Info &amp; Legende erklärt nur die gerade aktiven Ebenen: Symbol und Farbe entsprechen der Darstellung auf der Karte.</p>
 <h3>Bedeutung der Kategorien</h3><p>Strict Boden: Treffer ohne Gebäudeüberlagerung. OSM-bekannt: Treffer deckt sich mit einer in OpenStreetMap eingetragenen Anlage. Neu: Treffer ohne OSM-Entsprechung, mögliche neue Anlage oder Fehlalarm. ATKIS-Flächen sind amtliche Referenz, keine Modellausgabe.</p>
 </div></div>
@@ -1486,7 +1493,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')m.hidden=tru
 <h4>ATKIS als Referenz</h4>
 <p>ATKIS ist das amtliche topographisch-kartographische Informationssystem der Vermessungsverwaltung. Zwei Ebenen werden als Referenz („Ground Truth“, also Vergleichswahrheit) genutzt: <b>Modulflächen</b> (Objektart 51002, Bauwerksfunktion Photovoltaik) beschreiben die Modulfläche selbst, <b>Anlagenflächen</b> (41002, Funktion Industrie/Gewerbe mit Primärenergie Sonne) die größere Betriebsfläche. Für ganz Bayern sind 5.091 Modul- und 4.381 Anlagenflächen lokal eingebettet (Abruf 24.12.2026, CC BY 4.0). ATKIS ist sehr gut, aber nicht absolut vollständig: Erfassungsgrenzen und Aktualisierungsverzug lassen kleine oder neue Anlagen fehlen.</p>
 <h4>OpenStreetMap und Hintergrundkarten</h4>
-<p>OpenStreetMap dient nur als Kennzeichnung „OSM-bekannt“, wenn ein Treffer mit einer dort eingetragenen Anlage übereinstimmt; die Geometrie bleibt immer die Modellgeometrie. Webkarte, DOP20-Luftbild (WMS), DOP30-Luftbild (WMTS-Kacheln, ca. 30 cm, nur online), OpenStreetMap (XYZ-Rasterkacheln, nur online; ein WMTS-Dienst wird vom OSM-Projekt nicht angeboten) und Esri-Satellit sind reine Hintergrundkarten zur Sichtprüfung und fließen nicht in die Modellerkennung ein.</p>
+<p>OpenStreetMap dient nur als Kennzeichnung „OSM-bekannt“, wenn ein Treffer mit einer dort eingetragenen Anlage übereinstimmt; die Geometrie bleibt immer die Modellgeometrie. Webkarte, DOP20-Luftbild (WMS), DOP30-Luftbild (WMTS-Kacheln, ca. 30 cm, nur online), OpenStreetMap (XYZ-Rasterkacheln, nur online; ein WMTS-Dienst wird vom OSM-Projekt nicht angeboten), Esri-Satellit und „Sentinel (aktuell)“ sind reine Hintergrundkarten zur Sichtprüfung und fließen nicht in die Modellerkennung ein. „Sentinel (aktuell)“ lädt Sentinel-2-Echtfarben (True Color) per WMTS über den im WEkEO-Katalog verlinkten Copernicus-Data-Space-/Sentinel-Hub-Endpunkt, nur online, mit Zeitfenster der letzten 60 Tage und Wolkenfilter MAXCC 20 (höchstens 20 % Wolkenbedeckung); maßgeblich ist die jüngste passende Aufnahme im Fenster, das genaue Aufnahmedatum wird vom Dienst in der Karte nicht ausgewiesen. Die dafür nötige Instance-ID steht im öffentlichen Code dieser Explorations-PWA: Sie ist kein Konto-Zugang, erlaubt aber jedem Kachel-Abrufe zulasten des zugehörigen Kontingents; bei Erschöpfung oder Missbrauch kann die Ebene ausfallen. Das wird hier bewusst als kleines Risiko einer Exploration, nicht einer Produktivumgebung, in Kauf genommen; die festen Sentinel-Bilder der Auswertung bleiben der verlässliche Rückfall.</p>
 
 <h3>3. Modell 1: EarthPV</h3>
 <p>EarthPV ist ein offenes Forschungsmodell zur weltweiten PV-Erkennung. Eingesetzt wird Version v28: ein <b>U-Net</b> zur semantischen Segmentierung mit ResNet-50-Encoder. Semantische Segmentierung bedeutet: Jedes Pixel erhält eine Klasse beziehungsweise eine Wahrscheinlichkeit „PV / nicht PV“, statt nur ein Etikett für das ganze Bild. Der Encoder wurde mit MoCo (Momentum Contrast, einem selbstüberwachten Lernverfahren auf Satellitenbildern ohne Handlabels) vortrainiert und anschließend mit rund 29.000 beschrifteten Bildausschnitten feinjustiert. Trainiert wurde mit Tversky-Verlust, der verpasste PV-Fläche stärker bestraft als Fehlalarm, also auf hohe Wiederfindungsrate zielt.</p>
@@ -1554,7 +1561,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')m.hidden=tru
 
 <h3>10. Grenzen und ehrliche Einordnung</h3>
 <p>Sentinel-2 sieht 10-m-Pixel; Modulreihen, Wege und Gras innerhalb einer Anlage mischen sich in einem Pixel. Dunkle Wasserflächen, feuchte Äcker, Schatten und große Dächer ähneln PV. Komposite mitteln über Monate und können Bauphasen verwischen; Einzelszenen hängen an Wetter und Sonnenstand. ATKIS als Referenz hat Erfassungsgrenzen, OpenStreetMap ist ungleichmäßig gepflegt. Die Modelle sind auf die gezeigten Testblätter ehrlich bewertet, aber kein bayernweiter Nachweis. Nächste sinnvolle Schritte wären ein Gebäudefilter als eigener GIS-Schnitt, ein zweiter Trainingslauf mit anderem Seed zum Vergleich und größere, räumlich sauber getrennte Testgebiete. Dazu kommen die in Abschnitt 4 genannten, noch nicht bewiesenen Hebel als getrennte Tests: <code>pos_weight</code> 3–5 statt 15, 75-%-Fokus und schwierige Negativ-Chips, TTA 4-fach sowie E5/dilatierte Faltungen gegen das kleine rezeptive Feld von ca. 400 m.</p>
-<p>Quellen und Lizenzen: Sentinel-2 © Copernicus; ATKIS © Bayerische Vermessungsverwaltung, CC BY 4.0; Hintergrundkarten LDBV, OpenStreetMap (© OpenStreetMap-Mitwirkende, ODbL) und Esri; EarthPV als offenes Forschungsmodell. Treffer sind Modellkandidaten und ersetzen keine amtliche Erfassung.</p>
+<p>Quellen und Lizenzen: Sentinel-2 © Copernicus; ATKIS © Bayerische Vermessungsverwaltung, CC BY 4.0; Hintergrundkarten LDBV, OpenStreetMap (© OpenStreetMap-Mitwirkende, ODbL), Esri und Sentinel-2 aktuell per WMTS (Copernicus Data Space / Sentinel Hub, Link aus dem WEkEO-Katalog; Instance-ID öffentlich, s. o.); EarthPV als offenes Forschungsmodell. Treffer sind Modellkandidaten und ersetzen keine amtliche Erfassung.</p>
 </div></div>
 <script>
 (function(){var m=document.getElementById('methodikModal');
@@ -1789,6 +1796,27 @@ var webkarte = L.tileLayer('https://wmtsod{s}.bayernwolke.de/wmts/by_webkarte/sm
 var osm = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
   maxZoom:19,
   attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap-Mitwirkende</a>'});
+/* Sentinel aktuell: Sentinel-2 True Color per WMTS (Copernicus Data
+   Space / Sentinel Hub, Link aus dem WEkEO-Katalog), nur online.
+   Zeitfenster letzte 60 Tage ab heute, Wolkenfilter MAXCC=20.
+   Leaflet kann kein natives WMTS; PopularWebMercator256 erlaubt ein
+   XYZ-Template (GetTile mit TILEMATRIX={z}). ACHTUNG Risiko: Die
+   Instance-ID steht im oeffentlichen Code; sie ist kein Konto-Zugang,
+   erlaubt aber jedem Kachel-Abrufe zulasten des Kontingents. Bewusst
+   in Kauf genommen fuer diese Explorations-PWA, keine Produktiv-
+   umgebung. Bei Ausfall bleiben die festen Sentinel-Bilder. */
+function sentinelAktuellTime(){
+  function iso(d){ return d.toISOString().slice(0,10); }
+  var end = new Date(), start = new Date(end.getTime() - 60*24*60*60*1000);
+  return iso(start) + '/' + iso(end);
+}
+var sentinelAktuell = L.tileLayer(
+  'https://sh.dataspace.copernicus.eu/ogc/wmts/cb2e32e9-fe04-4313-92c4-285fe738704e' +
+  '?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=1_TRUE_COLOR&STYLE=default' +
+  '&FORMAT=image/png&TILEMATRIXSET=PopularWebMercator256&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}' +
+  '&TIME=' + sentinelAktuellTime() + '&MAXCC=20', {
+  maxZoom:20, maxNativeZoom:15,
+  attribution:'Sentinel-2 aktuell (letzte 60 Tage, max. 20 % Wolken) © Copernicus, WMTS via WEkEO/Copernicus Data Space'});
 
 map.createPane('sentinelPane');
 map.getPane('sentinelPane').style.zIndex = 350; /* ueber tilePane (200), unter overlayPane (400) */
@@ -1895,7 +1923,7 @@ function ensureSentinel(){
   syncSentinelBtn();
 }
 var leerBase = L.layerGroup(); /* Leer: kein Hintergrund, nur Ebenen */
-var bases = {'DOP20 Farbe (LDBV)':dop, 'DOP30 WMTS (LDBV)':dop30, 'Webkarte (LDBV)':webkarte, 'OpenStreetMap':osm, 'Esri Satellit':esri, 'Leer':leerBase}; /* Sentinel = Overlay, keine Basiskarte */
+var bases = {'DOP20 Farbe (LDBV)':dop, 'DOP30 WMTS (LDBV)':dop30, 'Webkarte (LDBV)':webkarte, 'OpenStreetMap':osm, 'Esri Satellit':esri, 'Sentinel aktuell':sentinelAktuell, 'Leer':leerBase}; /* Fester Sentinel-Schalter = Overlay; Sentinel aktuell = Basiskarte (Swipe links) */
 /* Start/Reload: LDBV Webkarte als Standard-Hintergrundkarte */
 webkarte.addTo(map);
 var layersControl = L.control.layers(bases, null, {position:'topright', collapsed:true}).addTo(map);
@@ -1982,7 +2010,7 @@ function positionLayersControl(){
 
 /* Swipe-Vergleich: links gewählte Basemap, rechts Sentinel-Bild des Gebiets (Datum in der Beschriftung) */
 var shortNames = {'DOP20 Farbe (LDBV)':'DOP20', 'DOP30 WMTS (LDBV)':'DOP30 WMTS', 'Webkarte (LDBV)':'Webkarte',
-  'OpenStreetMap':'OSM Raster', 'Esri Satellit':'Esri Satellit', 'Leer':'Leer', 'Sentinel-2 Testbild':'Sentinel-2'};
+  'OpenStreetMap':'OSM Raster', 'Esri Satellit':'Esri Satellit', 'Sentinel aktuell':'Sentinel aktuell', 'Leer':'Leer', 'Sentinel-2 Testbild':'Sentinel-2'};
 var swipeOn = false, swipePos = 0.5;
 var lastBaseName = 'Webkarte (LDBV)';
 var sentinelWasOnBeforeSwipe = false;
@@ -3093,7 +3121,7 @@ function showGt04(animate, keepLayerState){
     paddingBottomRight:padBR, animate:!!animate});
   positionFrameLabel();
   document.getElementById('areaStatus').textContent = '';
-  document.title = 'PV-Treffer Gebiet GT 04 · v30.12-11:40';
+  document.title = 'PV-Treffer Gebiet GT 04 · v30.12-12:15';
   document.getElementById('map').setAttribute('aria-label',
     'Karte mit Gebiet GT 04, 56 TK25-Blätter bis 8544 im '
     + 'Südosten, nur bayerischer Anteil');
@@ -3379,7 +3407,7 @@ function setArea(key, fly, startView){
   document.getElementById('tk8143Btn').setAttribute('aria-pressed','false');
   document.getElementById('tk7142Btn').setAttribute('aria-pressed','false');
   syncSentinelOverlay(); /* Sentinel bleibt an/aus wie eingestellt */
-  document.title = 'PV-Treffer ' + area().label + ' · v30.12-11:40';
+  document.title = 'PV-Treffer ' + area().label + ' · v30.12-12:15';
   document.getElementById('map').setAttribute('aria-label',
     'Karte der PV-Treffer im TK25-' + area().blatt);
   document.getElementById('blattName').textContent = area().blatt;
@@ -3811,7 +3839,7 @@ document.getElementById('landshutBtn').addEventListener('click',function(){
   sentinelKey='landshut'; syncSentinelOverlay();
   document.querySelectorAll('[data-area]').forEach(function(c){c.setAttribute('aria-pressed','false');});
   document.getElementById('parsbergBtn').setAttribute('aria-pressed','false');
-  document.title='PV-Treffer Landshut West 7438 \u00b7 v30.12-11:40';
+  document.title='PV-Treffer Landshut West 7438 \u00b7 v30.12-12:15';
   document.getElementById('map').setAttribute('aria-label','Karte der PV-Treffer im TK25-Blatt 7438 Landshut West');
   document.getElementById('areaInfo').textContent='Blatt 7438 Landshut West \u00b7 U-Net 1000 Chips + manuelle Sichtung \u00b7 49 Kandidaten';
   document.getElementById('vlmSummary').textContent='Muse VLM Landshut West: eigene Ebene, Bewertung nur in den Popups.';
@@ -3894,7 +3922,7 @@ document.getElementById('tk8143Btn').addEventListener('click',function(){
   document.querySelectorAll('[data-area]').forEach(function(c){c.setAttribute('aria-pressed','false');});
   document.getElementById('parsbergBtn').setAttribute('aria-pressed','false');
   document.getElementById('landshutBtn').setAttribute('aria-pressed','false');
-  document.title='PV-Treffer Freilassing · TK25-8143 \u00b7 v30.12-11:40';
+  document.title='PV-Treffer Freilassing · TK25-8143 \u00b7 v30.12-12:15';
   document.getElementById('map').setAttribute('aria-label','Karte der PV-Treffer im TK25-Blatt 8143');
   document.getElementById('areaInfo').textContent='Freilassing · TK25-8143 \u00b7 U-Net 500 Chips (Modell 500) 3 Kandidaten \u00b7 U-Net 1000 Chips + manuelle Sichtung (Modell 1000) 7 Kandidaten';
   document.getElementById('vlmSummary').textContent='Muse VLM-Vollscan TK25 8143 (nur Sentinel RGB+NIR, ohne Ground Truth): keine klare Freifl\u00e4chen-PV, keine neuen Treffer.';
@@ -3983,7 +4011,7 @@ document.getElementById('tk7142Btn').addEventListener('click',function(){
   document.getElementById('parsbergBtn').setAttribute('aria-pressed','false');
   document.getElementById('landshutBtn').setAttribute('aria-pressed','false');
   document.getElementById('tk8143Btn').setAttribute('aria-pressed','false');
-  document.title='PV-Treffer Straßkirchen · TK25-7142 · v30.12-11:40';
+  document.title='PV-Treffer Straßkirchen · TK25-7142 · v30.12-12:15';
   document.getElementById('map').setAttribute('aria-label','Karte der PV-Treffer im TK25-Blatt 7142');
   document.getElementById('areaInfo').textContent='Straßkirchen · TK25-7142 · U-Net 500 Chips (Modell 500) 33 Kandidaten · U-Net 1000 Chips + manuelle Sichtung (Modell 1000) 45 Kandidaten · VLM-Urteil je Treffer im Popup';
   document.getElementById('vlmSummary').textContent='VLM (nur Sentinel RGB+NIR, ohne Ground Truth): Modell 500 8 bestätigt, 7 unsicher, 18 angezweifelt, 2 neue Vollscan-Treffer; Modell 1000 16 bestätigt, 15 unsicher, 14 angezweifelt, keine neuen Treffer.';
@@ -4106,7 +4134,7 @@ function syncContextUI(){
     document.getElementById('currentAreaLabel').textContent = 'Gebiet wählen';
     document.getElementById('areaStatus').textContent =
       'Kein Gebiet gesetzt – bitte oben ein Blatt wählen.';
-    document.title = 'PV-Treffer · Gebiet wählen · v30.12-11:40';
+    document.title = 'PV-Treffer · Gebiet wählen · v30.12-12:15';
     [blattHalo, blattRect, frameLabel].forEach(function(l){
       if (map.hasLayer(l)) map.removeLayer(l); });
     syncBaseSeg();
@@ -4124,7 +4152,7 @@ function syncContextUI(){
   if (ctx === 'parsberg'){
     document.getElementById('areaInfo').textContent =
       'Blatt 6836 Parsberg · U-Net + EarthPV · Einzelszene 26.09.2026';
-    document.title = 'PV-Treffer Parsberg 6836 · v30.12-11:40';
+    document.title = 'PV-Treffer Parsberg 6836 · v30.12-12:15';
     document.getElementById('map').setAttribute('aria-label',
       'Karte der PV-Treffer im TK25-Blatt 6836 Parsberg');
   }
