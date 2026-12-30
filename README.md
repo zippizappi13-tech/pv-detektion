@@ -1,20 +1,24 @@
 # PV-Detektion
 
 Leaflet viewer (PWA) for ground-mounted photovoltaic detection tests in Bavaria:
-EarthPV candidates, Muse VLM full-scene scan markers, Sentinel-2 composite swipe
-against LDBV basemaps (DOP20, Webkarte Vektor, Esri), and ATKIS ground truth
-for all of Bavaria as toggleable outline layers.
+U-Net candidates, VLM markers for Straßkirchen, Sentinel-2 scene swipe against
+LDBV basemaps, and ATKIS reference outlines for all of Bavaria.
 
-Test areas: TK25 7340 Niederviehbach, TK25 7941 Trostberg.
+Test areas: TK25-7142 Straßkirchen, TK25-7044 Regen,
+TK25-7741 Mühldorf a.Inn, TK25-5930 Ebern.
+Earlier test sheets Dingolfing West through Freilassing and their PWA data
+were removed on 2026-12-30 to keep the viewer lean; project reports remain
+outside this repository.
 
 ## Data sources / attribution
 
 - ATKIS Basis-DLM (51002 Photovoltaikanlage, 41002 Kraftwerk Sonne):
   Bayerische Vermessungsverwaltung – www.geodaten.bayern.de, CC BY 4.0,
   retrieved 2026-12-24. Locally embedded snapshot, simplified (7 m tolerance).
-- Basemaps: LDBV DOP20 / Webkarte Vektor (CC BY 4.0), Esri World Imagery.
-- Sentinel-2 L2A composites (Apr–Sep 2026), Copernicus.
-- Detection: EarthPV v28 segmentation (open-energy-transition/earthpv).
+- Basemaps: LDBV Webkarte/DOP20/DOP30, OpenStreetMap, Esri World Imagery,
+  Sentinel-2 current WMTS via Copernicus Data Space / WEkEO catalogue link.
+- Sentinel-2 L2A scenes, Copernicus.
+- Detection: own U-Net models trained with ATKIS 51002 masks.
 
 Map tiles require a network connection; the app shell and embedded data
 work offline after first load.

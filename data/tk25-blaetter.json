@@ -1,104 +1,49 @@
 {
- "quelle": "Amtliche TK25-Blattnamen, LfU Bayern / UmweltAtlas, geprüft 2026-12-30",
- "blaetter": [
-  {
-   "id": "niederviehbach",
-   "nr": "7340",
-   "name": "Dingolfing West",
-   "bounds": [
-    48.6,
-    12.333333,
-    48.7,
-    12.5
-   ]
-  },
-  {
-   "id": "trostberg",
-   "nr": "7941",
-   "name": "Trostberg",
-   "bounds": [
-    48.0,
-    12.5,
-    48.1,
-    12.666667
-   ]
-  },
-  {
-   "id": "landshut",
-   "nr": "7438",
-   "name": "Landshut West",
-   "bounds": [
-    48.5,
-    12.0,
-    48.6,
-    12.166667
-   ]
-  },
-  {
-   "id": "parsberg",
-   "nr": "6836",
-   "name": "Parsberg",
-   "bounds": [
-    49.1,
-    11.666667,
-    49.2,
-    11.833333
-   ]
-  },
-  {
-   "id": "tk8143",
-   "nr": "8143",
-   "name": "Freilassing",
-   "bounds": [
-    47.8,
-    12.833333,
-    47.9,
-    13.0
-   ]
-  },
-  {
-   "id": "tk7142",
-   "nr": "7142",
-   "name": "Straßkirchen",
-   "bounds": [
-    48.8,
-    12.666667,
-    48.9,
-    12.833333
-   ]
-  },
-  {
-   "id": "regen",
-   "nr": "7044",
-   "name": "Regen",
-   "bounds": [
-    48.9,
-    13.0,
-    49.0,
-    13.166667
-   ]
-  },
-  {
-   "id": "muehldorf",
-   "nr": "7741",
-   "name": "Mühldorf a.Inn",
-   "bounds": [
-    48.2,
-    12.5,
-    48.3,
-    12.666667
-   ]
-  },
-  {
-   "id": "ebern",
-   "nr": "5930",
-   "name": "Ebern",
-   "bounds": [
-    50.0,
-    10.666667,
-    50.1,
-    10.833333
-   ]
-  }
- ]
+  "quelle": "Amtliche TK25-Blattnamen, LfU Bayern / UmweltAtlas, geprüft 2026-12-30",
+  "blaetter": [
+    {
+      "id": "tk7142",
+      "nr": "7142",
+      "name": "Straßkirchen",
+      "bounds": [
+        48.8,
+        12.666667,
+        48.9,
+        12.833333
+      ]
+    },
+    {
+      "id": "regen",
+      "nr": "7044",
+      "name": "Regen",
+      "bounds": [
+        48.9,
+        13.0,
+        49.0,
+        13.166667
+      ]
+    },
+    {
+      "id": "muehldorf",
+      "nr": "7741",
+      "name": "Mühldorf a.Inn",
+      "bounds": [
+        48.2,
+        12.5,
+        48.3,
+        12.666667
+      ]
+    },
+    {
+      "id": "ebern",
+      "nr": "5930",
+      "name": "Ebern",
+      "bounds": [
+        50.0,
+        10.666667,
+        50.1,
+        10.833333
+      ]
+    }
+  ]
 }
