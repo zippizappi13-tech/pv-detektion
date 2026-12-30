@@ -683,16 +683,17 @@ svg.leaflet-image-layer.leaflet-interactive path {
 #anleitungModal[hidden]{display:none}
 #anleitungBox{background:#3a4438;color:#eef3e8;max-width:560px;max-height:85vh;overflow-y:auto;border-radius:16px;padding:20px 22px;line-height:1.55;font-size:14px}
 #anleitungBox h2{margin:0 0 10px;font-size:18px}#anleitungBox h3{margin:14px 0 4px;font-size:14.5px}
-#anleitungClose{float:right;border:0;background:transparent;color:inherit;font-size:20px;cursor:pointer;padding:4px 8px}
+#anleitungClose{position:sticky;top:0;float:right;z-index:2;background:#3a4438;border-radius:10px;min-width:44px;min-height:44px;border:0;background:transparent;color:inherit;font-size:20px;cursor:pointer;padding:4px 8px}
 #methodikBtn{margin:8px 0 4px 8px;padding:7px 14px;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;font-weight:750;cursor:pointer}
 #methodikModal{position:fixed;inset:0;z-index:2001;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px}
 #methodikModal[hidden]{display:none}
 #methodikBox{background:#3a4438;color:#eef3e8;max-width:860px;width:100%;max-height:88vh;overflow-y:auto;border-radius:16px;padding:22px 26px;line-height:1.6;font-size:14.5px}
 #methodikBox h2{margin:0 0 10px;font-size:21px}#methodikBox h3{margin:22px 0 6px;font-size:16px}#methodikBox h4{margin:14px 0 4px;font-size:14.5px}
-#methodikClose{float:right;border:0;background:transparent;color:inherit;font-size:20px;cursor:pointer;padding:4px 8px}
+#methodikClose{position:sticky;top:0;float:right;z-index:2;background:#3a4438;border-radius:10px;min-width:44px;min-height:44px;border:0;background:transparent;color:inherit;font-size:20px;cursor:pointer;padding:4px 8px}
 #methodikBox table{border-collapse:collapse;width:100%;margin:8px 0}#methodikBox th,#methodikBox td{border:1px solid rgba(255,255,255,.35);padding:6px 8px;text-align:left;vertical-align:top}
 #methodikBox .kurz{background:rgba(0,0,0,.25);border-radius:12px;padding:12px 16px}
 #methodikBox figure{margin:12px 0;text-align:center}#methodikBox figcaption{font-size:12.5px;opacity:.85;margin-top:4px}
+.backTopBtn{position:sticky;bottom:10px;float:right;z-index:2;border:1px solid rgba(255,255,255,.45);background:#1f2a1e;color:#fff;border-radius:999px;padding:12px 16px;font-weight:800;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .2s}.backTopBtn.show{opacity:1;pointer-events:auto}
 #methodikBox svg{max-width:100%;height:auto;background:rgba(255,255,255,.06);border-radius:12px}
 
 </style>
@@ -1463,11 +1464,11 @@ body > .leaflet-popup-pane .leaflet-popup{opacity:1!important;visibility:visible
 <div id="legend" class="panel collapsed">
   <div id="legendHandle" tabindex="0" aria-label="Info-Panel verschieben: am Griff ziehen oder Pfeiltasten nutzen" title="Ziehen zum Verschieben · Doppelklick: zurück an die Standardposition">
     <svg width="10" height="16" viewBox="0 0 10 16" aria-hidden="true"><circle cx="2.5" cy="2.5" r="1.6" fill="currentColor"/><circle cx="7.5" cy="2.5" r="1.6" fill="currentColor"/><circle cx="2.5" cy="8" r="1.6" fill="currentColor"/><circle cx="7.5" cy="8" r="1.6" fill="currentColor"/><circle cx="2.5" cy="13.5" r="1.6" fill="currentColor"/><circle cx="7.5" cy="13.5" r="1.6" fill="currentColor"/></svg>
-    <span>Info &amp; Legende</span><span id="version">v30.12-14:16</span><span class="spacer"></span>
+    <span>Info &amp; Legende</span><span id="version">v30.12-14:20</span><span class="spacer"></span>
     <button id="legendToggle" type="button" aria-expanded="false" aria-controls="legendBody" aria-label="Info aufklappen" title="Info aufklappen">▸</button>
   </div>
   <div id="legendBody">
-  <div id="dynamicLegend"></div><button id="anleitungBtn" type="button">Anleitung</button><button id="methodikBtn" type="button">Methodik</button>
+  <div id="dynamicLegend"></div><p style="margin:6px 0;font-size:12px;opacity:.85">Lange Texte: „↑ Anfang“ führt zurück zum ✕.</p><button id="anleitungBtn" type="button">Anleitung</button><button id="methodikBtn" type="button">Methodik</button>
   <!-- Platzhalter für JS-Referenzen -->
   <div hidden><span id="blattName"></span><div id="areaInfo"></div><div id="vlmSummary"></div><div id="vlmScanInfo"></div><div id="note"></div><div id="sepInfo"></div><div id="unetNiedInfo"></div><div id="parsbergInfo"></div><div id="landshutInfo"></div><div id="tk8143Info"></div><div id="tk7142Info"></div></div>
   </div>
@@ -1481,7 +1482,7 @@ body > .leaflet-popup-pane .leaflet-popup{opacity:1!important;visibility:visible
 
 <div id="anleitungModal" hidden role="dialog" aria-modal="true" aria-labelledby="anleitungTitle"><div id="anleitungBox">
 <button id="anleitungClose" type="button" aria-label="Anleitung schließen">✕</button>
-<h2 id="anleitungTitle">Anleitung</h2>
+<h2 id="anleitungTitle">Anleitung</h2><p><strong>Navigation:</strong> In langen Texten (Anleitung/Methodik) erscheint unten „↑ Anfang“ – damit geht es zurück zum Anfang, wo das ✕ zum Schließen ist. Das ✕ bleibt zusätzlich oben sichtbar.</p>
 <p>Der PV-Modellviewer zeigt Kandidaten für Freiflächen-Photovoltaik aus Sentinel-2-Satellitenbildern auf Kartenblättern der TK25. Treffer sind Modellvorschläge und vor einer fachlichen Verwendung zu prüfen.</p>
 <h3>Gebiet wählen</h3><p>Beim Start ist kein Gebiet gesetzt. Im Panel links oben das getestete Gebiet aus der klappbaren Liste wählen, z. B. Parsberg · TK25-6836; erst danach erscheinen Treffer-Ebenen und Filter. Erneutes Antippen des aktiven Gebiets zeigt das ganze Blatt.</p>
 <h3>Ebenen</h3><p>Schalter blenden Ebenen ein und aus: Modelltreffer (EarthPV, U-Net; auf Dingolfing West und Straßkirchen zusätzlich Modell 500 10-Band, rot gepunktet), visuelle Prüfung (VLM), TK25-Blattschnitte, Gebiet GT 04 sowie ATKIS-Modul- und Anlagenflächen als amtliche Referenz. Beim Start sind alle Ebenen aus, nur die Hintergrundkarte ist sichtbar.</p>
@@ -1489,7 +1490,7 @@ body > .leaflet-popup-pane .leaflet-popup{opacity:1!important;visibility:visible
 <h3>Hintergrundkarte und Sentinel</h3><p>Oben rechts unter „Karte“ Hintergrund wählen: Webkarte (LDBV), DOP20, DOP 30 (WMTS), OpenStreetMap (Raster), Esri-Sat, Sentinel (aktuell) oder Leer. „Sentinel (aktuell)“ ist eine Sentinel-2-Echtfarben-Basiskarte per WMTS (nur online): Zeitfenster letzte 90 Tage, höchstens 20 % Wolkenbedeckung (MAXCC 20); gezeigt wird die wolkenärmste Aufnahme (PRIORITY=leastCC), ihr genaues Datum kann je nach Wolkenlage bis zu 90 Tage zurückliegen und ist nicht beschriftet. Zum Kontingent-Sparen lädt sie erst ab Zoom 12; darunter bleibt die Karte leer und ein Hinweis bittet ums Hineinzoomen. Der Sentinel-Schalter darüber blendet dagegen das feste Satellitenbild der Auswertung mit Datum ein; Swipe vergleicht die gewählte Hintergrundkarte links (also auch Sentinel aktuell) mit diesem festen Sentinel-Bild rechts.</p>
 <h3>Legende</h3><p>Info &amp; Legende erklärt nur die gerade aktiven Ebenen: Symbol und Farbe entsprechen der Darstellung auf der Karte.</p>
 <h3>Bedeutung der Kategorien</h3><p>Strict Boden: Treffer ohne Gebäudeüberlagerung. OSM-bekannt: Treffer deckt sich mit einer in OpenStreetMap eingetragenen Anlage. Neu: Treffer ohne OSM-Entsprechung, mögliche neue Anlage oder Fehlalarm. ATKIS-Flächen sind amtliche Referenz, keine Modellausgabe.</p>
-</div></div>
+<button id="anleitungTop" class="backTopBtn" type="button" aria-label="Zurück zum Anfang">↑ Anfang</button></div></div>
 <script>
 (function(){var m=document.getElementById('anleitungModal');
 document.getElementById('anleitungBtn').addEventListener('click',function(){m.hidden=false;});
@@ -1592,7 +1593,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')m.hidden=tru
 <h3>10. Grenzen und ehrliche Einordnung</h3>
 <p>Sentinel-2 sieht 10-m-Pixel; Modulreihen, Wege und Gras innerhalb einer Anlage mischen sich in einem Pixel. Dunkle Wasserflächen, feuchte Äcker, Schatten und große Dächer ähneln PV. Komposite mitteln über Monate und können Bauphasen verwischen; Einzelszenen hängen an Wetter und Sonnenstand. ATKIS als Referenz hat Erfassungsgrenzen, OpenStreetMap ist ungleichmäßig gepflegt. Die Modelle sind auf die gezeigten Testblätter ehrlich bewertet, aber kein bayernweiter Nachweis. Nächste sinnvolle Schritte wären ein Gebäudefilter als eigener GIS-Schnitt, ein zweiter Trainingslauf mit anderem Seed zum Vergleich und größere, räumlich sauber getrennte Testgebiete. Dazu kommen die in Abschnitt 4 genannten, noch nicht bewiesenen Hebel als getrennte Tests: <code>pos_weight</code> 3–5 statt 15, 75-%-Fokus und schwierige Negativ-Chips, TTA 4-fach sowie E5/dilatierte Faltungen gegen das kleine rezeptive Feld von ca. 400 m.</p>
 <p>Quellen und Lizenzen: Sentinel-2 © Copernicus; ATKIS © Bayerische Vermessungsverwaltung, CC BY 4.0; Hintergrundkarten LDBV, OpenStreetMap (© OpenStreetMap-Mitwirkende, ODbL), Esri und Sentinel-2 aktuell per WMTS (Copernicus Data Space / Sentinel Hub, Link aus dem WEkEO-Katalog; Instance-ID öffentlich, s. o.); EarthPV als offenes Forschungsmodell. Treffer sind Modellkandidaten und ersetzen keine amtliche Erfassung.</p>
-</div></div>
+<button id="methodikTop" class="backTopBtn" type="button" aria-label="Zurück zum Anfang">↑ Anfang</button></div></div>
 <script>
 (function(){var m=document.getElementById('methodikModal');
 document.getElementById('methodikBtn').addEventListener('click',function(){m.hidden=false;});
@@ -3162,7 +3163,7 @@ function showGt04(animate, keepLayerState){
     paddingBottomRight:padBR, animate:!!animate});
   positionFrameLabel();
   document.getElementById('areaStatus').textContent = '';
-  document.title = 'PV-Treffer Gebiet GT 04 · v30.12-14:16';
+  document.title = 'PV-Treffer Gebiet GT 04 · v30.12-14:20';
   document.getElementById('map').setAttribute('aria-label',
     'Karte mit Gebiet GT 04, 56 TK25-Blätter bis 8544 im '
     + 'Südosten, nur bayerischer Anteil');
@@ -3450,7 +3451,7 @@ function setArea(key, fly, startView){
   document.getElementById('regenBtn').setAttribute('aria-pressed','false');
   document.getElementById('muehldorfBtn').setAttribute('aria-pressed','false');
   syncSentinelOverlay(); /* Sentinel bleibt an/aus wie eingestellt */
-  document.title = 'PV-Treffer ' + area().label + ' · v30.12-14:16';
+  document.title = 'PV-Treffer ' + area().label + ' · v30.12-14:20';
   document.getElementById('map').setAttribute('aria-label',
     'Karte der PV-Treffer im TK25-' + area().blatt);
   document.getElementById('blattName').textContent = area().blatt;
@@ -3917,7 +3918,7 @@ document.getElementById('landshutBtn').addEventListener('click',function(){
   sentinelKey='landshut'; syncSentinelOverlay();
   document.querySelectorAll('[data-area]').forEach(function(c){c.setAttribute('aria-pressed','false');});
   document.getElementById('parsbergBtn').setAttribute('aria-pressed','false');
-  document.title='PV-Treffer Landshut West 7438 \u00b7 v30.12-14:16';
+  document.title='PV-Treffer Landshut West 7438 \u00b7 v30.12-14:20';
   document.getElementById('map').setAttribute('aria-label','Karte der PV-Treffer im TK25-Blatt 7438 Landshut West');
   document.getElementById('areaInfo').textContent='Blatt 7438 Landshut West \u00b7 U-Net 1000 Chips + manuelle Sichtung \u00b7 49 Kandidaten';
   document.getElementById('vlmSummary').textContent='Muse VLM Landshut West: eigene Ebene, Bewertung nur in den Popups.';
@@ -4000,7 +4001,7 @@ document.getElementById('tk8143Btn').addEventListener('click',function(){
   document.querySelectorAll('[data-area]').forEach(function(c){c.setAttribute('aria-pressed','false');});
   document.getElementById('parsbergBtn').setAttribute('aria-pressed','false');
   document.getElementById('landshutBtn').setAttribute('aria-pressed','false');
-  document.title='PV-Treffer Freilassing · TK25-8143 \u00b7 v30.12-14:16';
+  document.title='PV-Treffer Freilassing · TK25-8143 \u00b7 v30.12-14:20';
   document.getElementById('map').setAttribute('aria-label','Karte der PV-Treffer im TK25-Blatt 8143');
   document.getElementById('areaInfo').textContent='Freilassing · TK25-8143 \u00b7 U-Net 500 Chips (Modell 500) 3 Kandidaten \u00b7 U-Net 1000 Chips + manuelle Sichtung (Modell 1000) 7 Kandidaten';
   document.getElementById('vlmSummary').textContent='Muse VLM-Vollscan TK25 8143 (nur Sentinel RGB+NIR, ohne Ground Truth): keine klare Freifl\u00e4chen-PV, keine neuen Treffer.';
@@ -4098,7 +4099,7 @@ document.getElementById('tk7142Btn').addEventListener('click',function(){
   document.getElementById('parsbergBtn').setAttribute('aria-pressed','false');
   document.getElementById('landshutBtn').setAttribute('aria-pressed','false');
   document.getElementById('tk8143Btn').setAttribute('aria-pressed','false');
-  document.title='PV-Treffer Straßkirchen · TK25-7142 · v30.12-14:16';
+  document.title='PV-Treffer Straßkirchen · TK25-7142 · v30.12-14:20';
   document.getElementById('map').setAttribute('aria-label','Karte der PV-Treffer im TK25-Blatt 7142');
   document.getElementById('areaInfo').textContent='Straßkirchen · TK25-7142 · U-Net 500 Chips (Modell 500) 33 Kandidaten · U-Net 500 Chips 10-Band 35 Kandidaten · U-Net 1000 Chips + manuelle Sichtung (Modell 1000) 45 Kandidaten · VLM-Urteil je Treffer im Popup (nicht 10-Band)';
   document.getElementById('vlmSummary').textContent='VLM (nur Sentinel RGB+NIR, ohne Ground Truth): Modell 500 8 bestätigt, 7 unsicher, 18 angezweifelt, 2 neue Vollscan-Treffer; Modell 1000 16 bestätigt, 15 unsicher, 14 angezweifelt, keine neuen Treffer.';
@@ -4147,7 +4148,7 @@ function openExtraSheet(key,bounds,label,info,vlm){areaChosen=true;extraSheet=ke
   var b=L.latLngBounds(bounds);setFrame(b,label);sentinelKey=key;syncSentinelOverlay();
   document.querySelectorAll('[data-area]').forEach(function(c){c.setAttribute('aria-pressed','false');});
   ['parsbergBtn','landshutBtn','tk8143Btn','tk7142Btn','regenBtn','muehldorfBtn'].forEach(function(id){document.getElementById(id).setAttribute('aria-pressed','false');});
-  document.title='PV-Treffer '+label+' · v30.12-14:16';
+  document.title='PV-Treffer '+label+' · v30.12-14:20';
   document.getElementById('areaInfo').textContent=info;
   document.getElementById('vlmSummary').textContent=vlm;
   applyFilter(currentFilter);
@@ -4301,7 +4302,7 @@ function syncContextUI(){
     document.getElementById('currentAreaLabel').textContent = 'Gebiet wählen';
     document.getElementById('areaStatus').textContent =
       'Kein Gebiet gesetzt – bitte oben ein Blatt wählen.';
-    document.title = 'PV-Treffer · Gebiet wählen · v30.12-14:16';
+    document.title = 'PV-Treffer · Gebiet wählen · v30.12-14:20';
     [blattHalo, blattRect, frameLabel].forEach(function(l){
       if (map.hasLayer(l)) map.removeLayer(l); });
     syncBaseSeg();
@@ -4319,7 +4320,7 @@ function syncContextUI(){
   if (ctx === 'parsberg'){
     document.getElementById('areaInfo').textContent =
       'Blatt 6836 Parsberg · U-Net + EarthPV · Einzelszene 26.09.2026';
-    document.title = 'PV-Treffer Parsberg 6836 · v30.12-14:16';
+    document.title = 'PV-Treffer Parsberg 6836 · v30.12-14:20';
     document.getElementById('map').setAttribute('aria-label',
       'Karte der PV-Treffer im TK25-Blatt 6836 Parsberg');
   }
@@ -4656,5 +4657,8 @@ showGt04(false, true);
 })();
 </script>
 <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}</script><script id="tk25Relabel">(function(){try{var t=JSON.parse(document.getElementById('tk25Blaetter').textContent);var m={};t.blaetter.forEach(function(b){m[b.id]=b;});document.querySelectorAll('.area-opt').forEach(function(btn){var id=btn.getAttribute('data-area')||btn.id.replace('Btn','');var b=m[id];if(!b)return;btn.setAttribute('data-name',b.name);btn.setAttribute('data-tk','TK25-'+b.nr);btn.title='Zum Testblatt '+b.name+', TK25-'+b.nr+' springen';var l=btn.querySelector('.area-left'),r=btn.querySelector('.area-tk');if(l){l.textContent=b.name;}if(r)r.textContent='TK25-'+b.nr;});}catch(e){}})();</script>
+<script>
+(function(){[['anleitungBox','anleitungTop'],['methodikBox','methodikTop']].forEach(function(pair){var box=document.getElementById(pair[0]),btn=document.getElementById(pair[1]);if(!box||!btn)return;function upd(){btn.classList.toggle('show',box.scrollTop>300);}box.addEventListener('scroll',upd,{passive:true});btn.addEventListener('click',function(){box.scrollTo({top:0,behavior:'smooth'});});upd();});})();
+</script>
 </body>
 </html>
