@@ -839,7 +839,7 @@ body.earthpv-off .earthpv-only{display:none!important}
 .chip.area[aria-pressed="true"]{background:#17210f;border-color:#17210f;color:#fff}
 .chip.hint{font-weight:600;color:#555;cursor:default;display:none}
 #areaInfo{font-weight:750;margin-bottom:3px}
-.sw.v{border-color:#7C00FF;background:rgba(124,0,255,.25)}.sw.m{border-color:#FFEA00;background:rgba(255,234,0,.25)}
+.sw.v{border-color:#7C00FF;background:transparent}.sw.m{border-color:#FFEA00;background:transparent}
 .sw.y{border-color:#FFD500;background:rgba(255,207,0,.20)}
 .chip.layer.atkis-chip{font-weight:800;border-width:2px}
 .chip.layer.atkis-modul[aria-pressed="true"]{background:#7C00FF;border-color:#7C00FF;color:#fff}
@@ -930,8 +930,8 @@ body.earthpv-off .earthpv-only{display:none!important}
 .swatch.sw-tk8143unet{border-color:#FF0000}.swatch.sw-tk8143unet500{border-color:#FF0000}
 .swatch.sw-tk7142unet{border-color:#FF0000}.swatch.sw-tk7142unet500{border-color:#FF0000}
 .chip.area.wide{grid-column:1/-1}
-.swatch.sw-atkismodul{border-color:#7C00FF;background:rgba(124,0,255,.25)}
-.swatch.sw-atkisanlage{border-color:#FFEA00;background:rgba(255,234,0,.18)}
+.swatch.sw-atkismodul{border-color:#7C00FF;background:transparent}
+.swatch.sw-atkisanlage{border-color:#FFEA00;background:transparent}
 .swatch.sw-sentinel{border-color:#475569;background:linear-gradient(135deg,#cbd5e1 50%,#64748b 50%)}
 .swatch.sw-tk25{border-color:#ffcf00;background:transparent}
 .layer-row .scan-sw{margin-right:0;width:20px;height:20px;font-size:11px}
@@ -1343,12 +1343,12 @@ body > .leaflet-popup-pane .leaflet-popup{opacity:1!important;visibility:visible
      <div class="layer-list">
        <button id="atkisModulBtn" class="layer-row atkis-modul" aria-pressed="false" title="ATKIS Bayern Ground Truth: Modulflächen 51002 ein-/ausblenden">
          <span class="swatch sw-atkismodul" aria-hidden="true"></span>
-         <span class="grow"><span class="lname">ATKIS Modulflächen</span><span class="lsub">51002 · violett</span></span>
+         <span class="grow"><span class="lname">ATKIS Modulflächen</span><span class="lsub">51002 · violetter Rand</span></span>
          <span class="switch" aria-hidden="true"></span><b id="atkisModulState" class="sr-only">aus</b>
        </button>
        <button id="atkisAnlageBtn" class="layer-row atkis-anlage" aria-pressed="false" title="ATKIS Bayern Ground Truth: Anlagenflächen 41002 ein-/ausblenden">
          <span class="swatch sw-atkisanlage" aria-hidden="true"></span>
-         <span class="grow"><span class="lname">ATKIS Anlagenflächen</span><span class="lsub">41002 · signalgelb</span></span>
+         <span class="grow"><span class="lname">ATKIS Anlagenflächen</span><span class="lsub">41002 · signalgelber Rand</span></span>
          <span class="switch" aria-hidden="true"></span><b id="atkisAnlageState" class="sr-only">aus</b>
        </button>
      </div>
@@ -1425,7 +1425,7 @@ body > .leaflet-popup-pane .leaflet-popup{opacity:1!important;visibility:visible
 <div id="legend" class="panel collapsed">
   <div id="legendHandle" tabindex="0" aria-label="Info-Panel verschieben: am Griff ziehen oder Pfeiltasten nutzen" title="Ziehen zum Verschieben · Doppelklick: zurück an die Standardposition">
     <svg width="10" height="16" viewBox="0 0 10 16" aria-hidden="true"><circle cx="2.5" cy="2.5" r="1.6" fill="currentColor"/><circle cx="7.5" cy="2.5" r="1.6" fill="currentColor"/><circle cx="2.5" cy="8" r="1.6" fill="currentColor"/><circle cx="7.5" cy="8" r="1.6" fill="currentColor"/><circle cx="2.5" cy="13.5" r="1.6" fill="currentColor"/><circle cx="7.5" cy="13.5" r="1.6" fill="currentColor"/></svg>
-    <span>Info &amp; Legende</span><span id="version">v30.12-10:55</span><span class="spacer"></span>
+    <span>Info &amp; Legende</span><span id="version">v30.12-10:58</span><span class="spacer"></span>
     <button id="legendToggle" type="button" aria-expanded="false" aria-controls="legendBody" aria-label="Info aufklappen" title="Info aufklappen">▸</button>
   </div>
   <div id="legendBody">
@@ -2385,8 +2385,8 @@ function atkisPopup(p){
    Das Overlay ist pointer-events:none, Pan/Pinch bleiben Leaflet;
    Klicks auf Flaechen laufen ueber Punkt-in-Polygon (unten). */
 var ATKIS_STYLES = {
-  modul:{color:'#7C00FF', weight:4, opacity:1, fillColor:'#7C00FF', fillOpacity:0.25},
-  anlage:{color:'#FFEA00', weight:8, opacity:1, fillColor:'#FFEA00', fillOpacity:0.18}
+  modul:{color:'#7C00FF', weight:4, opacity:1, fillColor:'none', fillOpacity:0},
+  anlage:{color:'#FFEA00', weight:8, opacity:1, fillColor:'none', fillOpacity:0}
 };
 var ATKIS_GROUPS = {modul:'atkisModulG', anlage:'atkisAnlageG'};
 var SVG_NS = 'http://www.w3.org/2000/svg';
@@ -3090,7 +3090,7 @@ function showGt04(animate, keepLayerState){
     paddingBottomRight:padBR, animate:!!animate});
   positionFrameLabel();
   document.getElementById('areaStatus').textContent = '';
-  document.title = 'PV-Treffer Gebiet GT 04 · v30.12-10:55';
+  document.title = 'PV-Treffer Gebiet GT 04 · v30.12-10:58';
   document.getElementById('map').setAttribute('aria-label',
     'Karte mit Gebiet GT 04, 56 TK25-Blätter bis 8544 im '
     + 'Südosten, nur bayerischer Anteil');
@@ -3376,7 +3376,7 @@ function setArea(key, fly, startView){
   document.getElementById('tk8143Btn').setAttribute('aria-pressed','false');
   document.getElementById('tk7142Btn').setAttribute('aria-pressed','false');
   syncSentinelOverlay(); /* Sentinel bleibt an/aus wie eingestellt */
-  document.title = 'PV-Treffer ' + area().label + ' · v30.12-10:55';
+  document.title = 'PV-Treffer ' + area().label + ' · v30.12-10:58';
   document.getElementById('map').setAttribute('aria-label',
     'Karte der PV-Treffer im TK25-' + area().blatt);
   document.getElementById('blattName').textContent = area().blatt;
@@ -3808,7 +3808,7 @@ document.getElementById('landshutBtn').addEventListener('click',function(){
   sentinelKey='landshut'; syncSentinelOverlay();
   document.querySelectorAll('[data-area]').forEach(function(c){c.setAttribute('aria-pressed','false');});
   document.getElementById('parsbergBtn').setAttribute('aria-pressed','false');
-  document.title='PV-Treffer Landshut West 7438 \u00b7 v30.12-10:55';
+  document.title='PV-Treffer Landshut West 7438 \u00b7 v30.12-10:58';
   document.getElementById('map').setAttribute('aria-label','Karte der PV-Treffer im TK25-Blatt 7438 Landshut West');
   document.getElementById('areaInfo').textContent='Blatt 7438 Landshut West \u00b7 U-Net 1000 Chips + manuelle Sichtung \u00b7 49 Kandidaten';
   document.getElementById('vlmSummary').textContent='Muse VLM Landshut West: eigene Ebene, Bewertung nur in den Popups.';
@@ -3891,7 +3891,7 @@ document.getElementById('tk8143Btn').addEventListener('click',function(){
   document.querySelectorAll('[data-area]').forEach(function(c){c.setAttribute('aria-pressed','false');});
   document.getElementById('parsbergBtn').setAttribute('aria-pressed','false');
   document.getElementById('landshutBtn').setAttribute('aria-pressed','false');
-  document.title='PV-Treffer TK25 8143 \u00b7 v30.12-10:55';
+  document.title='PV-Treffer TK25 8143 \u00b7 v30.12-10:58';
   document.getElementById('map').setAttribute('aria-label','Karte der PV-Treffer im TK25-Blatt 8143');
   document.getElementById('areaInfo').textContent='Blatt TK25 8143 \u00b7 U-Net 500 Chips (Modell 500) 3 Kandidaten \u00b7 U-Net 1000 Chips + manuelle Sichtung (Modell 1000) 7 Kandidaten';
   document.getElementById('vlmSummary').textContent='Muse VLM-Vollscan TK25 8143 (nur Sentinel RGB+NIR, ohne Ground Truth): keine klare Freifl\u00e4chen-PV, keine neuen Treffer.';
@@ -3980,7 +3980,7 @@ document.getElementById('tk7142Btn').addEventListener('click',function(){
   document.getElementById('parsbergBtn').setAttribute('aria-pressed','false');
   document.getElementById('landshutBtn').setAttribute('aria-pressed','false');
   document.getElementById('tk8143Btn').setAttribute('aria-pressed','false');
-  document.title='PV-Treffer TK25 7142 · v30.12-10:55';
+  document.title='PV-Treffer TK25 7142 · v30.12-10:58';
   document.getElementById('map').setAttribute('aria-label','Karte der PV-Treffer im TK25-Blatt 7142');
   document.getElementById('areaInfo').textContent='Blatt TK25 7142 · U-Net 500 Chips (Modell 500) 33 Kandidaten · U-Net 1000 Chips + manuelle Sichtung (Modell 1000) 45 Kandidaten · VLM-Urteil je Treffer im Popup';
   document.getElementById('vlmSummary').textContent='VLM (nur Sentinel RGB+NIR, ohne Ground Truth): Modell 500 8 bestätigt, 7 unsicher, 18 angezweifelt, 2 neue Vollscan-Treffer; Modell 1000 16 bestätigt, 15 unsicher, 14 angezweifelt, keine neuen Treffer.';
@@ -4102,7 +4102,7 @@ function syncContextUI(){
     document.getElementById('currentAreaLabel').textContent = 'Gebiet wählen';
     document.getElementById('areaStatus').textContent =
       'Kein Gebiet gesetzt – bitte oben ein Blatt wählen.';
-    document.title = 'PV-Treffer · Gebiet wählen · v30.12-10:55';
+    document.title = 'PV-Treffer · Gebiet wählen · v30.12-10:58';
     [blattHalo, blattRect, frameLabel].forEach(function(l){
       if (map.hasLayer(l)) map.removeLayer(l); });
     syncBaseSeg();
@@ -4121,7 +4121,7 @@ function syncContextUI(){
   if (ctx === 'parsberg'){
     document.getElementById('areaInfo').textContent =
       'Blatt 6836 Parsberg · U-Net + EarthPV · Einzelszene 26.09.2026';
-    document.title = 'PV-Treffer Parsberg 6836 · v30.12-10:55';
+    document.title = 'PV-Treffer Parsberg 6836 · v30.12-10:58';
     document.getElementById('map').setAttribute('aria-label',
       'Karte der PV-Treffer im TK25-Blatt 6836 Parsberg');
   }
@@ -4380,8 +4380,8 @@ showGt04(false, true);
   vlmScanBtn:['VLM-Vollscan A–G','Schwarzer Pin mit gelbem Rand und Buchstabe = VLM-Markierung aus dem Durchsuchen des Sentinel-Bildes (visuelle Prüfung). Antippen zeigt die Einschätzung.'],
   tk25Btn:['TK25-Blattschnitte','Gelb durchgezogen = Grenzen der amtlichen Kartenblätter (TK25) in Bayern. Ein Blatt antippen zeigt Nummer und Namen.'],
   gt04Btn:['Gebiet GT 04','Schwarz-weiß = Gebiet GT 04 (56 TK25-Blätter, nur bayerischer Anteil).'],
-  atkisModulBtn:['ATKIS Modulflächen','Violett gefüllt = amtlich erfasste Modulflächen von PV-Anlagen (ATKIS 51002), Referenz für den Abgleich mit Modelltreffern.'],
-  atkisAnlageBtn:['ATKIS Anlagenflächen','Signalgelb gefüllt = amtlich erfasste, meist größere Gesamtflächen von PV-Anlagen (ATKIS 41002).'],
+  atkisModulBtn:['ATKIS Modulflächen','Violetter Rand ohne Füllung = amtlich erfasste Modulflächen von PV-Anlagen (ATKIS 51002), Referenz für den Abgleich mit Modelltreffern.'],
+  atkisAnlageBtn:['ATKIS Anlagenflächen','Signalgelber Rand ohne Füllung = amtlich erfasste, meist größere Gesamtflächen von PV-Anlagen (ATKIS 41002).'],
   swipeBtn:['Swipe-Vergleich','Geteilte Ansicht: links Basiskarte, rechts Sentinel-Satellitenbild. Am Griff in der Mitte ziehen, um beide Bilder zu vergleichen.']
  };
  function row(symbol,title,desc,sub,selected){
