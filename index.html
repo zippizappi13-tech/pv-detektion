@@ -964,6 +964,9 @@ body[data-context="landshut"] .ctx-nied,body[data-context="landshut"] .ctx-pars,
 body[data-context="tk8143"] .ctx-nied,body[data-context="tk8143"] .ctx-pars,body[data-context="tk8143"] .ctx-land,body[data-context="tk8143"] .ctx-earthpv{display:none!important}
 body:not([data-context="tk7142"]) .ctx-7142{display:none!important}
 body[data-context="tk7142"] .ctx-nied,body[data-context="tk7142"] .ctx-pars,body[data-context="tk7142"] .ctx-land,body[data-context="tk7142"] .ctx-8143,body[data-context="tk7142"] .ctx-earthpv{display:none!important}
+/* Start ohne Gebiet (30.12.): keine Treffer-Ebenen/Filter/Sentinel bis zur Wahl */
+body.no-area .ctx-nied,body.no-area .ctx-pars,body.no-area .ctx-land,body.no-area .ctx-8143,body.no-area .ctx-7142,body.no-area .ctx-earthpv,body.no-area #filterSec,body.no-area #sentinelBtn,body.no-area #swipeBtn{display:none!important}
+body.no-area #areaToggle{outline:3px solid #b8860b;outline-offset:1px}
 #atkisZoomHint{font-size:11.5px;font-weight:650;color:#5b21b6;background:none;border:0;box-shadow:none;
   border-radius:0;padding:5px 9px 0;line-height:1.4;max-width:100%}
 #atkisZoomHint.is-count{color:#5b21b6}
@@ -1218,7 +1221,7 @@ body > .leaflet-popup-pane .leaflet-popup{opacity:1!important;visibility:visible
   <div class="panel-head">
     <div class="titles">
       <div class="panel-kicker">PV-Modellviewer</div>
-      <div id="currentAreaLabel">Blatt TK25-7340 Niederviehbach</div>
+      <div id="currentAreaLabel">Gebiet wählen</div>
     </div>
     <button id="menuBtn" aria-expanded="true" aria-controls="menuBody" title="Bedienpanel ein-/ausklappen">Ebenen ▾</button>
   </div>
@@ -1227,11 +1230,11 @@ body > .leaflet-popup-pane .leaflet-popup{opacity:1!important;visibility:visible
      <h2>Gebiet</h2>
      <div class="area-select">
        <button id="areaToggle" aria-expanded="false" aria-controls="areaList" title="Getestetes Gebiet wählen">
-         <span class="grow"><span id="areaToggleName">Niederviehbach</span><small id="areaToggleSub">TK25 7340</small></span>
+         <span class="grow"><span id="areaToggleName">Gebiet wählen</span><small id="areaToggleSub">bitte auswählen</small></span>
          <span id="areaChevron" aria-hidden="true">▾</span>
        </button>
        <div id="areaList" class="area-list" hidden>
-         <button class="chip area area-opt" data-area="niederviehbach" aria-pressed="true">Niederviehbach<small>TK25 7340</small></button>
+         <button class="chip area area-opt" data-area="niederviehbach" aria-pressed="false">Niederviehbach<small>TK25 7340</small></button>
          <button class="chip area area-opt" data-area="trostberg" aria-pressed="false">Trostberg<small>TK25 7941</small></button>
          <button id="landshutBtn" class="chip area area-opt" aria-pressed="false" title="Zum Testblatt 7438 Landshut West springen">Landshut West<small>TK25 7438</small></button>
          <button id="parsbergBtn" class="chip area area-opt" aria-pressed="false" title="Zum Testblatt 6836 Parsberg springen">Parsberg<small>TK25 6836</small></button>
@@ -1240,7 +1243,7 @@ body > .leaflet-popup-pane .leaflet-popup{opacity:1!important;visibility:visible
        </div>
      </div>
      <p id="areaStatus" aria-live="polite"></p>
-     <p class="hint">Liste aufklappen zum Wechseln. Aktives Gebiet erneut antippen zeigt das ganze Blatt.</p>
+     <p class="hint" id="areaHint">Bitte zuerst ein Gebiet wählen: Liste aufklappen und Blatt antippen. Danach erscheinen die Treffer-Ebenen des Gebiets.</p>
    </section>
    <section class="sec" aria-label="Ebenen">
      <h2>Ebenen</h2>
@@ -1421,7 +1424,7 @@ body > .leaflet-popup-pane .leaflet-popup{opacity:1!important;visibility:visible
 <div id="legend" class="panel collapsed">
   <div id="legendHandle" tabindex="0" aria-label="Info-Panel verschieben: am Griff ziehen oder Pfeiltasten nutzen" title="Ziehen zum Verschieben · Doppelklick: zurück an die Standardposition">
     <svg width="10" height="16" viewBox="0 0 10 16" aria-hidden="true"><circle cx="2.5" cy="2.5" r="1.6" fill="currentColor"/><circle cx="7.5" cy="2.5" r="1.6" fill="currentColor"/><circle cx="2.5" cy="8" r="1.6" fill="currentColor"/><circle cx="7.5" cy="8" r="1.6" fill="currentColor"/><circle cx="2.5" cy="13.5" r="1.6" fill="currentColor"/><circle cx="7.5" cy="13.5" r="1.6" fill="currentColor"/></svg>
-    <span>Info &amp; Legende</span><span id="version">v30.12-10:38</span><span class="spacer"></span>
+    <span>Info &amp; Legende</span><span id="version">v30.12-10:42</span><span class="spacer"></span>
     <button id="legendToggle" type="button" aria-expanded="false" aria-controls="legendBody" aria-label="Info aufklappen" title="Info aufklappen">▸</button>
   </div>
   <div id="legendBody">
@@ -1441,7 +1444,7 @@ body > .leaflet-popup-pane .leaflet-popup{opacity:1!important;visibility:visible
 <button id="anleitungClose" type="button" aria-label="Anleitung schließen">✕</button>
 <h2 id="anleitungTitle">Anleitung</h2>
 <p>Der PV-Modellviewer zeigt Kandidaten für Freiflächen-Photovoltaik aus Sentinel-2-Satellitenbildern auf Kartenblättern der TK25. Treffer sind Modellvorschläge und vor einer fachlichen Verwendung zu prüfen.</p>
-<h3>Gebiet wählen</h3><p>Im Panel links oben das getestete Gebiet aus der klappbaren Liste wählen, z. B. Blatt TK25-6836 Parsberg. Erneutes Antippen des aktiven Gebiets zeigt das ganze Blatt.</p>
+<h3>Gebiet wählen</h3><p>Beim Start ist kein Gebiet gesetzt. Im Panel links oben das getestete Gebiet aus der klappbaren Liste wählen, z. B. Blatt TK25-6836 Parsberg; erst danach erscheinen Treffer-Ebenen und Filter. Erneutes Antippen des aktiven Gebiets zeigt das ganze Blatt.</p>
 <h3>Ebenen</h3><p>Schalter blenden Ebenen ein und aus: Modelltreffer (EarthPV, U-Net), visuelle Prüfung (VLM), TK25-Blattschnitte, Gebiet GT 04 sowie ATKIS-Modul- und Anlagenflächen als amtliche Referenz. Beim Start sind alle Ebenen aus, nur die Hintergrundkarte ist sichtbar.</p>
 <h3>Filter, Nummern, Trefferliste</h3><p>Bei aktiver Treffer-Ebene erscheinen Filter. Eine Kategorie zeigt nur diese Treffer; erneutes Drücken blendet alle aus. Nummern und Trefferliste helfen, einzelne Treffer zu finden; ein Klick in der Liste springt zum Treffer mit Detail-Popup.</p>
 <h3>Hintergrundkarte und Sentinel</h3><p>Oben rechts unter „Karte“ Hintergrund wählen: Webkarte (LDBV), DOP20, DOP30 WMTS, OpenStreetMap (nur online), Esri oder Leer. Sentinel blendet das Satellitenbild der Auswertung ein; Swipe vergleicht Hintergrundkarte links mit Sentinel rechts.</p>
@@ -1697,7 +1700,8 @@ var AREAS = {
     info:'17 Kandidaten · 9,61 ha · 4 strict · Modell-Geometrie · ATKIS 51002: Precision 12 % (2/17) · Recall 50 % (2/4)'
   }
 };
-var currentArea = 'niederviehbach';
+var currentArea = 'niederviehbach'; /* intern vorbelegt, UI startet ohne Gebiet */
+var areaChosen = false; /* Start: kein Gebiet gesetzt, erst waehlen (30.12.) */
 var extraSheet = null; /* 'parsberg' | 'landshut' | 'tk8143' | null: Zusatzblatt aktiv */
 function area(){ return AREAS[currentArea]; }
 function blattBounds(){ return L.latLngBounds(area().bounds); }
@@ -3085,7 +3089,7 @@ function showGt04(animate, keepLayerState){
     paddingBottomRight:padBR, animate:!!animate});
   positionFrameLabel();
   document.getElementById('areaStatus').textContent = '';
-  document.title = 'PV-Treffer Gebiet GT 04 · v30.12-10:38';
+  document.title = 'PV-Treffer Gebiet GT 04 · v30.12-10:42';
   document.getElementById('map').setAttribute('aria-label',
     'Karte mit Gebiet GT 04, 56 TK25-Blätter bis 8544 im '
     + 'Südosten, nur bayerischer Anteil');
@@ -3350,6 +3354,7 @@ numBtn.addEventListener('click', function(){
 });
 
 function setArea(key, fly, startView){
+  if (fly) areaChosen = true; /* Gebietswechsel durch Nutzer */
   Object.keys(AREAS).forEach(function(k){
     var a = AREAS[k];
     if (a.layers) Object.keys(a.layers).forEach(function(id){
@@ -3370,7 +3375,7 @@ function setArea(key, fly, startView){
   document.getElementById('tk8143Btn').setAttribute('aria-pressed','false');
   document.getElementById('tk7142Btn').setAttribute('aria-pressed','false');
   syncSentinelOverlay(); /* Sentinel bleibt an/aus wie eingestellt */
-  document.title = 'PV-Treffer ' + area().label + ' · v30.12-10:38';
+  document.title = 'PV-Treffer ' + area().label + ' · v30.12-10:42';
   document.getElementById('map').setAttribute('aria-label',
     'Karte der PV-Treffer im TK25-' + area().blatt);
   document.getElementById('blattName').textContent = area().blatt;
@@ -3418,7 +3423,7 @@ function setArea(key, fly, startView){
 }
 document.querySelectorAll('[data-area]').forEach(function(c){
   c.addEventListener('click', function(){
-    if (c.dataset.area !== currentArea || extraSheet) setArea(c.dataset.area, true);
+    if (!areaChosen || c.dataset.area !== currentArea || extraSheet) setArea(c.dataset.area, true);
     else map.fitBounds(blattBounds(), {padding:[6,6]}); /* aktives Gebiet: ganzes Blatt */
   });
 });
@@ -3725,7 +3730,7 @@ function syncPars(){
 document.getElementById('parsUnetBtn').addEventListener('click',function(){parsUnetOn=!parsUnetOn;syncPars();});
 document.getElementById('parsEarthBtn').addEventListener('click',function(){parsEarthOn=!parsEarthOn;syncPars();});
 document.getElementById('parsbergBtn').addEventListener('click',function(){
-  extraSheet='parsberg'; syncPars(); /* Schalter bleiben wie eingestellt */
+  areaChosen=true; extraSheet='parsberg'; syncPars(); /* Schalter bleiben wie eingestellt */
   if(typeof syncLandshut==='function') syncLandshut(); if(typeof syncTk8143==='function') syncTk8143(); if(typeof syncTk7142==='function') syncTk7142(); syncSep(); syncUnetNied(); syncVlmScan();
   var b=L.latLngBounds([[49.1,11.666667],[49.2,11.833333]]);
   setFrame(b, 'TK25 6836 Parsberg');
@@ -3796,13 +3801,13 @@ function syncLandshut(){
 document.getElementById('landUnetBtn').addEventListener('click',function(){landUnetOn=!landUnetOn;syncLandshut();});
 document.getElementById('landVlmBtn').addEventListener('click',function(){landVlmOn=!landVlmOn;syncLandshut();});
 document.getElementById('landshutBtn').addEventListener('click',function(){
-  extraSheet='landshut'; /* Schalter bleiben wie eingestellt */
+  areaChosen=true; extraSheet='landshut'; /* Schalter bleiben wie eingestellt */
   var b=L.latLngBounds([[48.5,12.0],[48.6,12.166667]]);
   setFrame(b,'TK25 7438 Landshut West');
   sentinelKey='landshut'; syncSentinelOverlay();
   document.querySelectorAll('[data-area]').forEach(function(c){c.setAttribute('aria-pressed','false');});
   document.getElementById('parsbergBtn').setAttribute('aria-pressed','false');
-  document.title='PV-Treffer Landshut West 7438 \u00b7 v30.12-10:38';
+  document.title='PV-Treffer Landshut West 7438 \u00b7 v30.12-10:42';
   document.getElementById('map').setAttribute('aria-label','Karte der PV-Treffer im TK25-Blatt 7438 Landshut West');
   document.getElementById('areaInfo').textContent='Blatt 7438 Landshut West \u00b7 U-Net 1000 Chips + manuelle Sichtung \u00b7 49 Kandidaten';
   document.getElementById('vlmSummary').textContent='Muse VLM Landshut West: eigene Ebene, Bewertung nur in den Popups.';
@@ -3878,14 +3883,14 @@ function syncTk8143(){
 document.getElementById('tk8143UnetBtn').addEventListener('click',function(){tk8143UnetOn=!tk8143UnetOn;syncTk8143();});
 document.getElementById('tk8143Unet500Btn').addEventListener('click',function(){tk8143Unet500On=!tk8143Unet500On;syncTk8143();});
 document.getElementById('tk8143Btn').addEventListener('click',function(){
-  extraSheet='tk8143'; /* Schalter bleiben wie eingestellt */
+  areaChosen=true; extraSheet='tk8143'; /* Schalter bleiben wie eingestellt */
   var b=L.latLngBounds([[47.8,12.833333],[47.9,13.0]]);
   setFrame(b,'TK25 8143');
   sentinelKey='tk8143'; syncSentinelOverlay();
   document.querySelectorAll('[data-area]').forEach(function(c){c.setAttribute('aria-pressed','false');});
   document.getElementById('parsbergBtn').setAttribute('aria-pressed','false');
   document.getElementById('landshutBtn').setAttribute('aria-pressed','false');
-  document.title='PV-Treffer TK25 8143 \u00b7 v30.12-10:38';
+  document.title='PV-Treffer TK25 8143 \u00b7 v30.12-10:42';
   document.getElementById('map').setAttribute('aria-label','Karte der PV-Treffer im TK25-Blatt 8143');
   document.getElementById('areaInfo').textContent='Blatt TK25 8143 \u00b7 U-Net 500 Chips (Modell 500) 3 Kandidaten \u00b7 U-Net 1000 Chips + manuelle Sichtung (Modell 1000) 7 Kandidaten';
   document.getElementById('vlmSummary').textContent='Muse VLM-Vollscan TK25 8143 (nur Sentinel RGB+NIR, ohne Ground Truth): keine klare Freifl\u00e4chen-PV, keine neuen Treffer.';
@@ -3966,7 +3971,7 @@ document.getElementById('tk7142UnetBtn').addEventListener('click',function(){tk7
 document.getElementById('tk7142Unet500Btn').addEventListener('click',function(){tk7142Unet500On=!tk7142Unet500On;syncTk7142();});
 document.getElementById('tk7142VlmBtn').addEventListener('click',function(){tk7142VlmOn=!tk7142VlmOn;syncTk7142();});
 document.getElementById('tk7142Btn').addEventListener('click',function(){
-  extraSheet='tk7142'; /* Schalter bleiben wie eingestellt */
+  areaChosen=true; extraSheet='tk7142'; /* Schalter bleiben wie eingestellt */
   var b=L.latLngBounds([[48.8,12.666667],[48.9,12.833333]]);
   setFrame(b,'TK25 7142');
   sentinelKey='tk7142'; syncSentinelOverlay();
@@ -3974,7 +3979,7 @@ document.getElementById('tk7142Btn').addEventListener('click',function(){
   document.getElementById('parsbergBtn').setAttribute('aria-pressed','false');
   document.getElementById('landshutBtn').setAttribute('aria-pressed','false');
   document.getElementById('tk8143Btn').setAttribute('aria-pressed','false');
-  document.title='PV-Treffer TK25 7142 · v30.12-10:38';
+  document.title='PV-Treffer TK25 7142 · v30.12-10:42';
   document.getElementById('map').setAttribute('aria-label','Karte der PV-Treffer im TK25-Blatt 7142');
   document.getElementById('areaInfo').textContent='Blatt TK25 7142 · U-Net 500 Chips (Modell 500) 33 Kandidaten · U-Net 1000 Chips + manuelle Sichtung (Modell 1000) 45 Kandidaten · VLM-Urteil je Treffer im Popup';
   document.getElementById('vlmSummary').textContent='VLM (nur Sentinel RGB+NIR, ohne Ground Truth): Modell 500 8 bestätigt, 7 unsicher, 18 angezweifelt, 2 neue Vollscan-Treffer; Modell 1000 16 bestätigt, 15 unsicher, 14 angezweifelt, keine neuen Treffer.';
@@ -4040,6 +4045,11 @@ function setAreaList(open){
   document.getElementById('areaChevron').textContent = open ? '▴' : '▾';
 }
 function syncAreaToggle(){
+  if (!areaChosen){
+    document.getElementById('areaToggleName').textContent = 'Gebiet wählen';
+    document.getElementById('areaToggleSub').textContent = 'bitte auswählen';
+    return;
+  }
   var active = document.querySelector('.area-opt[aria-pressed="true"]');
   if (!active) return;
   var sub = active.querySelector('small');
@@ -4085,6 +4095,23 @@ function syncBaseSeg(){
   });
 }
 function syncContextUI(){
+  document.body.classList.toggle('no-area', !areaChosen);
+  if (!areaChosen){
+    document.body.dataset.context = 'none';
+    document.getElementById('currentAreaLabel').textContent = 'Gebiet wählen';
+    document.getElementById('areaStatus').textContent =
+      'Kein Gebiet gesetzt – bitte oben ein Blatt wählen.';
+    document.title = 'PV-Treffer · Gebiet wählen · v30.12-10:42';
+    [blattHalo, blattRect, frameLabel].forEach(function(l){
+      if (map.hasLayer(l)) map.removeLayer(l); });
+    syncBaseSeg();
+    requestAnimationFrame(positionLayersControl);
+    return;
+  }
+  [blattHalo, blattRect, frameLabel].forEach(function(l){
+    if (!map.hasLayer(l)) l.addTo(map); });
+  var hint = document.getElementById('areaHint');
+  if (hint) hint.textContent = 'Liste aufklappen zum Wechseln. Aktives Gebiet erneut antippen zeigt das ganze Blatt.';
   var ctx = extraSheet || currentArea;
   document.body.dataset.context = ctx;
   var labels = {niederviehbach:'Blatt TK25-7340 Niederviehbach', trostberg:'Blatt TK25-7941 Trostberg',
@@ -4093,7 +4120,7 @@ function syncContextUI(){
   if (ctx === 'parsberg'){
     document.getElementById('areaInfo').textContent =
       'Blatt 6836 Parsberg · U-Net + EarthPV · Einzelszene 26.09.2026';
-    document.title = 'PV-Treffer Parsberg 6836 · v30.12-10:38';
+    document.title = 'PV-Treffer Parsberg 6836 · v30.12-10:42';
     document.getElementById('map').setAttribute('aria-label',
       'Karte der PV-Treffer im TK25-Blatt 6836 Parsberg');
   }
@@ -4321,7 +4348,9 @@ window.__anyHitLayer=false; window.__visibleHits=0;
 syncGenericHits();
 
 syncTrefferUI();
-setArea('niederviehbach', false, true);
+setArea('niederviehbach', false, true); /* intern; UI bleibt ohne Gebiet bis zur Wahl */
+document.querySelectorAll('.area-opt').forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+syncContextUI(); syncAreaToggle();
 syncSep();
 syncUnetNied();
 syncAtkis();
