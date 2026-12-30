@@ -1244,8 +1244,8 @@ body > .leaflet-popup-pane .leaflet-popup{opacity:1!important;visibility:visible
          <button class="chip area area-opt" data-area="trostberg" data-name="Trostberg" data-tk="TK25-7941" aria-pressed="false" title="Zum Testblatt Trostberg, TK25-7941 springen"><span class="area-left">Trostberg</span><span class="area-tk">TK25-7941</span></button>
          <button id="landshutBtn" class="chip area area-opt" data-name="Landshut West" data-tk="TK25-7438" aria-pressed="false" title="Zum Testblatt Landshut West, TK25-7438 springen"><span class="area-left">Landshut West</span><span class="area-tk">TK25-7438</span></button>
          <button id="parsbergBtn" class="chip area area-opt" data-name="Parsberg" data-tk="TK25-6836" aria-pressed="false" title="Zum Testblatt Parsberg, TK25-6836 springen"><span class="area-left">Parsberg</span><span class="area-tk">TK25-6836</span></button>
-         <button id="tk8143Btn" class="chip area area-opt" data-name="Freilassing" data-tk="TK25-8143" aria-pressed="false" title="Zum Testblatt Freilassing, TK25-8143 springen"><span class="area-left">Freilassing<small>Modell 500 3 · Modell 1000 7 Kandidaten</small></span><span class="area-tk">TK25-8143</span></button>
-         <button id="tk7142Btn" class="chip area area-opt" data-name="Straßkirchen" data-tk="TK25-7142" aria-pressed="false" title="Zum Testblatt Straßkirchen, TK25-7142 springen"><span class="area-left">Straßkirchen<small>Modell 500 33 · Modell 1000 45 Kandidaten</small></span><span class="area-tk">TK25-7142</span></button>
+         <button id="tk8143Btn" class="chip area area-opt" data-name="Freilassing" data-tk="TK25-8143" aria-pressed="false" title="Zum Testblatt Freilassing, TK25-8143 springen"><span class="area-left">Freilassing</span><span class="area-tk">TK25-8143</span></button>
+         <button id="tk7142Btn" class="chip area area-opt" data-name="Straßkirchen" data-tk="TK25-7142" aria-pressed="false" title="Zum Testblatt Straßkirchen, TK25-7142 springen"><span class="area-left">Straßkirchen</span><span class="area-tk">TK25-7142</span></button>
        </div>
      </div>
      <p id="areaStatus" aria-live="polite"></p>
@@ -1430,7 +1430,7 @@ body > .leaflet-popup-pane .leaflet-popup{opacity:1!important;visibility:visible
 <div id="legend" class="panel collapsed">
   <div id="legendHandle" tabindex="0" aria-label="Info-Panel verschieben: am Griff ziehen oder Pfeiltasten nutzen" title="Ziehen zum Verschieben · Doppelklick: zurück an die Standardposition">
     <svg width="10" height="16" viewBox="0 0 10 16" aria-hidden="true"><circle cx="2.5" cy="2.5" r="1.6" fill="currentColor"/><circle cx="7.5" cy="2.5" r="1.6" fill="currentColor"/><circle cx="2.5" cy="8" r="1.6" fill="currentColor"/><circle cx="7.5" cy="8" r="1.6" fill="currentColor"/><circle cx="2.5" cy="13.5" r="1.6" fill="currentColor"/><circle cx="7.5" cy="13.5" r="1.6" fill="currentColor"/></svg>
-    <span>Info &amp; Legende</span><span id="version">v30.12-11:20</span><span class="spacer"></span>
+    <span>Info &amp; Legende</span><span id="version">v30.12-11:21</span><span class="spacer"></span>
     <button id="legendToggle" type="button" aria-expanded="false" aria-controls="legendBody" aria-label="Info aufklappen" title="Info aufklappen">▸</button>
   </div>
   <div id="legendBody">
@@ -3094,7 +3094,7 @@ function showGt04(animate, keepLayerState){
     paddingBottomRight:padBR, animate:!!animate});
   positionFrameLabel();
   document.getElementById('areaStatus').textContent = '';
-  document.title = 'PV-Treffer Gebiet GT 04 · v30.12-11:20';
+  document.title = 'PV-Treffer Gebiet GT 04 · v30.12-11:21';
   document.getElementById('map').setAttribute('aria-label',
     'Karte mit Gebiet GT 04, 56 TK25-Blätter bis 8544 im '
     + 'Südosten, nur bayerischer Anteil');
@@ -3380,7 +3380,7 @@ function setArea(key, fly, startView){
   document.getElementById('tk8143Btn').setAttribute('aria-pressed','false');
   document.getElementById('tk7142Btn').setAttribute('aria-pressed','false');
   syncSentinelOverlay(); /* Sentinel bleibt an/aus wie eingestellt */
-  document.title = 'PV-Treffer ' + area().label + ' · v30.12-11:20';
+  document.title = 'PV-Treffer ' + area().label + ' · v30.12-11:21';
   document.getElementById('map').setAttribute('aria-label',
     'Karte der PV-Treffer im TK25-' + area().blatt);
   document.getElementById('blattName').textContent = area().blatt;
@@ -3812,7 +3812,7 @@ document.getElementById('landshutBtn').addEventListener('click',function(){
   sentinelKey='landshut'; syncSentinelOverlay();
   document.querySelectorAll('[data-area]').forEach(function(c){c.setAttribute('aria-pressed','false');});
   document.getElementById('parsbergBtn').setAttribute('aria-pressed','false');
-  document.title='PV-Treffer Landshut West 7438 \u00b7 v30.12-11:20';
+  document.title='PV-Treffer Landshut West 7438 \u00b7 v30.12-11:21';
   document.getElementById('map').setAttribute('aria-label','Karte der PV-Treffer im TK25-Blatt 7438 Landshut West');
   document.getElementById('areaInfo').textContent='Blatt 7438 Landshut West \u00b7 U-Net 1000 Chips + manuelle Sichtung \u00b7 49 Kandidaten';
   document.getElementById('vlmSummary').textContent='Muse VLM Landshut West: eigene Ebene, Bewertung nur in den Popups.';
@@ -3895,7 +3895,7 @@ document.getElementById('tk8143Btn').addEventListener('click',function(){
   document.querySelectorAll('[data-area]').forEach(function(c){c.setAttribute('aria-pressed','false');});
   document.getElementById('parsbergBtn').setAttribute('aria-pressed','false');
   document.getElementById('landshutBtn').setAttribute('aria-pressed','false');
-  document.title='PV-Treffer Freilassing · TK25-8143 \u00b7 v30.12-11:20';
+  document.title='PV-Treffer Freilassing · TK25-8143 \u00b7 v30.12-11:21';
   document.getElementById('map').setAttribute('aria-label','Karte der PV-Treffer im TK25-Blatt 8143');
   document.getElementById('areaInfo').textContent='Freilassing · TK25-8143 \u00b7 U-Net 500 Chips (Modell 500) 3 Kandidaten \u00b7 U-Net 1000 Chips + manuelle Sichtung (Modell 1000) 7 Kandidaten';
   document.getElementById('vlmSummary').textContent='Muse VLM-Vollscan TK25 8143 (nur Sentinel RGB+NIR, ohne Ground Truth): keine klare Freifl\u00e4chen-PV, keine neuen Treffer.';
@@ -3984,7 +3984,7 @@ document.getElementById('tk7142Btn').addEventListener('click',function(){
   document.getElementById('parsbergBtn').setAttribute('aria-pressed','false');
   document.getElementById('landshutBtn').setAttribute('aria-pressed','false');
   document.getElementById('tk8143Btn').setAttribute('aria-pressed','false');
-  document.title='PV-Treffer Straßkirchen · TK25-7142 · v30.12-11:20';
+  document.title='PV-Treffer Straßkirchen · TK25-7142 · v30.12-11:21';
   document.getElementById('map').setAttribute('aria-label','Karte der PV-Treffer im TK25-Blatt 7142');
   document.getElementById('areaInfo').textContent='Straßkirchen · TK25-7142 · U-Net 500 Chips (Modell 500) 33 Kandidaten · U-Net 1000 Chips + manuelle Sichtung (Modell 1000) 45 Kandidaten · VLM-Urteil je Treffer im Popup';
   document.getElementById('vlmSummary').textContent='VLM (nur Sentinel RGB+NIR, ohne Ground Truth): Modell 500 8 bestätigt, 7 unsicher, 18 angezweifelt, 2 neue Vollscan-Treffer; Modell 1000 16 bestätigt, 15 unsicher, 14 angezweifelt, keine neuen Treffer.';
@@ -4058,11 +4058,9 @@ function syncAreaToggle(){
   }
   var active = document.querySelector('.area-opt[aria-pressed="true"]');
   if (!active) return;
-  var sub = active.querySelector('.area-left small');
   document.getElementById('areaToggleName').textContent =
     active.dataset.name || active.textContent.trim();
-  document.getElementById('areaToggleSub').textContent =
-    sub ? sub.textContent.trim() : '';
+  document.getElementById('areaToggleSub').textContent = '';
   document.getElementById('areaToggleTk').textContent =
     active.dataset.tk || '';
 }
@@ -4109,7 +4107,7 @@ function syncContextUI(){
     document.getElementById('currentAreaLabel').textContent = 'Gebiet wählen';
     document.getElementById('areaStatus').textContent =
       'Kein Gebiet gesetzt – bitte oben ein Blatt wählen.';
-    document.title = 'PV-Treffer · Gebiet wählen · v30.12-11:20';
+    document.title = 'PV-Treffer · Gebiet wählen · v30.12-11:21';
     [blattHalo, blattRect, frameLabel].forEach(function(l){
       if (map.hasLayer(l)) map.removeLayer(l); });
     syncBaseSeg();
@@ -4127,7 +4125,7 @@ function syncContextUI(){
   if (ctx === 'parsberg'){
     document.getElementById('areaInfo').textContent =
       'Blatt 6836 Parsberg · U-Net + EarthPV · Einzelszene 26.09.2026';
-    document.title = 'PV-Treffer Parsberg 6836 · v30.12-11:20';
+    document.title = 'PV-Treffer Parsberg 6836 · v30.12-11:21';
     document.getElementById('map').setAttribute('aria-label',
       'Karte der PV-Treffer im TK25-Blatt 6836 Parsberg');
   }
@@ -4444,6 +4442,6 @@ showGt04(false, true);
  render();
 })();
 </script>
-<script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}</script><script id="tk25Relabel">(function(){try{var t=JSON.parse(document.getElementById('tk25Blaetter').textContent);var m={};t.blaetter.forEach(function(b){m[b.id]=b;});document.querySelectorAll('.area-opt').forEach(function(btn){var id=btn.getAttribute('data-area')||btn.id.replace('Btn','');var b=m[id];if(!b)return;btn.setAttribute('data-name',b.name);btn.setAttribute('data-tk','TK25-'+b.nr);btn.title='Zum Testblatt '+b.name+', TK25-'+b.nr+' springen';var l=btn.querySelector('.area-left'),r=btn.querySelector('.area-tk');if(l){var small=l.querySelector('small');l.textContent=b.name;if(small)l.appendChild(small);}if(r)r.textContent='TK25-'+b.nr;});}catch(e){}})();</script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}</script><script id="tk25Relabel">(function(){try{var t=JSON.parse(document.getElementById('tk25Blaetter').textContent);var m={};t.blaetter.forEach(function(b){m[b.id]=b;});document.querySelectorAll('.area-opt').forEach(function(btn){var id=btn.getAttribute('data-area')||btn.id.replace('Btn','');var b=m[id];if(!b)return;btn.setAttribute('data-name',b.name);btn.setAttribute('data-tk','TK25-'+b.nr);btn.title='Zum Testblatt '+b.name+', TK25-'+b.nr+' springen';var l=btn.querySelector('.area-left'),r=btn.querySelector('.area-tk');if(l){l.textContent=b.name;}if(r)r.textContent='TK25-'+b.nr;});}catch(e){}})();</script>
 </body>
 </html>
